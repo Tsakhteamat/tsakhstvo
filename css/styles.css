@@ -1,0 +1,110 @@
+/* Кольори зняті з обкладинки, але фіолетові замість синіх */
+:root {
+    --black: #05010C;
+    --deep: #1F0B40;
+    --purple: #7B3FE4;
+    --light: #C6A8FF;
+    --glow: #F8F3FF;
+    --font-drift: "Bodoni Moda", serif;
+    --font-ui: "Golos Text", sans-serif;
+
+    --bg-center: var(--deep);
+    --bg-edge: var(--black);
+    --text: var(--purple);
+    --grain-blend: screen;
+    --text-k: 1;            /* множник непрозорості написів фону */
+}
+
+/* Світла тема: та сама палітра навпаки — світле тло, фіолетові чорнила.
+   Написи темніші й помітніші, бо на світлому вони губляться. */
+:root[data-theme="light"] {
+    --bg-center: #FFFFFF;
+    --bg-edge: #E9DEFF;
+    --text: #5B22C8;
+    --grain-blend: multiply;
+    --text-k: 1.9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 60% 40%, var(--bg-center) 0%, var(--bg-edge) 70%) fixed;
+    color: var(--glow);
+    font: 500 1rem/1.5 var(--font-ui);
+}
+
+/* ---------- Фон ---------- */
+
+.drift {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Шар більший за екран і нахилений: рух рядка вправо стає рухом навскіс донизу */
+.tilt {
+    position: absolute;
+    inset: -50%;
+    transform: rotate(30deg);
+}
+
+.row {
+    position: absolute;
+    left: 0;
+    white-space: nowrap;
+    font-family: var(--font-drift);
+    font-style: italic;
+    color: var(--text);
+    animation: slide linear infinite;
+}
+
+.word {
+    display: inline-block;
+}
+
+@keyframes slide {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .row {
+        animation: none;
+    }
+}
+
+/* Зерно, як на обкладинці */
+.grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .18;
+    mix-blend-mode: var(--grain-blend);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Перемикач теми ---------- */
+
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+    font: inherit;
+    color: var(--light);
+    background: rgba(5, 1, 12, .7);
+    border: 1px solid var(--purple);
+    padding: .4rem .8rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 2px;
+}
