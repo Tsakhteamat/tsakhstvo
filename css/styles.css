@@ -1,11 +1,3 @@
-/* Змінні теми зареєстровані з типом, інакше браузер не вміє їх плавно анімувати
-   (градієнт фону сам по собі не анімується, а кольори всередині нього — так) */
-@property --bg-center { syntax: "<color>"; inherits: true; initial-value: #1F0B40; }
-@property --bg-edge { syntax: "<color>"; inherits: true; initial-value: #05010C; }
-@property --text { syntax: "<color>"; inherits: true; initial-value: #7B3FE4; }
-@property --text-k { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --grain-light { syntax: "<number>"; inherits: true; initial-value: 0; }
-
 /* Кольори зняті з обкладинки, але фіолетові замість синіх */
 :root {
     --black: #05010C;
@@ -16,34 +8,13 @@
     --font-drift: "Bodoni Moda", serif;
     --font-ui: "Golos Text", sans-serif;
 
-    --bg-center: var(--deep);
-    --bg-edge: var(--black);
-    --text: var(--purple);
-    --text-k: 1;            /* множник непрозорості написів фону */
-    --grain-light: 0;       /* 0 — зерно темної теми, 1 — світлої */
+    --drift-k: .42;             /* прозорість усього шару написів; у світлій темі вони помітніші */
+    --switch: .7s ease;         /* тривалість перемикання теми */
 }
 
-/* Плавний перехід між темами. Клас ставить js/app.js після першого кадру,
-   щоб при завантаженні сторінка не «перетікала» з темної у світлу. */
-:root.theme-ready {
-    transition: --bg-center .7s ease, --bg-edge .7s ease, --text .7s ease,
-                --text-k .7s ease, --grain-light .7s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    :root.theme-ready {
-        transition: none;
-    }
-}
-
-/* Світла тема: та сама палітра навпаки — світле тло, фіолетові чорнила.
-   Написи темніші й помітніші, бо на світлому вони губляться. */
+/* Світла тема: та сама палітра навпаки — світле тло, фіолетові чорнила */
 :root[data-theme="light"] {
-    --bg-center: #FFFFFF;
-    --bg-edge: #E9DEFF;
-    --text: #5B22C8;
-    --text-k: 1.9;
-    --grain-light: 1;
+    --drift-k: 1;
 }
 
 * {
@@ -53,18 +24,39 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(ellipse at 60% 40%, var(--bg-center) 0%, var(--bg-edge) 70%) fixed;
+    background: var(--black);
     color: var(--glow);
     font: 500 1rem/1.5 var(--font-ui);
 }
 
-/* ---------- Фон ---------- */
+/* ---------- Фон ----------
+   Перемикання теми не перефарбовує сторінку покадрово: кожна тема має свої готові шари,
+   а змінюється лише їхня прозорість. Таку анімацію браузер робить на відеокарті без перемальовування. */
 
-.drift {
+.bg,
+.drift,
+.grain {
     position: fixed;
     inset: 0;
-    overflow: hidden;
     pointer-events: none;
+}
+
+.bg-dark {
+    background: radial-gradient(ellipse at 60% 40%, var(--deep) 0%, var(--black) 70%);
+}
+
+.bg-light {
+    background: radial-gradient(ellipse at 60% 40%, #FFFFFF 0%, #E9DEFF 70%);
+    opacity: 0;
+}
+
+:root[data-theme="light"] .bg-light {
+    opacity: 1;
+}
+
+.drift {
+    overflow: hidden;
+    opacity: var(--drift-k);
 }
 
 /* Шар більший за екран і нахилений: рух рядка вправо стає рухом навскіс донизу */
@@ -80,7 +72,7 @@ body {
     white-space: nowrap;
     font-family: var(--font-drift);
     font-style: italic;
-    color: var(--text);
+    color: var(--purple);       /* один колір для обох тем: зміна кольору змусила б перемалювати всі рядки */
     animation: slide linear infinite;
 }
 
@@ -93,29 +85,44 @@ body {
     to { transform: translateX(0); }
 }
 
+/* Зерно, як на обкладинці: світлі цятки на темній темі, темні на світлій.
+   Шум записаний у прозорість, тому накладається звичайно, без дорогих режимів змішування. */
+.grain-dark {
+    opacity: .14;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .6 .6 .6 0 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.grain-light {
+    opacity: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .05 0 0 0 0 .35 .6 .6 .6 0 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="light"] .grain-dark {
+    opacity: 0;
+}
+
+:root[data-theme="light"] .grain-light {
+    opacity: .14;
+}
+
+/* Плавний перехід. Клас ставить js/app.js після першого кадру,
+   щоб при завантаженні сторінка не «перетікала» з темної у світлу. */
+.theme-ready .bg-light,
+.theme-ready .drift,
+.theme-ready .grain {
+    transition: opacity var(--switch);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .row {
         animation: none;
     }
-}
 
-/* Зерно, як на обкладинці. Режим змішування не анімується, тому шарів два:
-   світлий для темної теми, темний для світлої, і вони плавно міняються прозорістю. */
-.grain {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.grain-dark {
-    opacity: calc(.18 * (1 - var(--grain-light)));
-    mix-blend-mode: screen;
-}
-
-.grain-light {
-    opacity: calc(.18 * var(--grain-light));
-    mix-blend-mode: multiply;
+    .theme-ready .bg-light,
+    .theme-ready .drift,
+    .theme-ready .grain {
+        transition: none;
+    }
 }
 
 /* ---------- Перемикач теми ---------- */

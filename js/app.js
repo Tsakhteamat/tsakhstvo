@@ -28,8 +28,8 @@ for (let i = 0; i < ROWS; i++) {
     row.style.top = (i / ROWS * 100) + '%';
     row.style.marginLeft = -rand(0, 12) + 'em';  // рядки зсунуті один щодо одного, без рівних стовпчиків
     row.style.fontSize = (0.9 + depth * 1.3) + 'rem';
-    row.style.opacity = `calc(${0.08 + depth * 0.16} * var(--text-k))`;
-    row.style.filter = `blur(${1 - depth}px)`;
+    // Тут прозорість для світлої теми; у темній весь шар додатково приглушений через --drift-k
+    row.style.opacity = (0.08 + depth * 0.16) * 2.4;
     row.style.animationDuration = (480 - depth * 200) + 's';
     tilt.appendChild(row);
 }
