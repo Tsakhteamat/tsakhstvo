@@ -1,3 +1,11 @@
+/* Змінні теми зареєстровані з типом, інакше браузер не вміє їх плавно анімувати
+   (градієнт фону сам по собі не анімується, а кольори всередині нього — так) */
+@property --bg-center { syntax: "<color>"; inherits: true; initial-value: #1F0B40; }
+@property --bg-edge { syntax: "<color>"; inherits: true; initial-value: #05010C; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #7B3FE4; }
+@property --text-k { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --grain-light { syntax: "<number>"; inherits: true; initial-value: 0; }
+
 /* Кольори зняті з обкладинки, але фіолетові замість синіх */
 :root {
     --black: #05010C;
@@ -11,8 +19,21 @@
     --bg-center: var(--deep);
     --bg-edge: var(--black);
     --text: var(--purple);
-    --grain-blend: screen;
     --text-k: 1;            /* множник непрозорості написів фону */
+    --grain-light: 0;       /* 0 — зерно темної теми, 1 — світлої */
+}
+
+/* Плавний перехід між темами. Клас ставить js/app.js після першого кадру,
+   щоб при завантаженні сторінка не «перетікала» з темної у світлу. */
+:root.theme-ready {
+    transition: --bg-center .7s ease, --bg-edge .7s ease, --text .7s ease,
+                --text-k .7s ease, --grain-light .7s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root.theme-ready {
+        transition: none;
+    }
 }
 
 /* Світла тема: та сама палітра навпаки — світле тло, фіолетові чорнила.
@@ -21,8 +42,8 @@
     --bg-center: #FFFFFF;
     --bg-edge: #E9DEFF;
     --text: #5B22C8;
-    --grain-blend: multiply;
     --text-k: 1.9;
+    --grain-light: 1;
 }
 
 * {
@@ -78,14 +99,23 @@ body {
     }
 }
 
-/* Зерно, як на обкладинці */
+/* Зерно, як на обкладинці. Режим змішування не анімується, тому шарів два:
+   світлий для темної теми, темний для світлої, і вони плавно міняються прозорістю. */
 .grain {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    opacity: .18;
-    mix-blend-mode: var(--grain-blend);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.grain-dark {
+    opacity: calc(.18 * (1 - var(--grain-light)));
+    mix-blend-mode: screen;
+}
+
+.grain-light {
+    opacity: calc(.18 * var(--grain-light));
+    mix-blend-mode: multiply;
 }
 
 /* ---------- Перемикач теми ---------- */

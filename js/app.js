@@ -48,6 +48,9 @@ const savedTheme = localStorage.getItem('theme');
 const systemTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme);
 
+// Плавний перехід вмикаємо лише після першого кадру, щоб при завантаженні тема не «перетікала»
+requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('theme-ready')));
+
 themeButton.addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(next);
