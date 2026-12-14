@@ -22,10 +22,27 @@
     <div class="grain grain-dark" aria-hidden="true"></div>
     <div class="grain grain-light" aria-hidden="true"></div>
 
-    <!-- Перемикач теми; місце в шапці ще не вирішене -->
-    <button type="button" id="theme" class="theme-toggle" aria-pressed="false">світла / темна</button>
+    <main class="hall">
+        <div class="hero">
+            <!-- Браузери дозволяють автозапуск лише без звуку, тому muted; звук вмикається тапом по відео -->
+            <video class="hero-video" id="hero-video" src="video/prequel.mp4" poster="video/prequel-poster.jpg"
+                   autoplay muted loop playsinline tabindex="0" role="button"
+                   aria-describedby="sound-hint"></video>
+            <p class="sound-hint" id="sound-hint">тапни, щоб увімкнути звук</p>
+        </div>
+    </main>
 
-    <main></main>
+    <!-- Підлога: завжди видно внизу. Активний варіант перемикача яскравіший -->
+    <footer class="floor">
+        <button type="button" id="lang" class="switch" aria-label="Мова / language">
+            <span data-value="uk">uk</span> / <span data-value="en">en</span>
+        </button>
+        <button type="button" id="theme" class="switch">
+            <span data-value="dark" data-i18n="dark">темна</span> / <span data-value="light" data-i18n="light">світла</span>
+        </button>
+        <!-- TODO: веде на окрему сторінку контактів, коли вона буде -->
+        <a class="contact" href="#" data-i18n="contact">написати мені</a>
+    </footer>
 
 </body>
 

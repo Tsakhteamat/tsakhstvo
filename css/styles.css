@@ -125,23 +125,97 @@ body {
     }
 }
 
-/* ---------- Перемикач теми ---------- */
+/* ---------- Головна: відео по центру ---------- */
 
-.theme-toggle {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    z-index: 1;
-    font: inherit;
-    color: var(--light);
-    background: rgba(5, 1, 12, .7);
-    border: 1px solid var(--purple);
-    padding: .4rem .8rem;
-    border-radius: 6px;
+.hall {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem 5rem;   /* знизу місце під підлогу */
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+}
+
+.hero-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--black);
     cursor: pointer;
 }
 
-.theme-toggle:focus-visible {
+.hero-video:focus-visible {
     outline: 2px solid var(--glow);
     outline-offset: 2px;
+}
+
+.sound-hint {
+    margin: .6rem 0 0;
+    text-align: center;
+    font-size: .85rem;
+    color: var(--light);
+}
+
+:root[data-theme="light"] .sound-hint {
+    color: var(--deep);
+}
+
+/* ---------- Підлога ---------- */
+
+.floor {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: .9rem 1.25rem;
+    background: var(--black);
+    color: var(--light);
+}
+
+:root[data-theme="light"] .floor {
+    background: #E9DEFF;
+    color: var(--deep);
+}
+
+.theme-ready .floor {
+    transition: background-color var(--switch), color var(--switch);
+}
+
+.switch,
+.contact {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.contact {
+    margin-left: auto;
+}
+
+/* неактивний варіант перемикача тьмяніший */
+.switch span {
+    opacity: .45;
+}
+
+.switch span.is-active {
+    opacity: 1;
+}
+
+.switch:focus-visible,
+.contact:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
 }

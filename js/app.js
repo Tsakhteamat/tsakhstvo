@@ -34,19 +34,78 @@ for (let i = 0; i < ROWS; i++) {
     tilt.appendChild(row);
 }
 
-// ---------- Тема ----------
-// Вибір запам'ятовується; без нього — як у системі.
+// ---------- Тексти uk / en ----------
+const TEXTS = {
+    uk: {
+        dark: 'темна', light: 'світла', theme: 'Тема', lang: 'Мова',
+        contact: 'написати мені',
+        soundOn: 'тапни, щоб увімкнути звук', soundOff: 'тапни, щоб вимкнути звук',
+        soundOnLabel: 'Увімкнути звук', soundOffLabel: 'Вимкнути звук',
+    },
+    en: {
+        dark: 'dark', light: 'light', theme: 'Theme', lang: 'Language',
+        contact: 'contact me',
+        soundOn: 'tap to turn the sound on', soundOff: 'tap to turn the sound off',
+        soundOnLabel: 'Turn sound on', soundOffLabel: 'Turn sound off',
+    },
+};
+
 const root = document.documentElement;
 const themeButton = document.getElementById('theme');
+const langButton = document.getElementById('lang');
+const heroVideo = document.getElementById('hero-video');
+const soundHint = document.getElementById('sound-hint');
 
-function applyTheme(theme) {
-    root.dataset.theme = theme;
-    themeButton.setAttribute('aria-pressed', theme === 'light');
+// Підсвічує в перемикачі той варіант, що зараз увімкнений
+function markActive(button, value) {
+    for (const option of button.querySelectorAll('[data-value]')) {
+        option.classList.toggle('is-active', option.dataset.value === value);
+    }
 }
 
-const savedTheme = localStorage.getItem('theme');
+// Вибір теми й мови запам'ятовується; без нього — як у системі / браузері
+function saved(key, allowed, fallback) {
+    const value = localStorage.getItem(key);
+    return allowed.includes(value) ? value : fallback;
+}
+
+// ---------- Мова ----------
+function text(key) {
+    return TEXTS[root.lang][key];
+}
+
+function updateSoundTexts() {
+    soundHint.textContent = text(heroVideo.muted ? 'soundOn' : 'soundOff');
+    heroVideo.setAttribute('aria-label', text(heroVideo.muted ? 'soundOnLabel' : 'soundOffLabel'));
+}
+
+function applyLang(lang) {
+    root.lang = lang;
+    for (const element of document.querySelectorAll('[data-i18n]')) {
+        element.textContent = text(element.dataset.i18n);
+    }
+    themeButton.setAttribute('aria-label', text('theme'));
+    langButton.setAttribute('aria-label', text('lang'));
+    markActive(langButton, lang);
+    updateSoundTexts();
+}
+
+applyLang(saved('lang', ['uk', 'en'], navigator.language.startsWith('uk') ? 'uk' : 'en'));
+
+langButton.addEventListener('click', () => {
+    const next = root.lang === 'uk' ? 'en' : 'uk';
+    applyLang(next);
+    localStorage.setItem('lang', next);
+});
+
+// ---------- Тема ----------
+function applyTheme(theme) {
+    root.dataset.theme = theme;
+    markActive(themeButton, theme);
+}
+
 const systemTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme);
+applyTheme(saved('theme', ['light', 'dark'], systemTheme));
 
 // Плавний перехід вмикаємо лише після першого кадру, щоб при завантаженні тема не «перетікала»
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('theme-ready')));
@@ -55,4 +114,20 @@ themeButton.addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(next);
     localStorage.setItem('theme', next);
+});
+
+// ---------- Звук відео на головній ----------
+// За замовчуванням вимкнений (інакше браузер не дасть автозапуск), вмикається тапом
+function toggleSound() {
+    heroVideo.muted = !heroVideo.muted;
+    updateSoundTexts();
+    if (heroVideo.paused) heroVideo.play();
+}
+
+heroVideo.addEventListener('click', toggleSound);
+heroVideo.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleSound();
+    }
 });
