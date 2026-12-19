@@ -34,6 +34,26 @@ for (let i = 0; i < ROWS; i++) {
     tilt.appendChild(row);
 }
 
+// ---------- Фантоми назви ----------
+// Копії назви кружляють навколо неї з різним радіусом, швидкістю й напрямком
+const title = document.getElementById('title');
+const PHANTOMS = 5;
+const titleText = title.textContent.trim();
+
+for (let i = 0; i < PHANTOMS; i++) {
+    const phantom = document.createElement('span');
+    phantom.className = 'phantom';
+    phantom.setAttribute('aria-hidden', 'true');
+    phantom.textContent = titleText;
+    phantom.style.setProperty('--r', rand(0.12, 0.3) + 'em');
+    phantom.style.setProperty('--s', rand(0.96, 1.06));
+    phantom.style.opacity = rand(0.15, 0.35);
+    phantom.style.animationDuration = rand(5, 11) + 's';
+    phantom.style.animationDelay = -rand(0, 11) + 's';   // щоб стартували з різних точок кола
+    if (i % 2) phantom.style.animationDirection = 'reverse';
+    title.prepend(phantom);
+}
+
 // ---------- Тексти uk / en ----------
 const TEXTS = {
     uk: {

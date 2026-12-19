@@ -6,7 +6,8 @@
     --light: #C6A8FF;
     --glow: #F8F3FF;
     --font-drift: "Bodoni Moda", serif;
-    --font-ui: "Golos Text", sans-serif;
+    --font-ui: "Russo One", sans-serif;
+    --font-title: "Grenze Gotisch", serif;
 
     --drift-k: .42;             /* прозорість усього шару написів; у світлій темі вони помітніші */
     --switch: .7s ease;         /* тривалість перемикання теми */
@@ -26,7 +27,7 @@ body {
     min-height: 100vh;
     background: var(--black);
     color: var(--glow);
-    font: 500 1rem/1.5 var(--font-ui);
+    font: 400 1rem/1.5 var(--font-ui);   /* у Russo One одна насиченість, 500 дало б штучне жирнення */
 }
 
 /* ---------- Фон ----------
@@ -114,7 +115,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .row {
+    .row,
+    .phantom {
         animation: none;
     }
 
@@ -130,9 +132,53 @@ body {
 .hall {
     position: relative;
     min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 2rem 1rem 5rem;   /* знизу місце під підлогу */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1rem 5rem;   /* знизу місце під підлогу */
+    overflow-x: clip;          /* фантоми назви не дають горизонтальної прокрутки на телефоні */
+}
+
+.title {
+    position: relative;
+    margin: 0 0 clamp(2rem, 8vh, 5rem);   /* назва стоїть вище, з повітрям над відео */
+}
+
+.site-name,
+.phantom {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: clamp(4rem, 17vw, 12rem);
+    line-height: 1;
+}
+
+.site-name {
+    position: relative;   /* над фантомами */
+    color: var(--light);
+}
+
+/* Фантоми лежать точно під назвою й кружляють по колу, лишаючись рівними */
+.phantom {
+    position: absolute;
+    inset: 0;
+    color: var(--purple);
+    pointer-events: none;
+    animation: orbit linear infinite;
+}
+
+@keyframes orbit {
+    from {
+        transform: rotate(0deg) translateX(var(--r)) rotate(0deg) scale(var(--s));
+    }
+    to {
+        transform: rotate(360deg) translateX(var(--r)) rotate(-360deg) scale(var(--s));
+    }
+}
+
+:root[data-theme="light"] .site-name {
+    color: var(--deep);
 }
 
 .hero {
@@ -155,7 +201,7 @@ body {
 }
 
 .sound-hint {
-    margin: .6rem 0 0;
+    margin: .5rem 0 0;
     text-align: center;
     font-size: .85rem;
     color: var(--light);
@@ -176,7 +222,7 @@ body {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: .9rem 1.25rem;
+    padding: .75rem 1.25rem;
     background: var(--black);
     color: var(--light);
 }
@@ -207,7 +253,7 @@ body {
 
 /* неактивний варіант перемикача тьмяніший */
 .switch span {
-    opacity: .45;
+    opacity: .65;   /* так контраст ≈4.5:1 в обох темах */
 }
 
 .switch span.is-active {
