@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- цахство — портфоліо: фільтр за тегами, сітка прев'ю, тап відкриває відео з YouTube -->
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>цахство — портфоліо</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=Grenze+Gotisch:wght@600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+    <script src="js/portfolio.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Фон: як на головній -->
+    <div class="bg bg-dark" aria-hidden="true"></div>
+    <div class="bg bg-light" aria-hidden="true"></div>
+    <div class="drift" id="drift" aria-hidden="true"></div>
+    <div class="grain grain-dark" aria-hidden="true"></div>
+    <div class="grain grain-light" aria-hidden="true"></div>
+
+    <main class="portfolio">
+        <a class="contacts-home" href="/">tsakhstvo</a>
+
+        <h1 class="contacts-call" data-i18n="portfolio">портфоліо</h1>
+
+        <!-- Теги для фільтра малює js/portfolio.js з data/videos.json: окремий рядок на кожну групу.
+             Нічого не вибрано — показуємо все; вибрано кілька — лише відео, де є всі вибрані -->
+        <div class="tag-filter" id="tag-filter" role="group" aria-label="Теги" data-i18n-label="tagsLabel"></div>
+
+        <!-- Вибрані теги: тап по тегу тут прибирає його з фільтра -->
+        <div class="active-filters" id="active-filters" aria-live="polite"></div>
+
+        <ul class="video-grid" id="video-grid"></ul>
+        <p class="video-empty" id="video-empty" data-i18n="noVideos" hidden>з такими тегами відео немає</p>
+
+        <!-- Віконце з відео: плеєр YouTube, назва, опис і теги -->
+        <dialog class="qr-dialog video-dialog" id="video-dialog" aria-labelledby="video-title">
+            <div class="video-body">
+                <div class="video-player" id="video-player"></div>
+                <h2 class="video-title" id="video-title"></h2>
+                <p class="video-description" id="video-description"></p>
+                <ul class="video-tags" id="video-tags"></ul>
+                <button type="button" class="qr-action" id="video-close" data-i18n="close">закрити</button>
+            </div>
+        </dialog>
+    </main>
+
+    <!-- Підлога: як на головній, тільки замість «написати мені» — повернення на головну -->
+    <footer class="floor">
+        <button type="button" id="lang" class="switch" aria-label="Мова / language">
+            <span data-value="uk">uk</span> / <span data-value="en">en</span>
+        </button>
+        <button type="button" id="theme" class="switch">
+            <span data-value="dark" data-i18n="dark">темна</span> / <span data-value="light" data-i18n="light">світла</span>
+        </button>
+        <a class="contact" href="/" data-i18n="home">на головну</a>
+    </footer>
+
+</body>
+
+</html>

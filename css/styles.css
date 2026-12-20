@@ -634,6 +634,306 @@ button.contact-link {
     }
 }
 
+/* ---------- Портфоліо ---------- */
+
+.portfolio {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 4rem 1.25rem 6rem;   /* знизу місце під підлогу */
+}
+
+/* Теги: кнопки без рамки, як плитки контактів, з іконкою; вибраний тег залитий фіолетовим */
+.tag-filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+}
+
+.tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.tag-toggle,
+.active-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem .875rem;
+    border: 0;
+    border-radius: 8px;
+    background: #140A26;
+    color: var(--light);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.tag-toggle:hover,
+.active-tag:hover {
+    background: #1C0F35;
+    transform: translateY(-2px);
+}
+
+.tag-toggle:active,
+.active-tag:active {
+    transform: scale(.96);
+}
+
+.tag-toggle[aria-pressed="true"],
+.active-tag {
+    background: var(--light);
+    color: var(--black);
+}
+
+.tag-toggle[aria-pressed="true"]:hover,
+.active-tag:hover {
+    background: var(--glow);
+}
+
+/* рядок авторів, що щойно з'явився після вибору «едіт» */
+.tag-row.is-new {
+    animation: tag-row-in .25s cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes tag-row-in {
+    from { opacity: 0; transform: translateY(-6px); }
+}
+
+.tag-icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+
+/* хрестик у вибраному тегу менший за іконку тегу */
+.active-tag .tag-icon:last-child {
+    width: 14px;
+    height: 14px;
+    opacity: .8;
+}
+
+/* Поле «активні фільтри»: підпис, вибрані теги, «скинути все» */
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem .75rem;
+    min-height: 2.5rem;
+    padding: .5rem 1rem;
+    border-radius: 8px;
+    background: rgba(5, 1, 12, .55);
+}
+
+.active-label,
+.active-none {
+    opacity: .65;
+}
+
+.tag-reset {
+    font-size: .875rem;
+}
+
+.tag-toggle:focus-visible,
+.active-tag:focus-visible,
+.video-card:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+:root[data-theme="light"] .tag-toggle {
+    background: #D6C3F7;
+    color: var(--deep);
+}
+
+:root[data-theme="light"] .tag-toggle:hover {
+    background: #CBB4F4;
+}
+
+:root[data-theme="light"] .tag-toggle[aria-pressed="true"],
+:root[data-theme="light"] .active-tag {
+    background: var(--deep);
+    color: var(--glow);
+}
+
+:root[data-theme="light"] .tag-toggle[aria-pressed="true"]:hover,
+:root[data-theme="light"] .active-tag:hover {
+    background: #2E1260;
+}
+
+:root[data-theme="light"] .active-filters {
+    background: rgba(244, 239, 255, .7);
+    color: var(--deep);
+}
+
+/* Сітка прев'ю: скільки влазить, на телефоні по одному */
+.video-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1rem;
+}
+
+.video-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #140A26;
+    color: var(--light);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+.video-card:hover {
+    background: #1C0F35;
+    transform: translateY(-4px);
+}
+
+.video-card:active {
+    transform: translateY(-1px) scale(.98);
+}
+
+.video-preview {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--black);
+}
+
+.video-card-title {
+    padding: .75rem 1rem;
+}
+
+:root[data-theme="light"] .video-card {
+    background: #D6C3F7;
+    color: var(--deep);
+}
+
+:root[data-theme="light"] .video-card:hover {
+    background: #CBB4F4;
+}
+
+.video-empty {
+    margin: 0;
+    text-align: center;
+    opacity: .65;
+}
+
+/* Віконце з відео: те саме, що у Viber (.qr-dialog), тільки ширше */
+.video-dialog {
+    /* на низькому екрані звужуємо, щоб назва й опис влазили під плеєр без прокрутки */
+    width: min(94vw, 960px, (92svh - 14rem) * 16 / 9);
+    min-width: min(94vw, 320px);
+    max-height: 92svh;
+}
+
+.video-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: 1rem 1rem 1.5rem;
+}
+
+.video-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--black);
+}
+
+.video-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-placeholder {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    color: var(--light);
+    opacity: .65;
+}
+
+.video-title {
+    margin: .5rem 0 0;
+    font-weight: 400;
+    font-size: 1.5rem;
+}
+
+.video-description {
+    margin: 0;
+    max-width: 60ch;
+    opacity: .8;
+}
+
+.video-tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    font-size: .875rem;
+    color: var(--light);
+    opacity: .8;
+}
+
+:root[data-theme="light"] .video-tags {
+    color: #5B2DB0;
+}
+
+@media (min-width: 640px) {
+    .video-body {
+        padding: 1.5rem 1.5rem 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tag-toggle,
+    .active-tag,
+    .video-card {
+        transition: none;
+    }
+
+    .tag-row.is-new {
+        animation: none;
+    }
+
+    .tag-toggle:hover,
+    .tag-toggle:active,
+    .active-tag:hover,
+    .active-tag:active,
+    .video-card:hover,
+    .video-card:active {
+        transform: none;
+    }
+}
+
 /* ---------- Підлога ---------- */
 
 .floor {

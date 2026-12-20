@@ -1,0 +1,67 @@
+{
+    "tags": {
+        "edit":     { "group": "type", "icon": "film",   "uk": "едіт",     "en": "edit" },
+        "cut":      { "group": "type", "icon": "scissors",   "uk": "нарізка",  "en": "cut" },
+        "ad":       { "group": "type", "icon": "megaphone",   "uk": "реклама",  "en": "ad" },
+        "author-1": { "group": "music",  "uk": "автор 1",  "en": "artist 1" },
+        "author-2": { "group": "music",  "uk": "автор 2",  "en": "artist 2" },
+        "old":      { "group": "extra", "icon": "clock",  "uk": "старе",    "en": "old" },
+        "mashup":   { "group": "extra", "icon": "mashup",  "uk": "мешап",    "en": "mashup" }
+    },
+    "videos": [
+        {
+            "id": "placeholder-1",
+            "title": { "uk": "заглушка 1", "en": "placeholder 1" },
+            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
+            "tags": ["edit", "author-1"],
+            "youtube": "",
+            "preview": "video/prequel.mp4",
+            "poster": "video/prequel-poster.jpg"
+        },
+        {
+            "id": "placeholder-2",
+            "title": { "uk": "заглушка 2", "en": "placeholder 2" },
+            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
+            "tags": ["edit", "author-2", "mashup"],
+            "youtube": "",
+            "preview": "video/prequel.mp4",
+            "poster": "video/prequel-poster.jpg"
+        },
+        {
+            "id": "placeholder-3",
+            "title": { "uk": "заглушка 3", "en": "placeholder 3" },
+            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
+            "tags": ["cut"],
+            "youtube": "",
+            "preview": "video/prequel.mp4",
+            "poster": "video/prequel-poster.jpg"
+        },
+        {
+            "id": "placeholder-4",
+            "title": { "uk": "заглушка 4", "en": "placeholder 4" },
+            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
+            "tags": ["ad"],
+            "youtube": "",
+            "preview": "video/prequel.mp4",
+            "poster": "video/prequel-poster.jpg"
+        },
+        {
+            "id": "placeholder-5",
+            "title": { "uk": "заглушка 5", "en": "placeholder 5" },
+            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
+            "tags": ["edit", "author-1", "old"],
+            "youtube": "",
+            "preview": "video/prequel.mp4",
+            "poster": "video/prequel-poster.jpg"
+        },
+        {
+            "id": "placeholder-6",
+            "title": { "uk": "заглушка 6", "en": "placeholder 6" },
+            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
+            "tags": ["cut", "old"],
+            "youtube": "",
+            "preview": "video/prequel.mp4",
+            "poster": "video/prequel-poster.jpg"
+        }
+    ]
+}
