@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=Grenze+Gotisch:wght@600&family=Russo+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/app.js" defer></script>
+    <script src="js/home.js" defer></script>
 </head>
 
 <body>
@@ -47,7 +48,7 @@
     <!-- Розділи сайту: картки стоять по колу, спереду одна (на старті завжди «портфоліо»);
          коло крутять кнопки, стрілки або свайп. Біля кнопок підписано, який розділ там -->
     <!-- TODO: посилання, коли будуть сторінки й посилання на TikTok -->
-    <nav class="sections" aria-label="Розділи">
+    <nav class="sections" aria-label="Розділи" data-i18n-label="sections">
         <button type="button" class="ring-turn" id="ring-prev">
             <span class="ring-arrow" aria-hidden="true">‹</span>
             <span class="ring-label" id="ring-prev-label"></span>
@@ -87,8 +88,7 @@
         <button type="button" id="theme" class="switch">
             <span data-value="dark" data-i18n="dark">темна</span> / <span data-value="light" data-i18n="light">світла</span>
         </button>
-        <!-- TODO: веде на окрему сторінку контактів, коли вона буде -->
-        <a class="contact" href="#" data-i18n="contact">написати мені</a>
+        <a class="contact" href="contacts.html" data-i18n="contact">написати мені</a>
     </footer>
 
 </body>

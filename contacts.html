@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- цахство — контакти: фраза-заклик і посилання на всі способи зв'язку -->
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>цахство — контакти</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=Grenze+Gotisch:wght@600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+    <script src="js/contacts.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Фон: як на головній -->
+    <div class="bg bg-dark" aria-hidden="true"></div>
+    <div class="bg bg-light" aria-hidden="true"></div>
+    <div class="drift" id="drift" aria-hidden="true"></div>
+    <div class="grain grain-dark" aria-hidden="true"></div>
+    <div class="grain grain-light" aria-hidden="true"></div>
+
+    <main class="contacts">
+        <a class="contacts-home" href="index.html">tsakhstvo</a>
+
+        <h1 class="contacts-call" data-i18n="contactsCall">зв'язатись зі мною</h1>
+
+        <!-- Способи зв'язку: лінійні іконки в кольорі теми. Новий спосіб — ще один такий пункт.
+             Viber не має сторінки профілю, тому плитка відкриває віконце з QR-кодом (js/contacts.js) -->
+        <ul class="contact-list" aria-label="Контакти" data-i18n-label="contactsList">
+            <li>
+                <a class="contact-link" href="https://t.me/althik" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 56 10 46 54 29 41Z"/><path d="M56 10 29 41 27 53 36 46"/></svg>
+                    <span class="contact-name">telegram</span>
+                </a>
+            </li>
+            <li>
+                <button type="button" class="contact-link" id="viber-open" aria-haspopup="dialog">
+                    <svg class="contact-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h32a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H32l-12 9v-9h-4a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8Z"/><path d="M26 19c-2 0-4 2-3 5 2 6 7 11 13 13 3 1 5-1 5-3l-1-3-5-2-2 2c-3-1-5-4-6-6l2-2-1-4Z"/></svg>
+                    <span class="contact-name">viber</span>
+                </button>
+            </li>
+            <li>
+                <a class="contact-link" href="https://www.instagram.com/alt.hik/" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="44" height="44" rx="13"/><circle cx="32" cy="32" r="10.5"/><circle cx="44.5" cy="19.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                    <span class="contact-name">instagram</span>
+                </a>
+            </li>
+            <li>
+                <a class="contact-link" href="https://www.tiktok.com/@althik" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 10v30a9 9 0 1 1-9-9"/><path d="M36 10c1 7 6 12 13 12"/></svg>
+                    <span class="contact-name">tiktok</span>
+                </a>
+            </li>
+            <li>
+                <a class="contact-link" href="https://www.linkedin.com/in/%D1%8E%D1%80%D1%96%D0%B9-%D1%86%D0%B0%D1%80%D0%B5%D0%BD%D0%BA%D0%BE-88a2393b1/" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="44" height="44" rx="8"/><path d="M22 30v15"/><circle cx="22" cy="21.5" r="1.8" fill="currentColor" stroke="none"/><path d="M31 45V30"/><path d="M31 37c0-4 3-7 6.5-7S43 32 43 37v8"/></svg>
+                    <span class="contact-name">linkedin</span>
+                </a>
+            </li>
+            <li>
+                <a class="contact-link" href="https://discord.com/users/817356498048385054" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16c-4 1-7 2-9 4-4 7-6 15-5 23 4 3 8 5 12 5l3-5"/><path d="M42 16c4 1 7 2 9 4 4 7 6 15 5 23-4 3-8 5-12 5l-3-5"/><path d="M22 16l2 4c5-1 11-1 16 0l2-4"/><path d="M20 41c7 4 17 4 24 0"/><circle cx="25" cy="32" r="3.2"/><circle cx="39" cy="32" r="3.2"/></svg>
+                    <span class="contact-name">discord</span>
+                </a>
+            </li>
+            <li>
+                <a class="contact-link" href="https://steamcommunity.com/profiles/76561199164588930/" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><circle cx="40" cy="26" r="6"/><circle cx="24" cy="40" r="4"/><path d="M27 37l8-7"/><path d="M10 36l11 4"/></svg>
+                    <span class="contact-name">steam</span>
+                </a>
+            </li>
+            <li>
+                <a class="contact-link" href="mailto:megafonurosik@gmail.com">
+                    <svg class="contact-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="16" width="46" height="32" rx="4"/><path d="M10 18 32 36 54 18"/></svg>
+                    <span class="contact-name">gmail</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Viber: лише QR-код. Номер навмисно не пишемо текстом: його зібрали б боти зі сторінки -->
+        <dialog class="qr-dialog" id="viber-dialog" aria-labelledby="viber-title">
+            <div class="qr-body">
+                <h2 class="qr-title" id="viber-title">viber</h2>
+                <img class="qr-image" src="images/viber-qr.png" width="474" height="474"
+                     alt="QR-код Viber" data-i18n-alt="viberQrAlt">
+                <p class="qr-hint" data-i18n="viberHint">відскануй камерою телефона або у Viber</p>
+                <div class="qr-actions">
+                    <button type="button" class="qr-action" id="viber-close" data-i18n="close">закрити</button>
+                </div>
+            </div>
+        </dialog>
+    </main>
+
+    <!-- Підлога: як на головній, тільки замість «написати мені» — повернення на головну -->
+    <footer class="floor">
+        <button type="button" id="lang" class="switch" aria-label="Мова / language">
+            <span data-value="uk">uk</span> / <span data-value="en">en</span>
+        </button>
+        <button type="button" id="theme" class="switch">
+            <span data-value="dark" data-i18n="dark">темна</span> / <span data-value="light" data-i18n="light">світла</span>
+        </button>
+        <a class="contact" href="index.html" data-i18n="home">на головну</a>
+    </footer>
+
+</body>
+
+</html>

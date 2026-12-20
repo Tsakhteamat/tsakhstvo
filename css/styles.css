@@ -374,6 +374,266 @@ body {
     }
 }
 
+/* ---------- Сторінка контактів ---------- */
+
+.contacts {
+    position: relative;
+    min-height: 100vh;
+    max-width: 1200px;   /* щоб на широкому екрані всі іконки стали в один ряд */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    padding: 4rem 1.25rem 6rem;   /* знизу місце під підлогу */
+}
+
+/* Назва сайту зверху веде на головну */
+.contacts-home {
+    align-self: center;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    line-height: 1;
+    color: var(--light);
+    text-decoration: none;
+}
+
+.contacts-call {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
+    line-height: 1.2;
+    text-align: center;
+    color: var(--glow);
+}
+
+/* Іконки контактів: на широкому екрані в рядок, на вузькому переносяться, на телефоні по дві */
+.contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.contact-list li {
+    flex: 0 0 calc(50% - .5rem);
+    display: flex;   /* плитки в рядку однакової висоти */
+}
+
+.contact-list .contact-link {
+    flex: 1;
+}
+
+@media (min-width: 640px) {
+    .contact-list li {
+        flex-basis: 128px;   /* 8 плиток стають в один ряд на екрані від ~1200px */
+    }
+}
+
+/* Плитка без рамки, як картки на головній: іконка, під нею назва */
+.contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem;
+    padding: 1.5rem 1rem 1.25rem;
+    border-radius: 8px;
+    background: #140A26;
+    color: var(--light);
+    text-decoration: none;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+/* Viber — кнопка, а не посилання, тож скидаємо стандартний вигляд кнопки */
+button.contact-link {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Наведення: плитка трохи світлішає й піднімається, іконка підстрибує й нахиляється */
+.contact-link:hover {
+    background: #1C0F35;
+    transform: translateY(-4px);
+}
+
+.contact-link:active {
+    transform: translateY(-1px) scale(.97);
+}
+
+.contact-icon {
+    transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.contact-link:hover .contact-icon {
+    transform: translateY(-3px) rotate(-8deg) scale(1.08);
+}
+
+
+.contact-icon {
+    width: 72px;
+    height: 72px;
+}
+
+.contact-name {
+    font-size: 1.125rem;
+}
+
+.contacts-home:focus-visible,
+.contact-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+:root[data-theme="light"] .contacts-home {
+    color: var(--deep);
+}
+
+:root[data-theme="light"] .contacts-call {
+    color: var(--black);
+}
+
+:root[data-theme="light"] .contact-link {
+    background: #D6C3F7;
+    color: var(--deep);
+}
+
+:root[data-theme="light"] .contact-link:hover {
+    background: #CBB4F4;
+}
+
+/* Віконце з QR-кодом Viber */
+.qr-dialog {
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #140A26;
+    color: var(--light);
+}
+
+.qr-dialog::backdrop {
+    background: rgba(5, 1, 12, .75);
+}
+
+/* Віконце з'являється з легким збільшенням, фон за ним плавно темнішає; закривається навпаки */
+.qr-dialog[open] {
+    animation: qr-in .25s cubic-bezier(.2, .8, .2, 1);
+}
+
+.qr-dialog[open]::backdrop {
+    animation: qr-fade-in .25s ease;
+}
+
+.qr-dialog.is-closing {
+    animation: qr-out .18s ease forwards;
+}
+
+.qr-dialog.is-closing::backdrop {
+    animation: qr-fade-out .18s ease forwards;
+}
+
+@keyframes qr-in {
+    from { opacity: 0; transform: translateY(12px) scale(.94); }
+}
+
+@keyframes qr-out {
+    to { opacity: 0; transform: translateY(8px) scale(.96); }
+}
+
+@keyframes qr-fade-in {
+    from { opacity: 0; }
+}
+
+@keyframes qr-fade-out {
+    to { opacity: 0; }
+}
+
+.qr-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.qr-title {
+    margin: 0;
+    font-weight: 400;
+    font-size: 1.5rem;
+}
+
+/* QR лишається чорним на білому в обох темах, інакше камера його не прочитає */
+.qr-image {
+    display: block;
+    width: min(60vw, 240px);
+    height: auto;
+    padding: 12px;
+    border-radius: 8px;
+    background: #FFFFFF;
+}
+
+.qr-hint {
+    margin: 0;
+    max-width: 16rem;
+    font-size: .875rem;
+    opacity: .65;
+}
+
+.qr-actions {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.qr-action {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline 2px var(--purple);
+    text-underline-offset: .3em;
+}
+
+.qr-action:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+:root[data-theme="light"] .qr-dialog {
+    background: #E4D8FB;
+    color: var(--deep);
+}
+
+:root[data-theme="light"] .qr-dialog::backdrop {
+    background: rgba(244, 239, 255, .75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qr-dialog[open],
+    .qr-dialog[open]::backdrop,
+    .qr-dialog.is-closing,
+    .qr-dialog.is-closing::backdrop {
+        animation-duration: 1ms;
+    }
+
+    .contact-link,
+    .contact-icon {
+        transition: background-color .2s ease;
+    }
+
+    .contact-link:hover,
+    .contact-link:active,
+    .contact-link:hover .contact-icon {
+        transform: none;
+    }
+}
+
 /* ---------- Підлога ---------- */
 
 .floor {
@@ -429,8 +689,16 @@ body {
     opacity: .65;   /* так контраст ≈4.5:1 в обох темах */
 }
 
+/* вибраний варіант: повна яскравість і фіолетове підкреслення */
 .switch span.is-active {
     opacity: 1;
+    color: var(--glow);
+    text-decoration: underline 2px var(--purple);
+    text-underline-offset: .3em;
+}
+
+:root[data-theme="light"] .switch span.is-active {
+    color: var(--black);
 }
 
 .switch:focus-visible,
