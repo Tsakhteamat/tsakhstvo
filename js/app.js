@@ -22,7 +22,7 @@ for (let i = 0; i < ROWS; i++) {
         word.style.transform = `translateY(${rand(-0.3, 0.3)}em) rotate(${rand(-5, 5)}deg)`;
         row.appendChild(word);
     }
-    // Друга половина — точна копія першої, щоб петля анімації (зсув на -50%) не смикалась
+    // Друга половина — точна копія першої, щоб петля руху (зсув на -50%) не смикалась
     [...row.children].forEach(w => row.appendChild(w.cloneNode(true)));
 
     row.style.top = (i / ROWS * 100) + '%';
@@ -30,9 +30,21 @@ for (let i = 0; i < ROWS; i++) {
     row.style.fontSize = (0.9 + depth * 1.3) + 'rem';
     // Тут прозорість для світлої теми; у темній весь шар додатково приглушений через --drift-k
     row.style.opacity = (0.08 + depth * 0.16) * 2.4;
-    row.style.animationDuration = (480 - depth * 200) + 's';
+    row.dataset.duration = 480 - depth * 200;   // секунд на один повний цикл
     tilt.appendChild(row);
 }
+
+// Рух рядків рахується в спільному таймері нижче (див. «Анімація»)
+const driftRows = [...tilt.children];
+
+function moveDrift(seconds) {
+    for (const row of driftRows) {
+        const cycle = (seconds / row.dataset.duration) % 1;
+        // Друга половина рядка — копія першої, тому зсув від -50% до 0 зациклюється без стрибка
+        row.style.transform = `translateX(${-50 + cycle * 50}%)`;
+    }
+}
+
 
 // ---------- Фантоми назви ----------
 // Копії назви кружляють навколо неї з різним радіусом, швидкістю й напрямком
@@ -40,18 +52,54 @@ const title = document.getElementById('title');
 const PHANTOMS = 5;
 const titleText = title.textContent.trim();
 
+const phantoms = [];
+
 for (let i = 0; i < PHANTOMS; i++) {
     const phantom = document.createElement('span');
     phantom.className = 'phantom';
     phantom.setAttribute('aria-hidden', 'true');
     phantom.textContent = titleText;
-    phantom.style.setProperty('--r', rand(0.12, 0.3) + 'em');
-    phantom.style.setProperty('--s', rand(0.96, 1.06));
     phantom.style.opacity = rand(0.15, 0.35);
-    phantom.style.animationDuration = rand(5, 11) + 's';
-    phantom.style.animationDelay = -rand(0, 11) + 's';   // щоб стартували з різних точок кола
-    if (i % 2) phantom.style.animationDirection = 'reverse';
     title.prepend(phantom);
+    phantoms.push({
+        element: phantom,
+        radius: rand(0.12, 0.3),               // em
+        scale: rand(0.96, 1.06),
+        period: rand(5, 11),                   // секунд на коло
+        phase: rand(0, 1),                     // щоб стартували з різних точок кола
+        direction: i % 2 ? -1 : 1,
+    });
+}
+
+// Коли назва поза екраном, фантоми не рахуємо
+let titleVisible = true;
+new IntersectionObserver(([entry]) => { titleVisible = entry.isIntersecting; }).observe(title);
+
+// Кожен фантом іде по колу, лишаючись рівним (поворот туди й назад навколо назви)
+function movePhantoms(seconds) {
+    if (!titleVisible) return;
+    for (const p of phantoms) {
+        const angle = p.direction * ((seconds / p.period + p.phase) % 1) * 360;
+        p.element.style.transform =
+            `rotate(${angle}deg) translateX(${p.radius}em) rotate(${-angle}deg) scale(${p.scale})`;
+    }
+}
+
+// ---------- Анімація ----------
+// Фон і фантоми рухаються одним таймером на 20 кадрів за секунду. CSS-анімації йшли б на 60,
+// і браузер щоразу перемальовував би весь екран — від цього й гудів комп. Рух повільний, тож 20 вистачає.
+const ANIMATION_FPS = 20;
+const animationStart = performance.now();
+
+function animate() {
+    const seconds = (performance.now() - animationStart) / 1000;
+    moveDrift(seconds);
+    movePhantoms(seconds);
+}
+
+animate();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(animate, 1000 / ANIMATION_FPS);
 }
 
 // ---------- Затемнення фону при прокрутці ----------
@@ -246,3 +294,9 @@ heroVideo.addEventListener('keydown', (event) => {
         toggleSound();
     }
 });
+
+// Поза екраном відео не крутимо: декодування кадрів, яких ніхто не бачить, тільки гріє комп
+new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) heroVideo.play().catch(() => {});   // автозапуск може заборонити браузер — тоді лишаємо постер
+    else heroVideo.pause();
+}).observe(heroVideo);

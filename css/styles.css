@@ -74,16 +74,11 @@ body {
     font-family: var(--font-drift);
     font-style: italic;
     color: var(--purple);       /* один колір для обох тем: зміна кольору змусила б перемалювати всі рядки */
-    animation: slide linear infinite;
+    will-change: transform;     /* зсув рядків рахує js/app.js; окремий шар, щоб зсув не перемальовував текст */
 }
 
 .word {
     display: inline-block;
-}
-
-@keyframes slide {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0); }
 }
 
 /* Зерно, як на обкладинці: світлі цятки на темній темі, темні на світлій.
@@ -116,11 +111,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .row,
-    .phantom {
-        animation: none;
-    }
-
     .theme-ready .bg-light,
     .theme-ready .drift,
     .theme-ready .grain,
@@ -194,16 +184,7 @@ body {
     inset: 0;
     color: var(--purple);
     pointer-events: none;
-    animation: orbit linear infinite;
-}
-
-@keyframes orbit {
-    from {
-        transform: rotate(0deg) translateX(var(--r)) rotate(0deg) scale(var(--s));
-    }
-    to {
-        transform: rotate(360deg) translateX(var(--r)) rotate(-360deg) scale(var(--s));
-    }
+    will-change: transform;   /* рух рахує js/app.js */
 }
 
 :root[data-theme="light"] .site-name {
