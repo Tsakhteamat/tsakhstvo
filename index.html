@@ -58,6 +58,12 @@
                 <a class="card" href="/portfolio">
                     <span class="card-name" data-i18n="portfolio">портфоліо</span>
                     <span class="card-hint" data-i18n="details">натисни для подробиць</span>
+                    <!-- Фон: три смуги з прев'ю найкращих відео, кожна крутить свої по черзі (js/home.js) -->
+                    <span class="card-reels" id="portfolio-reels" aria-hidden="true">
+                        <video muted playsinline preload="none"></video>
+                        <video muted playsinline preload="none"></video>
+                        <video muted playsinline preload="none"></video>
+                    </span>
                 </a>
                 <a class="card" href="#">
                     <span class="card-name" data-i18n="projects">мої проєкти</span>

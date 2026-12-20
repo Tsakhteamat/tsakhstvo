@@ -100,6 +100,7 @@ function showFront() {
         card.inert = !isFront;   // клікнути й перейти табом можна лише по передній
     });
     labelTurns();
+    updateReel();
 }
 
 // Біля кожної кнопки підписано, який розділ вона поверне наперед
@@ -135,6 +136,65 @@ ring.parentElement.addEventListener('pointerup', (event) => {
     swipeStart = null;
     if (Math.abs(shift) > 40) turnRing(shift < 0 ? 1 : -1);
 });
+
+// ---------- Прев'ю в картці «портфоліо» ----------
+// Три смуги на фоні картки, кожна по черзі крутить свою частину найкращих відео.
+// Грають лише тоді, коли картка спереду і коло на екрані, інакше на паузі, щоб не вантажити комп
+const reelCard = document.getElementById('portfolio-reels').closest('.card');
+const reels = [...document.querySelectorAll('#portfolio-reels video')].map((element) => ({ element, clips: [], index: 0 }));
+let ringVisible = false;
+
+const REEL_SPEED = 0.75;   // трохи сповільнені, щоб на фоні не мельтешило
+
+function showReelClip(reel) {
+    const clip = reel.clips[reel.index];
+    reel.element.src = clip.preview;
+    reel.element.poster = clip.poster;
+    reel.element.playbackRate = REEL_SPEED;   // нове джерело скидає швидкість, тому ставимо щоразу
+    reel.element.defaultPlaybackRate = REEL_SPEED;
+}
+
+// Грає одна смуга за раз: доиграла — показує наступне своє відео на паузі, а естафету бере наступна смуга
+let activeReel = 0;
+
+function updateReel() {
+    const playing = ringVisible && reelCard.classList.contains('is-front');
+    reels.forEach((reel, i) => {
+        if (reel.clips.length === 0) return;
+        if (playing && i === activeReel) reel.element.play().catch(() => {});   // автозапуск може заборонити браузер — тоді лишається постер
+        else reel.element.pause();
+    });
+}
+
+reels.forEach((reel, i) => {
+    reel.element.addEventListener('ended', () => {
+        reel.index = (reel.index + 1) % reel.clips.length;
+        showReelClip(reel);
+        activeReel = (i + 1) % reels.length;
+        updateReel();
+    });
+});
+
+new IntersectionObserver(([entry]) => {
+    ringVisible = entry.isIntersecting;
+    updateReel();
+}).observe(ring);
+
+fetch('data/videos.json')
+    .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+    })
+    .then((data) => {
+        // найкращі роздаємо по смугах по черзі: 1-ше, 4-те, 7-ме — у першу і так далі
+        data.videos.filter((video) => video.tags.includes('best'))
+            .forEach((video, i) => reels[i % reels.length].clips.push(video));
+        for (const reel of reels) {
+            if (reel.clips.length > 0) showReelClip(reel);
+        }
+        updateReel();
+    })
+    .catch((error) => console.error('Не вдалося завантажити data/videos.json:', error));
 
 layoutRing();
 addEventListener('resize', layoutRing);

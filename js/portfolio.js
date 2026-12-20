@@ -43,10 +43,15 @@ const TAG_ICONS = {
     note: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     mashup: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+    chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4ZM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+    star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/>',
     tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1"/>',
     cross: '<path d="M6 6l12 12M18 6 6 18"/>',
 };
 const GROUP_ICONS = { music: 'note' };
+
+// Теги, які на картці відео показуються першими й виділяються
+const CARD_MARKED_TAGS = ['best', 'old'];
 
 function iconSvg(name) {
     return `<svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TAG_ICONS[name] || TAG_ICONS.tag}</svg>`;
@@ -190,7 +195,28 @@ function renderGrid() {
         title.className = 'video-card-title';
         title.textContent = video.title[root.lang];
 
-        button.append(preview, title);
+        // Теги відео під назвою, щоб видно було, що це, ще до відкриття
+        const tags = document.createElement('span');
+        tags.className = 'video-card-tags';
+        // «найкращі» і «старе» йдуть першими й виділені іконкою, решта — приглушеним текстом
+        const marked = CARD_MARKED_TAGS.filter((key) => video.tags.includes(key));
+        for (const key of [...marked, ...video.tags.filter((key) => !marked.includes(key))]) {
+            const tag = document.createElement('span');
+            if (marked.includes(key)) {
+                tag.className = `card-tag-marked card-tag-${key}`;
+                tag.innerHTML = tagIcon(key);
+                tag.append(tagName(key));
+            } else {
+                tag.textContent = tagName(key);
+            }
+            tags.appendChild(tag);
+        }
+
+        const caption = document.createElement('span');
+        caption.className = 'video-card-caption';
+        caption.append(title, tags);
+
+        button.append(preview, caption);
         button.addEventListener('click', () => showVideo(video));
         button.addEventListener('pointerenter', (event) => {
             if (event.pointerType === 'mouse') startPreview(preview);
@@ -208,7 +234,9 @@ function renderGrid() {
 // ---------- Віконце з відео ----------
 function fillDialog(video) {
     document.getElementById('video-title').textContent = video.title[root.lang];
-    document.getElementById('video-description').textContent = video.description[root.lang];
+    const description = document.getElementById('video-description');
+    description.textContent = video.description[root.lang];
+    description.hidden = description.textContent === '';   // не в усіх відео є опис
     const tagList = document.getElementById('video-tags');
     tagList.replaceChildren(...video.tags.map((key) => {
         const item = document.createElement('li');
@@ -228,11 +256,27 @@ function showVideo(video) {
         frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         frame.allowFullscreen = true;
         videoPlayer.replaceChildren(frame);
+    } else if (video.video) {
+        // Поки відео нема на YouTube, граємо власний файл з R2 (media.tsakhstvo.xyz)
+        const player = document.createElement('video');
+        player.src = video.video;
+        player.poster = video.poster;
+        player.controls = true;
+        player.autoplay = true;
+        player.playsInline = true;
+        // Файл ще не залитий або не відкрився — показуємо ту саму заглушку, а не биту рамку плеєра
+        player.addEventListener('error', () => {
+            const placeholder = document.createElement('p');
+            placeholder.className = 'video-placeholder';
+            placeholder.textContent = text('videoSoon');
+            videoPlayer.replaceChildren(placeholder);
+        });
+        videoPlayer.replaceChildren(player);
     } else {
-        // Заглушка, поки відео не залите на YouTube
+        // Заглушка, поки відео ще ніде не залите
         const placeholder = document.createElement('p');
         placeholder.className = 'video-placeholder';
-        placeholder.textContent = text('youtubeSoon');
+        placeholder.textContent = text('videoSoon');
         videoPlayer.replaceChildren(placeholder);
     }
     videoDialog.showModal();
@@ -279,6 +323,10 @@ fetch('data/videos.json')
     })
     .then((data) => {
         catalog = data;
+        // Теги з "default": true (наприклад, «найкращі») увімкнені одразу при відкритті сторінки
+        for (const [key, tag] of Object.entries(catalog.tags)) {
+            if (tag.default) selectedTags.add(key);
+        }
         renderFilter();
         renderGrid();
     })

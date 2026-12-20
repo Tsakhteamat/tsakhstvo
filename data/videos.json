@@ -1,67 +1,712 @@
 {
     "tags": {
-        "edit":     { "group": "type", "icon": "film",   "uk": "едіт",     "en": "edit" },
-        "cut":      { "group": "type", "icon": "scissors",   "uk": "нарізка",  "en": "cut" },
-        "ad":       { "group": "type", "icon": "megaphone",   "uk": "реклама",  "en": "ad" },
-        "author-1": { "group": "music",  "uk": "автор 1",  "en": "artist 1" },
-        "author-2": { "group": "music",  "uk": "автор 2",  "en": "artist 2" },
-        "old":      { "group": "extra", "icon": "clock",  "uk": "старе",    "en": "old" },
-        "mashup":   { "group": "extra", "icon": "mashup",  "uk": "мешап",    "en": "mashup" }
+        "edit": {
+            "group": "type",
+            "icon": "film",
+            "uk": "едіт",
+            "en": "edit"
+        },
+        "cut": {
+            "group": "type",
+            "icon": "scissors",
+            "uk": "нарізка",
+            "en": "cut"
+        },
+        "ad": {
+            "group": "type",
+            "icon": "megaphone",
+            "uk": "реклама",
+            "en": "ad"
+        },
+        "sewerslvt": {
+            "group": "music",
+            "uk": "sewerslvt",
+            "en": "sewerslvt"
+        },
+        "cynthoni": {
+            "group": "music",
+            "uk": "cynthoni",
+            "en": "cynthoni"
+        },
+        "usedcvnt": {
+            "group": "music",
+            "uk": "usedcvnt",
+            "en": "usedcvnt"
+        },
+        "tokyona": {
+            "group": "music",
+            "uk": "tokyona",
+            "en": "tokyona"
+        },
+        "blksmiith": {
+            "group": "music",
+            "uk": "blksmiith",
+            "en": "blksmiith"
+        },
+        "kleave-zxnc-polaris": {
+            "group": "music",
+            "uk": "kleave & zxnc & polaris",
+            "en": "kleave & zxnc & polaris"
+        },
+        "shurov": {
+            "group": "music",
+            "uk": "Дмитро Шуров",
+            "en": "Dmytro Shurov"
+        },
+        "best": {
+            "group": "extra",
+            "icon": "star",
+            "uk": "найкраще",
+            "en": "best",
+            "default": true
+        },
+        "old": {
+            "group": "extra",
+            "icon": "clock",
+            "uk": "старе",
+            "en": "old"
+        },
+        "mashup": {
+            "group": "extra",
+            "icon": "mashup",
+            "uk": "мешап",
+            "en": "mashup"
+        },
+        "ai": {
+            "group": "extra",
+            "icon": "chip",
+            "uk": "AI",
+            "en": "AI"
+        }
     },
     "videos": [
         {
-            "id": "placeholder-1",
-            "title": { "uk": "заглушка 1", "en": "placeholder 1" },
-            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
-            "tags": ["edit", "author-1"],
+            "id": "vivaldi-operaton-edit",
+            "title": {
+                "uk": "операція vivaldi",
+                "en": "operation vivaldi"
+            },
+            "description": {
+                "uk": "музика: aesthetics of self-destruction — usedcvnt",
+                "en": "music: aesthetics of self-destruction — usedcvnt"
+            },
+            "tags": [
+                "edit",
+                "usedcvnt",
+                "best"
+            ],
             "youtube": "",
-            "preview": "video/prequel.mp4",
-            "poster": "video/prequel-poster.jpg"
+            "video": "https://media.tsakhstvo.xyz/full/vivaldi-operaton-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/vivaldi-operaton-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/vivaldi-operaton-edit.jpg"
         },
         {
-            "id": "placeholder-2",
-            "title": { "uk": "заглушка 2", "en": "placeholder 2" },
-            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
-            "tags": ["edit", "author-2", "mashup"],
+            "id": "moscow-drone-attack-edit",
+            "title": {
+                "uk": "дрони над москвою",
+                "en": "drones over moscow"
+            },
+            "description": {
+                "uk": "музика: EVIL J0RDAN (Cynthoni Remix)",
+                "en": "music: EVIL J0RDAN (Cynthoni Remix)"
+            },
+            "tags": [
+                "edit",
+                "cynthoni",
+                "best"
+            ],
             "youtube": "",
-            "preview": "video/prequel.mp4",
-            "poster": "video/prequel-poster.jpg"
+            "video": "https://media.tsakhstvo.xyz/full/moscow-drone-attack-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/moscow-drone-attack-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/moscow-drone-attack-edit.jpg"
         },
         {
-            "id": "placeholder-3",
-            "title": { "uk": "заглушка 3", "en": "placeholder 3" },
-            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
-            "tags": ["cut"],
+            "id": "me-playing-deltarune-but-i-hate-this-boss",
+            "title": {
+                "uk": "deltarune: бос, якого я ненавиджу",
+                "en": "deltarune: the boss i hate"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "cut",
+                "best"
+            ],
             "youtube": "",
-            "preview": "video/prequel.mp4",
-            "poster": "video/prequel-poster.jpg"
+            "video": "https://media.tsakhstvo.xyz/full/me-playing-deltarune-but-i-hate-this-boss.mp4",
+            "preview": "https://media.tsakhstvo.xyz/me-playing-deltarune-but-i-hate-this-boss.mp4",
+            "poster": "https://media.tsakhstvo.xyz/me-playing-deltarune-but-i-hate-this-boss.jpg"
         },
         {
-            "id": "placeholder-4",
-            "title": { "uk": "заглушка 4", "en": "placeholder 4" },
-            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
-            "tags": ["ad"],
+            "id": "kviter-video1-amazon-16x9",
+            "title": {
+                "uk": "kviter — насіння ротиків (amazon)",
+                "en": "kviter — snapdragon seeds (amazon)"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "ad",
+                "ai",
+                "best"
+            ],
             "youtube": "",
-            "preview": "video/prequel.mp4",
-            "poster": "video/prequel-poster.jpg"
+            "video": "https://media.tsakhstvo.xyz/full/kviter-video1-amazon-16x9.mp4",
+            "preview": "https://media.tsakhstvo.xyz/kviter-video1-amazon-16x9.mp4",
+            "poster": "https://media.tsakhstvo.xyz/kviter-video1-amazon-16x9.jpg"
         },
         {
-            "id": "placeholder-5",
-            "title": { "uk": "заглушка 5", "en": "placeholder 5" },
-            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
-            "tags": ["edit", "author-1", "old"],
+            "id": "kviter-video2-tiktok-9x16",
+            "title": {
+                "uk": "kviter — вирощуємо ротики (tiktok)",
+                "en": "kviter — growing snapdragons (tiktok)"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "ad",
+                "ai",
+                "best"
+            ],
             "youtube": "",
-            "preview": "video/prequel.mp4",
-            "poster": "video/prequel-poster.jpg"
+            "video": "https://media.tsakhstvo.xyz/full/kviter-video2-tiktok-9x16.mp4",
+            "preview": "https://media.tsakhstvo.xyz/kviter-video2-tiktok-9x16.mp4",
+            "poster": "https://media.tsakhstvo.xyz/kviter-video2-tiktok-9x16.jpg"
         },
         {
-            "id": "placeholder-6",
-            "title": { "uk": "заглушка 6", "en": "placeholder 6" },
-            "description": { "uk": "Тут буде короткий опис відео.", "en": "A short description of the video goes here." },
-            "tags": ["cut", "old"],
+            "id": "epilepsy-warn-bad-trip-edit-of-my-friend",
+            "title": {
+                "uk": "бед-тріп друга (обережно: спалахи)",
+                "en": "friend's bad trip (flashing lights warning)"
+            },
+            "description": {
+                "uk": "музика: blissful overdose — sewerslvt",
+                "en": "music: blissful overdose — sewerslvt"
+            },
+            "tags": [
+                "edit",
+                "sewerslvt"
+            ],
             "youtube": "",
-            "preview": "video/prequel.mp4",
-            "poster": "video/prequel-poster.jpg"
+            "video": "https://media.tsakhstvo.xyz/full/epilepsy-warn-bad-trip-edit-of-my-friend.mp4",
+            "preview": "https://media.tsakhstvo.xyz/epilepsy-warn-bad-trip-edit-of-my-friend.mp4",
+            "poster": "https://media.tsakhstvo.xyz/epilepsy-warn-bad-trip-edit-of-my-friend.jpg"
+        },
+        {
+            "id": "attachment-edit",
+            "title": {
+                "uk": "attachment",
+                "en": "attachment"
+            },
+            "description": {
+                "uk": "музика: the feeling is gone — cynthoni",
+                "en": "music: the feeling is gone — cynthoni"
+            },
+            "tags": [
+                "edit",
+                "cynthoni"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/attachment-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/attachment-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/attachment-edit.jpg"
+        },
+        {
+            "id": "clone-drone-in-the-danger-zone-edit-lazy-one",
+            "title": {
+                "uk": "clone drone in the danger zone",
+                "en": "clone drone in the danger zone"
+            },
+            "description": {
+                "uk": "музика: SLVTCRVSHER — cynthoni",
+                "en": "music: SLVTCRVSHER — cynthoni"
+            },
+            "tags": [
+                "edit",
+                "cynthoni"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/clone-drone-in-the-danger-zone-edit-lazy-one.mp4",
+            "preview": "https://media.tsakhstvo.xyz/clone-drone-in-the-danger-zone-edit-lazy-one.mp4",
+            "poster": "https://media.tsakhstvo.xyz/clone-drone-in-the-danger-zone-edit-lazy-one.jpg"
+        },
+        {
+            "id": "faith-the-unholy-trinity-edit",
+            "title": {
+                "uk": "faith: the unholy trinity",
+                "en": "faith: the unholy trinity"
+            },
+            "description": {
+                "uk": "музика: sr2odet — blksmiith",
+                "en": "music: sr2odet — blksmiith"
+            },
+            "tags": [
+                "edit",
+                "blksmiith",
+                "old"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/faith-the-unholy-trinity-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/faith-the-unholy-trinity-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/faith-the-unholy-trinity-edit.jpg"
+        },
+        {
+            "id": "lacey-games-edit",
+            "title": {
+                "uk": "lacey's games",
+                "en": "lacey's games"
+            },
+            "description": {
+                "uk": "музика: mr. Killmyself — sewerslvt",
+                "en": "music: mr. Killmyself — sewerslvt"
+            },
+            "tags": [
+                "edit",
+                "sewerslvt"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/lacey-games-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/lacey-games-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/lacey-games-edit.jpg"
+        },
+        {
+            "id": "milk-outside-the-bag-of-milk-edit",
+            "title": {
+                "uk": "milk outside a bag of milk",
+                "en": "milk outside a bag of milk"
+            },
+            "description": {
+                "uk": "музика: Love me deeply (dont) — tokyona",
+                "en": "music: Love me deeply (dont) — tokyona"
+            },
+            "tags": [
+                "edit",
+                "tokyona"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/milk-outside-the-bag-of-milk-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/milk-outside-the-bag-of-milk-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/milk-outside-the-bag-of-milk-edit.jpg"
+        },
+        {
+            "id": "music-edit",
+            "title": {
+                "uk": "нічне місто",
+                "en": "night city"
+            },
+            "description": {
+                "uk": "музика: Hi hight — sewerslvt",
+                "en": "music: Hi hight — sewerslvt"
+            },
+            "tags": [
+                "edit",
+                "sewerslvt"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/music-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/music-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/music-edit.jpg"
+        },
+        {
+            "id": "spotify-wrapped-edit-idk",
+            "title": {
+                "uk": "мій spotify wrapped",
+                "en": "my spotify wrapped"
+            },
+            "description": {
+                "uk": "музика: self distruction worldwide broadcast — sewerslvt",
+                "en": "music: self distruction worldwide broadcast — sewerslvt"
+            },
+            "tags": [
+                "edit",
+                "sewerslvt"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/spotify-wrapped-edit-idk.mp4",
+            "preview": "https://media.tsakhstvo.xyz/spotify-wrapped-edit-idk.mp4",
+            "poster": "https://media.tsakhstvo.xyz/spotify-wrapped-edit-idk.jpg"
+        },
+        {
+            "id": "putin-trump-on-alaska-edit",
+            "title": {
+                "uk": "путін і трамп на алясці",
+                "en": "putin & trump in alaska"
+            },
+            "description": {
+                "uk": "музика: Quebra cranios II — kleave & zxnc & polaris",
+                "en": "music: Quebra cranios II — kleave & zxnc & polaris"
+            },
+            "tags": [
+                "edit",
+                "kleave-zxnc-polaris",
+                "old"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/putin-trump-on-alaska-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/putin-trump-on-alaska-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/putin-trump-on-alaska-edit.jpg"
+        },
+        {
+            "id": "discipline-meme-edit",
+            "title": {
+                "uk": "дисципліна",
+                "en": "discipline"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "edit",
+                "best"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/discipline-meme-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/discipline-meme-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/discipline-meme-edit.jpg"
+        },
+        {
+            "id": "cool-meme-for-friends",
+            "title": {
+                "uk": "#savexoxol",
+                "en": "#savexoxol"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "edit"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/cool-meme-for-friends.mp4",
+            "preview": "https://media.tsakhstvo.xyz/cool-meme-for-friends.mp4",
+            "poster": "https://media.tsakhstvo.xyz/cool-meme-for-friends.jpg"
+        },
+        {
+            "id": "bf-1-edit",
+            "title": {
+                "uk": "battlefield 1 × слуга народу",
+                "en": "battlefield 1 × servant of the people"
+            },
+            "description": {
+                "uk": "музика: OST «Слуга народу» — Дмитро Шуров",
+                "en": "music: OST «Слуга народу» — Dmytro Shurov"
+            },
+            "tags": [
+                "edit",
+                "shurov"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/bf-1-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/bf-1-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/bf-1-edit.jpg"
+        },
+        {
+            "id": "repo-but-i-swear-to-clown",
+            "title": {
+                "uk": "repo, клянусь клоуном",
+                "en": "repo, i swear to clown"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "cut",
+                "old"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/repo-but-i-swear-to-clown.mp4",
+            "preview": "https://media.tsakhstvo.xyz/repo-but-i-swear-to-clown.mp4",
+            "poster": "https://media.tsakhstvo.xyz/repo-but-i-swear-to-clown.jpg"
+        },
+        {
+            "id": "me-playing-deltarune-but-my-friend-make-stupid-noises-with-s",
+            "title": {
+                "uk": "deltarune під саундпад друга",
+                "en": "deltarune with my friend's soundpad"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "cut"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/me-playing-deltarune-but-my-friend-make-stupid-noises-with-s.mp4",
+            "preview": "https://media.tsakhstvo.xyz/me-playing-deltarune-but-my-friend-make-stupid-noises-with-s.mp4",
+            "poster": "https://media.tsakhstvo.xyz/me-playing-deltarune-but-my-friend-make-stupid-noises-with-s.jpg"
+        },
+        {
+            "id": "my-gf-playing-horses-but-her-demo-very-shitty",
+            "title": {
+                "uk": "дівчина грає в horses",
+                "en": "my girlfriend plays horses"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "cut"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/my-gf-playing-horses-but-her-demo-very-shitty.mp4",
+            "preview": "https://media.tsakhstvo.xyz/my-gf-playing-horses-but-her-demo-very-shitty.mp4",
+            "poster": "https://media.tsakhstvo.xyz/my-gf-playing-horses-but-her-demo-very-shitty.jpg"
+        },
+        {
+            "id": "our-discord-gameplay",
+            "title": {
+                "uk": "наш діскорд",
+                "en": "our discord call"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "cut"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/our-discord-gameplay.mp4",
+            "preview": "https://media.tsakhstvo.xyz/our-discord-gameplay.mp4",
+            "poster": "https://media.tsakhstvo.xyz/our-discord-gameplay.jpg"
+        },
+        {
+            "id": "edit-for-my-friends-birthday",
+            "title": {
+                "uk": "на день народження друга",
+                "en": "for my friend's birthday"
+            },
+            "description": {
+                "uk": "музика: inhuman — usedcvnt. колаб із kstealer, моя частина друга",
+                "en": "music: inhuman — usedcvnt. collab with kstealer, my part is the second one"
+            },
+            "tags": [
+                "edit",
+                "usedcvnt"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/edit-for-my-friends-birthday.mp4",
+            "preview": "https://media.tsakhstvo.xyz/edit-for-my-friends-birthday.mp4",
+            "poster": "https://media.tsakhstvo.xyz/edit-for-my-friends-birthday.jpg"
+        },
+        {
+            "id": "edit-about-my-friend",
+            "title": {
+                "uk": "про друга",
+                "en": "about my friend"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "edit"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/edit-about-my-friend.mp4",
+            "preview": "https://media.tsakhstvo.xyz/edit-about-my-friend.mp4",
+            "poster": "https://media.tsakhstvo.xyz/edit-about-my-friend.jpg"
+        },
+        {
+            "id": "my-ctf-team-edit",
+            "title": {
+                "uk": "моя ctf-команда",
+                "en": "my ctf team"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "edit"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/my-ctf-team-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/my-ctf-team-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/my-ctf-team-edit.jpg"
+        },
+        {
+            "id": "minecraft-clan-edit",
+            "title": {
+                "uk": "клан у minecraft",
+                "en": "minecraft clan"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "edit"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/minecraft-clan-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/minecraft-clan-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/minecraft-clan-edit.jpg"
+        },
+        {
+            "id": "evangelion-edit",
+            "title": {
+                "uk": "evangelion",
+                "en": "evangelion"
+            },
+            "description": {
+                "uk": "музика: Perpetual Descent — tokyona",
+                "en": "music: Perpetual Descent — tokyona"
+            },
+            "tags": [
+                "edit",
+                "tokyona",
+                "best"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/evangelion-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/evangelion-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/evangelion-edit.jpg"
+        },
+        {
+            "id": "non-formal-education-edit",
+            "title": {
+                "uk": "неформальна освіта",
+                "en": "non-formal education"
+            },
+            "description": {
+                "uk": "музика: leaked demo (ultraviolet album) — usedcvnt",
+                "en": "music: leaked demo (ultraviolet album) — usedcvnt"
+            },
+            "tags": [
+                "edit",
+                "usedcvnt",
+                "best"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/non-formal-education-edit.mp4",
+            "preview": "https://media.tsakhstvo.xyz/non-formal-education-edit.mp4",
+            "poster": "https://media.tsakhstvo.xyz/non-formal-education-edit.jpg"
+        },
+        {
+            "id": "something-random-idk-i-just-like-this-one",
+            "title": {
+                "uk": "щось рандомне",
+                "en": "something random"
+            },
+            "description": {
+                "uk": "музика: cold steel — sewerslvt",
+                "en": "music: cold steel — sewerslvt"
+            },
+            "tags": [
+                "edit",
+                "sewerslvt"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/something-random-idk-i-just-like-this-one.mp4",
+            "preview": "https://media.tsakhstvo.xyz/something-random-idk-i-just-like-this-one.mp4",
+            "poster": "https://media.tsakhstvo.xyz/something-random-idk-i-just-like-this-one.jpg"
+        },
+        {
+            "id": "my-my-friends-fav-music",
+            "title": {
+                "uk": "улюблена музика моя й друзів",
+                "en": "my & my friends' favourite music"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "edit",
+                "best"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/my-my-friends-fav-music.mp4",
+            "preview": "https://media.tsakhstvo.xyz/my-my-friends-fav-music.mp4",
+            "poster": "https://media.tsakhstvo.xyz/my-my-friends-fav-music.jpg"
+        },
+        {
+            "id": "signalis-edit-that-i-dont-like",
+            "title": {
+                "uk": "signalis",
+                "en": "signalis"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "edit",
+                "old"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/signalis-edit-that-i-dont-like.mp4",
+            "preview": "https://media.tsakhstvo.xyz/signalis-edit-that-i-dont-like.mp4",
+            "poster": "https://media.tsakhstvo.xyz/signalis-edit-that-i-dont-like.jpg"
+        },
+        {
+            "id": "trash-mashup-videoclip-1-realy-bad",
+            "title": {
+                "uk": "треш-мешап #1",
+                "en": "trash mashup #1"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "edit",
+                "mashup"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/trash-mashup-videoclip-1-realy-bad.mp4",
+            "preview": "https://media.tsakhstvo.xyz/trash-mashup-videoclip-1-realy-bad.mp4",
+            "poster": "https://media.tsakhstvo.xyz/trash-mashup-videoclip-1-realy-bad.jpg"
+        },
+        {
+            "id": "trash-mashup-videoclip-2-realy-bad",
+            "title": {
+                "uk": "треш-мешап #2",
+                "en": "trash mashup #2"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "edit",
+                "mashup"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/trash-mashup-videoclip-2-realy-bad.mp4",
+            "preview": "https://media.tsakhstvo.xyz/trash-mashup-videoclip-2-realy-bad.mp4",
+            "poster": "https://media.tsakhstvo.xyz/trash-mashup-videoclip-2-realy-bad.jpg"
+        },
+        {
+            "id": "just-some-repo-moments-skip-this-one",
+            "title": {
+                "uk": "моменти з repo",
+                "en": "repo moments"
+            },
+            "description": {
+                "uk": "",
+                "en": ""
+            },
+            "tags": [
+                "cut",
+                "old"
+            ],
+            "youtube": "",
+            "video": "https://media.tsakhstvo.xyz/full/just-some-repo-moments-skip-this-one.mp4",
+            "preview": "https://media.tsakhstvo.xyz/just-some-repo-moments-skip-this-one.mp4",
+            "poster": "https://media.tsakhstvo.xyz/just-some-repo-moments-skip-this-one.jpg"
         }
     ]
 }

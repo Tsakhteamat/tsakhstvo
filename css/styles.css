@@ -294,6 +294,68 @@ body {
     transition: opacity .4s ease;
 }
 
+/* Фон картки «портфоліо»: три менші відео цілим кадром 16:9, драбинкою зліва-справа, текст поверх */
+.card-reels {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    transition: opacity .4s ease;
+}
+
+.card-reels video {
+    position: absolute;
+    width: 58%;   /* висота кадру ≈24.5% картки: три влазять під назвою без перекриття */
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    object-fit: cover;
+    background: var(--black);
+}
+
+.card-reels video:nth-child(1) {
+    top: 22%;
+    left: 7%;
+}
+
+.card-reels video:nth-child(2) {
+    top: 48.5%;
+    right: 6%;
+}
+
+.card-reels video:nth-child(3) {
+    top: 75%;
+    left: 11%;
+}
+
+/* Картки кола криві, кожна по-своєму: кути трохи зсунуті, як відео драбинкою */
+.card {
+    border-radius: 0;
+    clip-path: polygon(3% 1.5%, 97% 0, 100% 97%, 0 100%);
+}
+
+.card:nth-child(2) {
+    clip-path: polygon(0 0, 98% 2.5%, 96% 100%, 2% 97.5%);
+}
+
+.card:nth-child(3) {
+    clip-path: polygon(2% 2%, 100% 0, 97.5% 98%, 0 99%);
+}
+
+.card:nth-child(4) {
+    clip-path: polygon(0 3%, 96.5% 0, 100% 100%, 3% 97%);
+}
+
+.card:not(.is-front) .card-reels {
+    opacity: 0;
+}
+
+.card-name,
+.card-hint {
+    position: relative;
+    z-index: 1;   /* над відео на фоні */
+}
+
 /* Бічні картки повернуті до нас зворотом, тому написи на них не показуємо, щоб не читались дзеркально */
 .card:not(.is-front) .card-name,
 .card:not(.is-front) .card-hint {
@@ -408,19 +470,18 @@ body {
     color: var(--glow);
 }
 
-/* Іконки контактів: на широкому екрані в рядок, на вузькому переносяться, на телефоні по дві */
+/* Іконки контактів: на широкому екрані в рядок, на середньому 4 + 4, на телефоні по дві */
 .contact-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     justify-content: center;
     gap: 1rem;
 }
 
 .contact-list li {
-    flex: 0 0 calc(50% - .5rem);
     display: flex;   /* плитки в рядку однакової висоти */
 }
 
@@ -428,9 +489,16 @@ body {
     flex: 1;
 }
 
+/* Рівні ряди без «сиріт»: 4 + 4, а коли влазять усі — 8 в один ряд (8 × 128 + 7 × 16 = 1136px) */
 @media (min-width: 640px) {
-    .contact-list li {
-        flex-basis: 128px;   /* 8 плиток стають в один ряд на екрані від ~1200px */
+    .contact-list {
+        grid-template-columns: repeat(4, 128px);
+    }
+}
+
+@media (min-width: 1180px) {
+    .contact-list {
+        grid-template-columns: repeat(8, 128px);
     }
 }
 
@@ -642,22 +710,26 @@ button.contact-link {
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    padding: 4rem 1.25rem 6rem;   /* знизу місце під підлогу */
+    gap: 1rem;
+    padding: 3rem 1.25rem 6rem;   /* знизу місце під підлогу */
+}
+
+/* Між заголовком і фільтром більше місця, ніж між фільтром і сіткою: фільтр і відео — одна група */
+.portfolio .contacts-call {
+    margin-bottom: 1rem;
 }
 
 /* Теги: кнопки без рамки, як плитки контактів, з іконкою; вибраний тег залитий фіолетовим */
 .tag-filter {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: .5rem;
 }
 
 .tag-row {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: .5rem;
 }
 
@@ -720,17 +792,15 @@ button.contact-link {
     opacity: .8;
 }
 
-/* Поле «активні фільтри»: підпис, вибрані теги, «скинути все» */
+/* Рядок «активні фільтри»: підпис, вибрані теги, «скинути все». Без плашки, щоб не додавати ще одну коробку.
+   Висота як у кнопки тегу, тож сітка не стрибає, коли теги з'являються */
 .active-filters {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: .5rem .75rem;
     min-height: 2.5rem;
-    padding: .5rem 1rem;
-    border-radius: 8px;
-    background: rgba(5, 1, 12, .55);
+    color: var(--light);
 }
 
 .active-label,
@@ -770,7 +840,6 @@ button.contact-link {
 }
 
 :root[data-theme="light"] .active-filters {
-    background: rgba(244, 239, 255, .7);
     color: var(--deep);
 }
 
@@ -802,7 +871,7 @@ button.contact-link {
 
 .video-card:hover {
     background: #1C0F35;
-    transform: translateY(-4px);
+    transform: translateY(-2px);
 }
 
 .video-card:active {
@@ -817,8 +886,44 @@ button.contact-link {
     background: var(--black);
 }
 
-.video-card-title {
+.video-card-caption {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
     padding: .75rem 1rem;
+}
+
+.video-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .75rem;   /* теги з кількох слів (Дмитро Шуров) не зливаються з сусідніми */
+    font-size: .75rem;
+}
+
+.video-card-tags > span {
+    opacity: .65;
+}
+
+/* «найкращі» і «старе»: повна яскравість та іконка, «найкращі» ще й світлим кольором */
+.video-card-tags > .card-tag-marked {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    opacity: 1;
+}
+
+.card-tag-marked .tag-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.card-tag-best {
+    color: var(--glow);
+}
+
+:root[data-theme="light"] .card-tag-best {
+    color: var(--purple);
 }
 
 :root[data-theme="light"] .video-card {
@@ -860,11 +965,18 @@ button.contact-link {
     background: var(--black);
 }
 
-.video-player iframe {
+.video-player iframe,
+.video-player video {
     display: block;
     width: 100%;
     height: 100%;
     border: 0;
+}
+
+/* вертикальні відео вписуються в рамку 16:9 з чорними полями, а не обрізаються */
+.video-player video {
+    object-fit: contain;
+    background: #000000;
 }
 
 .video-placeholder {
@@ -888,7 +1000,6 @@ button.contact-link {
 .video-description {
     margin: 0;
     max-width: 60ch;
-    opacity: .8;
 }
 
 .video-tags {
@@ -899,12 +1010,7 @@ button.contact-link {
     flex-wrap: wrap;
     gap: .25rem 1rem;
     font-size: .875rem;
-    color: var(--light);
-    opacity: .8;
-}
-
-:root[data-theme="light"] .video-tags {
-    color: #5B2DB0;
+    opacity: .65;
 }
 
 @media (min-width: 640px) {

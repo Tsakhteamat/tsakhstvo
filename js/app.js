@@ -90,7 +90,7 @@ const TEXTS = {
         contactsList: 'Контакти', close: 'закрити',
         viberHint: 'відскануй камерою телефона або у Viber', viberQrAlt: 'QR-код Viber',
         tagsLabel: 'Теги', resetTags: 'скинути все', activeFilters: 'активні фільтри:', noFilters: 'нічого не вибрано', removeTag: 'Прибрати тег', noVideos: 'з такими тегами відео немає',
-        youtubeSoon: 'відео скоро буде на YouTube', loadError: 'не вдалося завантажити відео, онови сторінку',
+        videoSoon: 'відео скоро з\'явиться', loadError: 'не вдалося завантажити відео, онови сторінку',
     },
     en: {
         dark: 'dark', light: 'light', theme: 'Theme', lang: 'Language',
@@ -103,7 +103,7 @@ const TEXTS = {
         contactsList: 'Contacts', close: 'close',
         viberHint: 'scan it with your phone camera or in Viber', viberQrAlt: 'Viber QR code',
         tagsLabel: 'Tags', resetTags: 'clear all', activeFilters: 'active filters:', noFilters: 'nothing selected', removeTag: 'Remove tag', noVideos: 'no videos with these tags',
-        youtubeSoon: 'the video is coming to YouTube soon', loadError: 'couldn\'t load the videos, refresh the page',
+        videoSoon: 'the video is coming soon', loadError: 'couldn\'t load the videos, refresh the page',
     },
 };
 
