@@ -21,8 +21,16 @@
     <div class="drift" id="drift" aria-hidden="true"></div>
     <div class="grain grain-dark" aria-hidden="true"></div>
     <div class="grain grain-light" aria-hidden="true"></div>
+    <!-- Приглушення фону: густішає, поки титулка їде вгору (прозорість ставить js/app.js).
+         У темній темі фон іде в темряву, у світлій — бліде до світлого -->
+    <div class="dim" id="dim" aria-hidden="true">
+        <div class="dim-dark"></div>
+        <div class="dim-light"></div>
+    </div>
 
-    <main class="hall">
+    <main>
+    <!-- Титулка: перший екран -->
+    <section class="hall">
         <!-- Навколо назви кружляють її фантомні копії (додає js/app.js) -->
         <div class="title" id="title">
             <h1 class="site-name">tsakhstvo</h1>
@@ -34,6 +42,41 @@
                    aria-describedby="sound-hint"></video>
             <p class="sound-hint" id="sound-hint">тапни, щоб увімкнути звук</p>
         </div>
+    </section>
+
+    <!-- Розділи сайту: картки стоять по колу, спереду одна (на старті завжди «портфоліо»);
+         коло крутять кнопки, стрілки або свайп. Біля кнопок підписано, який розділ там -->
+    <!-- TODO: посилання, коли будуть сторінки й посилання на TikTok -->
+    <nav class="sections" aria-label="Розділи">
+        <button type="button" class="ring-turn" id="ring-prev">
+            <span class="ring-arrow" aria-hidden="true">‹</span>
+            <span class="ring-label" id="ring-prev-label"></span>
+        </button>
+        <div class="ring-stage">
+            <div class="ring" id="ring">
+                <a class="card" href="#">
+                    <span class="card-name" data-i18n="portfolio">портфоліо</span>
+                    <span class="card-hint" data-i18n="details">натисни для подробиць</span>
+                </a>
+                <a class="card" href="#">
+                    <span class="card-name" data-i18n="projects">мої проєкти</span>
+                    <span class="card-hint" data-i18n="details">натисни для подробиць</span>
+                </a>
+                <a class="card" href="#">
+                    <span class="card-name">tiktok</span>
+                    <span class="card-hint" data-i18n="details">натисни для подробиць</span>
+                </a>
+                <a class="card" href="#">
+                    <span class="card-name" data-i18n="about">про мене</span>
+                    <span class="card-hint" data-i18n="details">натисни для подробиць</span>
+                </a>
+            </div>
+        </div>
+        <button type="button" class="ring-turn" id="ring-next">
+            <span class="ring-arrow" aria-hidden="true">›</span>
+            <span class="ring-label" id="ring-next-label"></span>
+        </button>
+    </nav>
     </main>
 
     <!-- Підлога: завжди видно внизу. Активний варіант перемикача яскравіший -->

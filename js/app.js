@@ -54,17 +54,109 @@ for (let i = 0; i < PHANTOMS; i++) {
     title.prepend(phantom);
 }
 
+// ---------- Затемнення фону при прокрутці ----------
+// Поки титулка їде вгору, фон темнішає; міняється лише прозорість одного шару, тож без перемальовування
+const dim = document.getElementById('dim');
+const DIM_MAX = 0.85;
+let dimQueued = false;
+
+function updateDim() {
+    dimQueued = false;
+    const progress = Math.min(scrollY / innerHeight, 1);
+    dim.style.opacity = progress * DIM_MAX;
+}
+
+addEventListener('scroll', () => {
+    if (!dimQueued) {
+        dimQueued = true;
+        requestAnimationFrame(updateDim);
+    }
+}, { passive: true });
+updateDim();
+
+// ---------- Розділи по колу ----------
+// Картки стоять на колі; поворот рахуємо кроками без обнулення, щоб коло завжди крутилось коротшим шляхом
+const ring = document.getElementById('ring');
+const cards = [...ring.querySelectorAll('.card')];
+const STEP = 360 / cards.length;
+let turn = 0;   // скільки кроків коло вже повернулось
+
+function layoutRing() {
+    const width = ring.offsetWidth;
+    // радіус такий, щоб картки на колі не перетинались, але й не розлітались далеко
+    const radius = Math.max(width / 2 / Math.tan(Math.PI / cards.length), width * 0.8);
+    cards.forEach((card, i) => {
+        card.style.transform = `rotateY(${i * STEP}deg) translateZ(${radius}px)`;
+    });
+    ring.style.transform = `translateZ(${-radius}px) rotateY(${-turn * STEP}deg)`;
+    ring.dataset.radius = radius;
+}
+
+const cardAt = (offset) => cards[(((turn + offset) % cards.length) + cards.length) % cards.length];
+const cardName = (card) => card.querySelector('.card-name').textContent;
+
+function showFront() {
+    const front = cardAt(0);
+    cards.forEach((card) => {
+        const isFront = card === front;
+        card.classList.toggle('is-front', isFront);
+        card.inert = !isFront;   // клікнути й перейти табом можна лише по передній
+    });
+    labelTurns();
+}
+
+// Біля кожної кнопки підписано, який розділ вона поверне наперед
+function labelTurns() {
+    const prev = cardName(cardAt(-1));
+    const next = cardName(cardAt(1));
+    document.getElementById('ring-prev-label').textContent = prev;
+    document.getElementById('ring-next-label').textContent = next;
+    document.getElementById('ring-prev').setAttribute('aria-label', `${text('prev')}: ${prev}`);
+    document.getElementById('ring-next').setAttribute('aria-label', `${text('next')}: ${next}`);
+}
+
+function turnRing(direction) {
+    turn += direction;
+    ring.style.transform = `translateZ(${-ring.dataset.radius}px) rotateY(${-turn * STEP}deg)`;
+    showFront();
+}
+
+document.getElementById('ring-prev').addEventListener('click', () => turnRing(-1));
+document.getElementById('ring-next').addEventListener('click', () => turnRing(1));
+
+ring.parentElement.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') turnRing(-1);
+    if (event.key === 'ArrowRight') turnRing(1);
+});
+
+// Свайп на телефоні: зсув пальцем більше 40px повертає коло
+let swipeStart = null;
+ring.parentElement.addEventListener('pointerdown', (event) => { swipeStart = event.clientX; });
+ring.parentElement.addEventListener('pointerup', (event) => {
+    if (swipeStart === null) return;
+    const shift = event.clientX - swipeStart;
+    swipeStart = null;
+    if (Math.abs(shift) > 40) turnRing(shift < 0 ? 1 : -1);
+});
+
+layoutRing();
+addEventListener('resize', layoutRing);
+
 // ---------- Тексти uk / en ----------
 const TEXTS = {
     uk: {
         dark: 'темна', light: 'світла', theme: 'Тема', lang: 'Мова',
         contact: 'написати мені',
+        portfolio: 'портфоліо', projects: 'мої проєкти', about: 'про мене', sections: 'Розділи',
+        prev: 'Попередній розділ', next: 'Наступний розділ', details: 'натисни для подробиць',
         soundOn: 'тапни, щоб увімкнути звук', soundOff: 'тапни, щоб вимкнути звук',
         soundOnLabel: 'Увімкнути звук', soundOffLabel: 'Вимкнути звук',
     },
     en: {
         dark: 'dark', light: 'light', theme: 'Theme', lang: 'Language',
         contact: 'contact me',
+        portfolio: 'portfolio', projects: 'my projects', about: 'about me', sections: 'Sections',
+        prev: 'Previous section', next: 'Next section', details: 'tap for details',
         soundOn: 'tap to turn the sound on', soundOff: 'tap to turn the sound off',
         soundOnLabel: 'Turn sound on', soundOffLabel: 'Turn sound off',
     },
@@ -106,11 +198,14 @@ function applyLang(lang) {
     }
     themeButton.setAttribute('aria-label', text('theme'));
     langButton.setAttribute('aria-label', text('lang'));
+    document.querySelector('.sections').setAttribute('aria-label', text('sections'));
+    labelTurns();
     markActive(langButton, lang);
     updateSoundTexts();
 }
 
 applyLang(saved('lang', ['uk', 'en'], navigator.language.startsWith('uk') ? 'uk' : 'en'));
+showFront();   // після мови: підписи біля кнопок беруть тексти з TEXTS
 
 langButton.addEventListener('click', () => {
     const next = root.lang === 'uk' ? 'en' : 'uk';

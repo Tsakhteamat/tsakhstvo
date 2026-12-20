@@ -110,7 +110,8 @@ body {
    щоб при завантаженні сторінка не «перетікала» з темної у світлу. */
 .theme-ready .bg-light,
 .theme-ready .drift,
-.theme-ready .grain {
+.theme-ready .grain,
+.theme-ready .dim-light {
     transition: opacity var(--switch);
 }
 
@@ -122,9 +123,37 @@ body {
 
     .theme-ready .bg-light,
     .theme-ready .drift,
-    .theme-ready .grain {
+    .theme-ready .grain,
+    .theme-ready .dim-light {
         transition: none;
     }
+}
+
+/* Приглушення над фоном, під вмістом. Як і фон, кожна тема має свій готовий шар */
+.dim {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dim-dark,
+.dim-light {
+    position: absolute;
+    inset: 0;
+}
+
+.dim-dark {
+    background: var(--black);
+}
+
+.dim-light {
+    background: #F4EFFF;
+    opacity: 0;
+}
+
+:root[data-theme="light"] .dim-light {
+    opacity: 1;
 }
 
 /* ---------- Головна: відео по центру ---------- */
@@ -211,6 +240,159 @@ body {
     color: var(--deep);
 }
 
+/* ---------- Розділи: картки по колу ---------- */
+
+.sections {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: 4rem .5rem 6rem;   /* знизу місце під підлогу */
+    overflow-x: clip;            /* бічні картки кола не дають горизонтальної прокрутки */
+}
+
+/* Сцена з перспективою: коло обертається навколо вертикальної осі */
+.ring-stage {
+    /* картка росте з екраном: обмежена шириною, висотою (щоб влазила над підлогою) і максимумом */
+    width: min(70vw, (100svh - 12rem) * 3 / 4, 480px);
+    aspect-ratio: 3 / 4;
+    perspective: 1200px;
+    touch-action: pan-y;   /* вертикальна прокрутка сторінки лишається, горизонтальний свайп крутить коло */
+}
+
+.ring {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: 8px;
+    background: #140A26;   /* непрозорий, щоб задні картки не просвічували */
+    color: var(--light);
+    text-decoration: none;
+    opacity: .3;
+    transition: opacity .7s ease, background-color .2s ease;
+}
+
+.card.is-front {
+    opacity: 1;
+}
+
+.card.is-front:hover {
+    background: #1C0F35;
+}
+
+.card:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.card-name {
+    font-size: clamp(1.25rem, .75rem + 2vw, 2.25rem);
+    line-height: 1.1;
+}
+
+.card-hint {
+    font-size: .875rem;
+    opacity: .65;
+}
+
+.card-name,
+.card-hint {
+    transition: opacity .4s ease;
+}
+
+/* Бічні картки повернуті до нас зворотом, тому написи на них не показуємо, щоб не читались дзеркально */
+.card:not(.is-front) .card-name,
+.card:not(.is-front) .card-hint {
+    opacity: 0;
+}
+
+:root[data-theme="light"] .card {
+    background: #D6C3F7;
+    color: var(--deep);
+}
+
+:root[data-theme="light"] .card.is-front:hover {
+    background: #CBB4F4;
+}
+
+/* Кнопки повороту: просто стрілки, без плашок */
+.ring-turn {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem;
+    font: inherit;
+    color: var(--light);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.ring-arrow {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+/* Назва розділу, на який поверне кнопка */
+.ring-label {
+    font-size: .75rem;
+    line-height: 1.2;
+    text-align: center;
+    opacity: .65;
+}
+
+@media (min-width: 768px) {
+    .ring-turn {
+        width: 6rem;
+    }
+
+    .ring-label {
+        font-size: .875rem;
+    }
+}
+
+.ring-turn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+:root[data-theme="light"] .ring-turn {
+    color: var(--deep);
+}
+
+@media (min-width: 768px) {
+    .sections {
+        gap: 3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ring,
+    .card,
+    .card-name,
+    .card-hint {
+        transition: none;
+    }
+}
+
 /* ---------- Підлога ---------- */
 
 .floor {
@@ -238,6 +420,7 @@ body {
 
 .switch,
 .contact {
+    white-space: nowrap;   /* перемикачі не ламаються на два рядки */
     font: inherit;
     color: inherit;
     background: none;
@@ -249,6 +432,15 @@ body {
 
 .contact {
     margin-left: auto;
+}
+
+/* На вузьких екранах Russo One заширокий, тому підлога трохи щільніша */
+@media (max-width: 420px) {
+    .floor {
+        gap: 1rem;
+        padding: .75rem 1rem;
+        font-size: .875rem;
+    }
 }
 
 /* неактивний варіант перемикача тьмяніший */
