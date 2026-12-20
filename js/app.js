@@ -29,7 +29,8 @@ for (let i = 0; i < ROWS; i++) {
     row.style.marginLeft = -rand(0, 12) + 'em';  // рядки зсунуті один щодо одного, без рівних стовпчиків
     row.style.fontSize = (0.9 + depth * 1.3) + 'rem';
     // Тут прозорість для світлої теми; у темній весь шар додатково приглушений через --drift-k
-    row.style.opacity = (0.08 + depth * 0.16) * 2.4;
+    row.dataset.opacity = (0.08 + depth * 0.16) * 2.4;
+    row.style.opacity = row.dataset.opacity;
     row.dataset.duration = 480 - depth * 200;   // секунд на один повний цикл
     tilt.appendChild(row);
 }
@@ -37,7 +38,10 @@ for (let i = 0; i < ROWS; i++) {
 // Рух рядків рахується в спільному таймері нижче (див. «Анімація»)
 const driftRows = [...tilt.children];
 
+let driftHidden = false;   // фон вимкнений, коли титулка повністю прогорнута (див. «Затемнення»)
+
 function moveDrift(seconds) {
+    if (driftHidden) return;
     for (const row of driftRows) {
         const cycle = (seconds / row.dataset.duration) % 1;
         // Друга половина рядка — копія першої, тому зсув від -50% до 0 зациклюється без стрибка
@@ -103,8 +107,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 // ---------- Затемнення фону при прокрутці ----------
-// Поки титулка їде вгору, фон темнішає; міняється лише прозорість одного шару, тож без перемальовування
+// Поки титулка їде вгору, фон темнішає, а написи «Tsakh te amat» плавно зникають.
+// Коли титулка прогорнута повністю, написи вимикаються зовсім: малювати 36 рядків у кожному кадрі
+// повороту кола карток дорого, а під затемненням їх і так не видно.
 const dim = document.getElementById('dim');
+const drift = document.getElementById('drift');
 const DIM_MAX = 0.85;
 let dimQueued = false;
 
@@ -112,6 +119,12 @@ function updateDim() {
     dimQueued = false;
     const progress = Math.min(scrollY / innerHeight, 1);
     dim.style.opacity = progress * DIM_MAX;
+
+    driftHidden = progress >= 1;
+    drift.style.visibility = driftHidden ? 'hidden' : '';
+    for (const row of driftRows) {
+        row.style.opacity = row.dataset.opacity * (1 - progress);
+    }
 }
 
 addEventListener('scroll', () => {
