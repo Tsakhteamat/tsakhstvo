@@ -150,16 +150,20 @@ function renderActiveFilters() {
 }
 
 // ---------- Сітка ----------
-// Прев'ю грають лише на екрані: десятки відео одночасно знову змусили б комп гудіти
-const previewObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-        if (entry.isIntersecting) entry.target.play().catch(() => {});
-        else entry.target.pause();
-    }
-});
+// Прев'ю грає, лише поки на картку наведена миша (або на ній фокус з клавіатури).
+// На телефоні наведення немає, тож там видно постер, а тап одразу відкриває відео
+function startPreview(preview) {
+    preview.play().catch(() => {});   // браузер може не дати запустити — тоді лишається постер
+}
+
+// Зупиняємо й повертаємо постер, щоб картка знову виглядала як до наведення
+function stopPreview(preview) {
+    preview.pause();
+    preview.currentTime = 0;
+    preview.load();
+}
 
 function renderGrid() {
-    for (const preview of videoGrid.querySelectorAll('video')) previewObserver.unobserve(preview);
     videoGrid.replaceChildren();
 
     const videos = visibleVideos();
@@ -188,9 +192,16 @@ function renderGrid() {
 
         button.append(preview, title);
         button.addEventListener('click', () => showVideo(video));
+        button.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse') startPreview(preview);
+        });
+        button.addEventListener('pointerleave', () => stopPreview(preview));
+        button.addEventListener('focus', () => {
+            if (button.matches(':focus-visible')) startPreview(preview);   // фокус з клавіатури, а не від кліку
+        });
+        button.addEventListener('blur', () => stopPreview(preview));
         item.appendChild(button);
         videoGrid.appendChild(item);
-        previewObserver.observe(preview);
     }
 }
 
