@@ -1,3 +1,11 @@
+// ---------- Гарна адреса ----------
+// Старі посилання й закешовані сторінки можуть вести на contacts.html чи index.html.
+// Сторінка та сама, тож просто прибираємо «.html» з рядка адреси, без перезавантаження.
+if (location.pathname.endsWith('.html')) {
+    const cleanPath = location.pathname.replace(/(index)?\.html$/, '');
+    history.replaceState(null, '', cleanPath + location.search + location.hash);
+}
+
 // ---------- Фон «Tsakh te amat» ----------
 // Рядки на різній «глибині»: дальні дрібніші, тьмяніші й повільніші.
 // Кожна фраза — окремий шматок з невеликим зсувом і нахилом, щоб виглядало «від руки», але читалось.
