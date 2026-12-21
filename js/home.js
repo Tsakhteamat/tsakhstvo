@@ -100,7 +100,7 @@ function showFront() {
         card.inert = !isFront;   // клікнути й перейти табом можна лише по передній
     });
     labelTurns();
-    updateReel();
+    updateReels();
 }
 
 // Біля кожної кнопки підписано, який розділ вона поверне наперед
@@ -137,65 +137,98 @@ ring.parentElement.addEventListener('pointerup', (event) => {
     if (Math.abs(shift) > 40) turnRing(shift < 0 ? 1 : -1);
 });
 
-// ---------- Прев'ю в картці «портфоліо» ----------
-// Три смуги на фоні картки, кожна по черзі крутить свою частину найкращих відео.
+// ---------- Прев'ю в картках «портфоліо» і «проєкти» ----------
+// Три смуги на фоні картки, кожна по черзі крутить свої відео.
 // Грають лише тоді, коли картка спереду і коло на екрані, інакше на паузі, щоб не вантажити комп
-const reelCard = document.getElementById('portfolio-reels').closest('.card');
-const reels = [...document.querySelectorAll('#portfolio-reels video')].map((element) => ({ element, clips: [], index: 0 }));
+const reelGroups = [
+    createReels('portfolio-reels', 0.75),   // трохи сповільнені, щоб на фоні не мельтешило
+    createReels('projects-reels', 1),
+];
+const REEL_TURN = 6;   // секунд на одну смугу; прев'ю портфоліо коротші й закінчуються раніше
 let ringVisible = false;
 
-const REEL_SPEED = 0.75;   // трохи сповільнені, щоб на фоні не мельтешило
+function createReels(id, speed) {
+    const box = document.getElementById(id);
+    const card = box.closest('.card');
+    const reels = [...box.querySelectorAll('video')].map((element) => ({ element, clips: [], index: 0, startedAt: 0 }));
+    let active = 0;
 
-function showReelClip(reel) {
-    const clip = reel.clips[reel.index];
-    reel.element.src = clip.preview;
-    reel.element.poster = clip.poster;
-    reel.element.playbackRate = REEL_SPEED;   // нове джерело скидає швидкість, тому ставимо щоразу
-    reel.element.defaultPlaybackRate = REEL_SPEED;
+    function showClip(reel) {
+        const clip = reel.clips[reel.index];
+        reel.element.src = clip.video;
+        reel.element.poster = clip.poster;
+        reel.element.style.objectFit = clip.fit || '';
+        reel.element.playbackRate = speed;   // нове джерело скидає швидкість, тому ставимо щоразу
+        reel.element.defaultPlaybackRate = speed;
+        reel.startedAt = 0;
+    }
+
+    // Грає одна смуга за раз, решта затемнені
+    function update() {
+        const playing = ringVisible && card.classList.contains('is-front');
+        reels.forEach((reel, i) => {
+            reel.element.classList.toggle('is-active', i === active);
+            if (reel.clips.length === 0) return;
+            if (playing && i === active) reel.element.play().catch(() => {});   // автозапуск може заборонити браузер — тоді лишається постер
+            else reel.element.pause();
+        });
+    }
+
+    // Дограла — показує наступне своє відео на паузі, а естафету бере наступна смуга.
+    // Якщо відео в смуги одне, воно потім продовжиться з того ж місця
+    function pass(reel) {
+        reel.startedAt = reel.element.ended ? 0 : reel.element.currentTime;
+        if (reel.clips.length > 1) {
+            reel.index = (reel.index + 1) % reel.clips.length;
+            showClip(reel);
+        }
+        active = (reels.indexOf(reel) + 1) % reels.length;
+        update();
+    }
+
+    for (const reel of reels) {
+        const isActive = () => reels[active] === reel;
+        reel.element.addEventListener('ended', () => { if (isActive()) pass(reel); });
+        reel.element.addEventListener('timeupdate', () => {
+            if (isActive() && reel.element.currentTime - reel.startedAt > REEL_TURN) pass(reel);
+        });
+    }
+
+    // Роздає відео по смугах по черзі: 1-ше, 4-те, 7-ме — у першу і так далі
+    function setClips(clips) {
+        clips.forEach((clip, i) => reels[i % reels.length].clips.push(clip));
+        for (const reel of reels) {
+            if (reel.clips.length > 0) showClip(reel);
+        }
+        update();
+    }
+
+    return { update, setClips };
 }
 
-// Грає одна смуга за раз: доиграла — показує наступне своє відео на паузі, а естафету бере наступна смуга
-let activeReel = 0;
-
-function updateReel() {
-    const playing = ringVisible && reelCard.classList.contains('is-front');
-    reels.forEach((reel, i) => {
-        reel.element.classList.toggle('is-active', i === activeReel);   // решта затемнені
-        if (reel.clips.length === 0) return;
-        if (playing && i === activeReel) reel.element.play().catch(() => {});   // автозапуск може заборонити браузер — тоді лишається постер
-        else reel.element.pause();
-    });
+function updateReels() {
+    for (const group of reelGroups) group.update();
 }
-
-reels.forEach((reel, i) => {
-    reel.element.addEventListener('ended', () => {
-        reel.index = (reel.index + 1) % reel.clips.length;
-        showReelClip(reel);
-        activeReel = (i + 1) % reels.length;
-        updateReel();
-    });
-});
 
 new IntersectionObserver(([entry]) => {
     ringVisible = entry.isIntersecting;
-    updateReel();
+    updateReels();
 }).observe(ring);
 
-fetch('data/videos.json')
-    .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-    })
-    .then((data) => {
-        // найкращі роздаємо по смугах по черзі: 1-ше, 4-те, 7-ме — у першу і так далі
-        data.videos.filter((video) => video.tags.includes('best'))
-            .forEach((video, i) => reels[i % reels.length].clips.push(video));
-        for (const reel of reels) {
-            if (reel.clips.length > 0) showReelClip(reel);
-        }
-        updateReel();
-    })
-    .catch((error) => console.error('Не вдалося завантажити data/videos.json:', error));
+function loadClips(path, group, pick) {
+    fetch(path)
+        .then((response) => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+        })
+        .then((data) => group.setClips(pick(data)))
+        .catch((error) => console.error(`Не вдалося завантажити ${path}:`, error));
+}
+
+loadClips('data/videos.json', reelGroups[0], (data) => data.videos
+    .filter((video) => video.tags.includes('best'))
+    .map((video) => ({ video: video.preview, poster: video.poster })));
+loadClips('data/projects.json', reelGroups[1], (projects) => projects);
 
 layoutRing();
 addEventListener('resize', layoutRing);

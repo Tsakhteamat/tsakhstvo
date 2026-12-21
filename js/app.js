@@ -82,7 +82,7 @@ const TEXTS = {
     uk: {
         dark: 'темна', light: 'світла', theme: 'Тема', lang: 'Мова',
         contact: 'написати мені', home: 'на головну',
-        portfolio: 'портфоліо', projects: 'мої проєкти', about: 'про мене', sections: 'Розділи',
+        portfolio: 'портфоліо', projects: 'проєкти', about: 'про мене', sections: 'Розділи',
         prev: 'Попередній розділ', next: 'Наступний розділ', details: 'натисни для подробиць',
         soundOn: 'тапни, щоб увімкнути звук', soundOff: 'тапни, щоб вимкнути звук',
         soundOnLabel: 'Увімкнути звук', soundOffLabel: 'Вимкнути звук',
@@ -99,7 +99,7 @@ const TEXTS = {
     en: {
         dark: 'dark', light: 'light', theme: 'Theme', lang: 'Language',
         contact: 'contact me', home: 'home',
-        portfolio: 'portfolio', projects: 'my projects', about: 'about me', sections: 'Sections',
+        portfolio: 'portfolio', projects: 'projects', about: 'about me', sections: 'Sections',
         prev: 'Previous section', next: 'Next section', details: 'tap for details',
         soundOn: 'tap to turn the sound on', soundOff: 'tap to turn the sound off',
         soundOnLabel: 'Turn sound on', soundOffLabel: 'Turn sound off',

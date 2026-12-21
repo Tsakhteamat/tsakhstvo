@@ -256,7 +256,8 @@
                 "uk": "Далі буде.",
                 "en": "To be continued."
             }
-        }
+        },
+        "fit": "contain"
     },
     {
         "id": "rageview",
