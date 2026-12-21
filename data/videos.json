@@ -4,19 +4,25 @@
             "group": "type",
             "icon": "film",
             "uk": "едіт",
-            "en": "edit"
+            "en": "edit",
+            "ru": "эдит",
+            "sk": "edit"
         },
         "cut": {
             "group": "type",
             "icon": "scissors",
             "uk": "нарізка",
-            "en": "cut"
+            "en": "cut",
+            "ru": "нарезка",
+            "sk": "zostrih"
         },
         "ad": {
             "group": "type",
             "icon": "megaphone",
             "uk": "реклама",
-            "en": "ad"
+            "en": "ad",
+            "ru": "реклама",
+            "sk": "reklama"
         },
         "sewerslvt": {
             "group": "music",
@@ -51,26 +57,34 @@
         "shurov": {
             "group": "music",
             "uk": "Дмитро Шуров",
-            "en": "Dmytro Shurov"
+            "en": "Dmytro Shurov",
+            "ru": "Дмитрий Шуров",
+            "sk": "Dmytro Šurov"
         },
         "best": {
             "group": "extra",
             "icon": "star",
             "uk": "найкраще",
             "en": "best",
-            "default": true
+            "default": true,
+            "ru": "лучшее",
+            "sk": "najlepšie"
         },
         "old": {
             "group": "extra",
             "icon": "clock",
             "uk": "старе",
-            "en": "old"
+            "en": "old",
+            "ru": "старое",
+            "sk": "staré"
         },
         "mashup": {
             "group": "extra",
             "icon": "mashup",
             "uk": "мешап",
-            "en": "mashup"
+            "en": "mashup",
+            "ru": "мэшап",
+            "sk": "mashup"
         },
         "ai": {
             "group": "extra",
@@ -84,11 +98,15 @@
             "id": "vivaldi-operaton-edit",
             "title": {
                 "uk": "операція vivaldi",
-                "en": "operation vivaldi"
+                "en": "operation vivaldi",
+                "ru": "операция vivaldi",
+                "sk": "operácia vivaldi"
             },
             "description": {
                 "uk": "музика: aesthetics of self-destruction — usedcvnt",
-                "en": "music: aesthetics of self-destruction — usedcvnt"
+                "en": "music: aesthetics of self-destruction — usedcvnt",
+                "ru": "музыка: aesthetics of self-destruction — usedcvnt",
+                "sk": "hudba: aesthetics of self-destruction — usedcvnt"
             },
             "tags": [
                 "edit",
@@ -104,11 +122,15 @@
             "id": "moscow-drone-attack-edit",
             "title": {
                 "uk": "дрони над москвою",
-                "en": "drones over moscow"
+                "en": "drones over moscow",
+                "ru": "дроны над москвой",
+                "sk": "drony nad moskvou"
             },
             "description": {
                 "uk": "музика: EVIL J0RDAN (Cynthoni Remix)",
-                "en": "music: EVIL J0RDAN (Cynthoni Remix)"
+                "en": "music: EVIL J0RDAN (Cynthoni Remix)",
+                "ru": "музыка: EVIL J0RDAN (Cynthoni Remix)",
+                "sk": "hudba: EVIL J0RDAN (Cynthoni Remix)"
             },
             "tags": [
                 "edit",
@@ -124,7 +146,9 @@
             "id": "me-playing-deltarune-but-i-hate-this-boss",
             "title": {
                 "uk": "deltarune: бос, якого я ненавиджу",
-                "en": "deltarune: the boss i hate"
+                "en": "deltarune: the boss i hate",
+                "ru": "deltarune: босс, которого я ненавижу",
+                "sk": "deltarune: boss, ktorého neznášam"
             },
             "description": {
                 "uk": "",
@@ -143,7 +167,9 @@
             "id": "kviter-video1-amazon-16x9",
             "title": {
                 "uk": "kviter — насіння ротиків (amazon)",
-                "en": "kviter — snapdragon seeds (amazon)"
+                "en": "kviter — snapdragon seeds (amazon)",
+                "ru": "kviter — семена львиного зева (amazon)",
+                "sk": "kviter — semená papuľky (amazon)"
             },
             "description": {
                 "uk": "",
@@ -163,7 +189,9 @@
             "id": "kviter-video2-tiktok-9x16",
             "title": {
                 "uk": "kviter — вирощуємо ротики (tiktok)",
-                "en": "kviter — growing snapdragons (tiktok)"
+                "en": "kviter — growing snapdragons (tiktok)",
+                "ru": "kviter — выращиваем львиный зев (tiktok)",
+                "sk": "kviter — pestujeme papuľky (tiktok)"
             },
             "description": {
                 "uk": "",
@@ -183,11 +211,15 @@
             "id": "epilepsy-warn-bad-trip-edit-of-my-friend",
             "title": {
                 "uk": "бед-тріп друга (обережно: спалахи)",
-                "en": "friend's bad trip (flashing lights warning)"
+                "en": "friend's bad trip (flashing lights warning)",
+                "ru": "бэд-трип друга (осторожно: вспышки)",
+                "sk": "bad trip kamaráta (pozor: záblesky)"
             },
             "description": {
                 "uk": "музика: blissful overdose — sewerslvt",
-                "en": "music: blissful overdose — sewerslvt"
+                "en": "music: blissful overdose — sewerslvt",
+                "ru": "музыка: blissful overdose — sewerslvt",
+                "sk": "hudba: blissful overdose — sewerslvt"
             },
             "tags": [
                 "edit",
@@ -206,7 +238,9 @@
             },
             "description": {
                 "uk": "музика: the feeling is gone — cynthoni",
-                "en": "music: the feeling is gone — cynthoni"
+                "en": "music: the feeling is gone — cynthoni",
+                "ru": "музыка: the feeling is gone — cynthoni",
+                "sk": "hudba: the feeling is gone — cynthoni"
             },
             "tags": [
                 "edit",
@@ -225,7 +259,9 @@
             },
             "description": {
                 "uk": "музика: SLVTCRVSHER — cynthoni",
-                "en": "music: SLVTCRVSHER — cynthoni"
+                "en": "music: SLVTCRVSHER — cynthoni",
+                "ru": "музыка: SLVTCRVSHER — cynthoni",
+                "sk": "hudba: SLVTCRVSHER — cynthoni"
             },
             "tags": [
                 "edit",
@@ -244,7 +280,9 @@
             },
             "description": {
                 "uk": "музика: sr2odet — blksmiith",
-                "en": "music: sr2odet — blksmiith"
+                "en": "music: sr2odet — blksmiith",
+                "ru": "музыка: sr2odet — blksmiith",
+                "sk": "hudba: sr2odet — blksmiith"
             },
             "tags": [
                 "edit",
@@ -264,7 +302,9 @@
             },
             "description": {
                 "uk": "музика: mr. Killmyself — sewerslvt",
-                "en": "music: mr. Killmyself — sewerslvt"
+                "en": "music: mr. Killmyself — sewerslvt",
+                "ru": "музыка: mr. Killmyself — sewerslvt",
+                "sk": "hudba: mr. Killmyself — sewerslvt"
             },
             "tags": [
                 "edit",
@@ -283,7 +323,9 @@
             },
             "description": {
                 "uk": "музика: Love me deeply (dont) — tokyona",
-                "en": "music: Love me deeply (dont) — tokyona"
+                "en": "music: Love me deeply (dont) — tokyona",
+                "ru": "музыка: Love me deeply (dont) — tokyona",
+                "sk": "hudba: Love me deeply (dont) — tokyona"
             },
             "tags": [
                 "edit",
@@ -298,11 +340,15 @@
             "id": "music-edit",
             "title": {
                 "uk": "нічне місто",
-                "en": "night city"
+                "en": "night city",
+                "ru": "ночной город",
+                "sk": "nočné mesto"
             },
             "description": {
                 "uk": "музика: Hi hight — sewerslvt",
-                "en": "music: Hi hight — sewerslvt"
+                "en": "music: Hi hight — sewerslvt",
+                "ru": "музыка: Hi hight — sewerslvt",
+                "sk": "hudba: Hi hight — sewerslvt"
             },
             "tags": [
                 "edit",
@@ -317,11 +363,15 @@
             "id": "spotify-wrapped-edit-idk",
             "title": {
                 "uk": "мій spotify wrapped",
-                "en": "my spotify wrapped"
+                "en": "my spotify wrapped",
+                "ru": "мой spotify wrapped",
+                "sk": "môj spotify wrapped"
             },
             "description": {
                 "uk": "музика: self distruction worldwide broadcast — sewerslvt",
-                "en": "music: self distruction worldwide broadcast — sewerslvt"
+                "en": "music: self distruction worldwide broadcast — sewerslvt",
+                "ru": "музыка: self distruction worldwide broadcast — sewerslvt",
+                "sk": "hudba: self distruction worldwide broadcast — sewerslvt"
             },
             "tags": [
                 "edit",
@@ -336,11 +386,15 @@
             "id": "putin-trump-on-alaska-edit",
             "title": {
                 "uk": "путін і трамп на алясці",
-                "en": "putin & trump in alaska"
+                "en": "putin & trump in alaska",
+                "ru": "путин и трамп на аляске",
+                "sk": "putin a trump na aljaške"
             },
             "description": {
                 "uk": "музика: Quebra cranios II — kleave & zxnc & polaris",
-                "en": "music: Quebra cranios II — kleave & zxnc & polaris"
+                "en": "music: Quebra cranios II — kleave & zxnc & polaris",
+                "ru": "музыка: Quebra cranios II — kleave & zxnc & polaris",
+                "sk": "hudba: Quebra cranios II — kleave & zxnc & polaris"
             },
             "tags": [
                 "edit",
@@ -356,7 +410,9 @@
             "id": "discipline-meme-edit",
             "title": {
                 "uk": "дисципліна",
-                "en": "discipline"
+                "en": "discipline",
+                "ru": "дисциплина",
+                "sk": "disciplína"
             },
             "description": {
                 "uk": "",
@@ -393,11 +449,15 @@
             "id": "bf-1-edit",
             "title": {
                 "uk": "battlefield 1 × слуга народу",
-                "en": "battlefield 1 × servant of the people"
+                "en": "battlefield 1 × servant of the people",
+                "ru": "battlefield 1 × слуга народа",
+                "sk": "battlefield 1 × sluha národa"
             },
             "description": {
                 "uk": "музика: OST «Слуга народу» — Дмитро Шуров",
-                "en": "music: OST «Слуга народу» — Dmytro Shurov"
+                "en": "music: OST «Слуга народу» — Dmytro Shurov",
+                "ru": "музыка: OST «Слуга народа» — Дмитрий Шуров",
+                "sk": "hudba: OST «Слуга народу» — Dmytro Šurov"
             },
             "tags": [
                 "edit",
@@ -412,7 +472,9 @@
             "id": "repo-but-i-swear-to-clown",
             "title": {
                 "uk": "repo, клянусь клоуном",
-                "en": "repo, i swear to clown"
+                "en": "repo, i swear to clown",
+                "ru": "repo, клянусь клоуном",
+                "sk": "repo, prisahám na klauna"
             },
             "description": {
                 "uk": "",
@@ -431,7 +493,9 @@
             "id": "me-playing-deltarune-but-my-friend-make-stupid-noises-with-s",
             "title": {
                 "uk": "deltarune під саундпад друга",
-                "en": "deltarune with my friend's soundpad"
+                "en": "deltarune with my friend's soundpad",
+                "ru": "deltarune под саундпад друга",
+                "sk": "deltarune so soundpadom kamaráta"
             },
             "description": {
                 "uk": "",
@@ -449,7 +513,9 @@
             "id": "my-gf-playing-horses-but-her-demo-very-shitty",
             "title": {
                 "uk": "дівчина грає в horses",
-                "en": "my girlfriend plays horses"
+                "en": "my girlfriend plays horses",
+                "ru": "девушка играет в horses",
+                "sk": "moja frajerka hrá horses"
             },
             "description": {
                 "uk": "",
@@ -467,7 +533,9 @@
             "id": "our-discord-gameplay",
             "title": {
                 "uk": "наш діскорд",
-                "en": "our discord call"
+                "en": "our discord call",
+                "ru": "наш дискорд",
+                "sk": "náš discord"
             },
             "description": {
                 "uk": "",
@@ -485,11 +553,15 @@
             "id": "edit-for-my-friends-birthday",
             "title": {
                 "uk": "на день народження друга",
-                "en": "for my friend's birthday"
+                "en": "for my friend's birthday",
+                "ru": "на день рождения друга",
+                "sk": "na narodeniny kamaráta"
             },
             "description": {
                 "uk": "музика: inhuman — usedcvnt. колаб із kstealer, моя частина друга",
-                "en": "music: inhuman — usedcvnt. collab with kstealer, my part is the second one"
+                "en": "music: inhuman — usedcvnt. collab with kstealer, my part is the second one",
+                "ru": "музыка: inhuman — usedcvnt. коллаб с kstealer, моя часть вторая",
+                "sk": "hudba: inhuman — usedcvnt. spolupráca s kstealer, moja časť je druhá"
             },
             "tags": [
                 "edit",
@@ -504,7 +576,9 @@
             "id": "edit-about-my-friend",
             "title": {
                 "uk": "про друга",
-                "en": "about my friend"
+                "en": "about my friend",
+                "ru": "про друга",
+                "sk": "o kamarátovi"
             },
             "description": {
                 "uk": "",
@@ -522,7 +596,9 @@
             "id": "my-ctf-team-edit",
             "title": {
                 "uk": "моя ctf-команда",
-                "en": "my ctf team"
+                "en": "my ctf team",
+                "ru": "моя ctf-команда",
+                "sk": "môj ctf tím"
             },
             "description": {
                 "uk": "",
@@ -540,7 +616,9 @@
             "id": "minecraft-clan-edit",
             "title": {
                 "uk": "клан у minecraft",
-                "en": "minecraft clan"
+                "en": "minecraft clan",
+                "ru": "клан в minecraft",
+                "sk": "klan v minecrafte"
             },
             "description": {
                 "uk": "",
@@ -562,7 +640,9 @@
             },
             "description": {
                 "uk": "музика: Perpetual Descent — tokyona",
-                "en": "music: Perpetual Descent — tokyona"
+                "en": "music: Perpetual Descent — tokyona",
+                "ru": "музыка: Perpetual Descent — tokyona",
+                "sk": "hudba: Perpetual Descent — tokyona"
             },
             "tags": [
                 "edit",
@@ -578,11 +658,15 @@
             "id": "non-formal-education-edit",
             "title": {
                 "uk": "неформальна освіта",
-                "en": "non-formal education"
+                "en": "non-formal education",
+                "ru": "неформальное образование",
+                "sk": "neformálne vzdelávanie"
             },
             "description": {
                 "uk": "музика: leaked demo (ultraviolet album) — usedcvnt",
-                "en": "music: leaked demo (ultraviolet album) — usedcvnt"
+                "en": "music: leaked demo (ultraviolet album) — usedcvnt",
+                "ru": "музыка: leaked demo (ultraviolet album) — usedcvnt",
+                "sk": "hudba: leaked demo (ultraviolet album) — usedcvnt"
             },
             "tags": [
                 "edit",
@@ -598,11 +682,15 @@
             "id": "something-random-idk-i-just-like-this-one",
             "title": {
                 "uk": "щось рандомне",
-                "en": "something random"
+                "en": "something random",
+                "ru": "что-то рандомное",
+                "sk": "niečo náhodné"
             },
             "description": {
                 "uk": "музика: cold steel — sewerslvt",
-                "en": "music: cold steel — sewerslvt"
+                "en": "music: cold steel — sewerslvt",
+                "ru": "музыка: cold steel — sewerslvt",
+                "sk": "hudba: cold steel — sewerslvt"
             },
             "tags": [
                 "edit",
@@ -617,7 +705,9 @@
             "id": "my-my-friends-fav-music",
             "title": {
                 "uk": "улюблена музика моя й друзів",
-                "en": "my & my friends' favourite music"
+                "en": "my & my friends' favourite music",
+                "ru": "любимая музыка моя и друзей",
+                "sk": "obľúbená hudba moja a mojich kamarátov"
             },
             "description": {
                 "uk": "",
@@ -655,7 +745,9 @@
             "id": "trash-mashup-videoclip-1-realy-bad",
             "title": {
                 "uk": "треш-мешап #1",
-                "en": "trash mashup #1"
+                "en": "trash mashup #1",
+                "ru": "трэш-мэшап #1",
+                "sk": "trash mashup #1"
             },
             "description": {
                 "uk": "",
@@ -674,7 +766,9 @@
             "id": "trash-mashup-videoclip-2-realy-bad",
             "title": {
                 "uk": "треш-мешап #2",
-                "en": "trash mashup #2"
+                "en": "trash mashup #2",
+                "ru": "трэш-мэшап #2",
+                "sk": "trash mashup #2"
             },
             "description": {
                 "uk": "",
@@ -693,7 +787,9 @@
             "id": "just-some-repo-moments-skip-this-one",
             "title": {
                 "uk": "моменти з repo",
-                "en": "repo moments"
+                "en": "repo moments",
+                "ru": "моменты из repo",
+                "sk": "momenty z repo"
             },
             "description": {
                 "uk": "",

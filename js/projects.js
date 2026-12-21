@@ -26,12 +26,12 @@ function createImage(src, width, height) {
 const SVG = 'http://www.w3.org/2000/svg';
 
 function createTitle(project) {
-    const title = project.title[root.lang];
+    const { title } = project;
     const svg = document.createElementNS(SVG, 'svg');
     svg.setAttribute('class', 'title-art');
     svg.setAttribute('viewBox', `0 0 ${title.width} ${title.height}`);
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', project.name[root.lang]);
+    svg.setAttribute('aria-label', project.name);
     for (const symbol of title.symbols) {
         const use = document.createElementNS(SVG, 'use');
         use.setAttribute('href', 'images/projects/titles.svg#' + symbol);
@@ -196,7 +196,7 @@ function showShot(index) {
     shotIndex = (index + shots.length) % shots.length;
     const shot = shots[shotIndex];
     shotFull.src = shot.src;
-    shotFull.alt = shot.alt[root.lang];
+    shotFull.alt = localized(shot.alt);
     document.getElementById('shot-count').textContent = `${shotIndex + 1} / ${shots.length}`;
 }
 
@@ -223,7 +223,7 @@ function translate() {
         if (project.owner) {
             const owner = document.createElement('span');
             owner.className = 'window-owner';
-            owner.textContent = project.owner[root.lang];
+            owner.textContent = localized(project.owner);
             name.append(owner);
         }
     }
@@ -231,18 +231,18 @@ function translate() {
     document.getElementById('world-name').replaceChildren(createTitle(current.project));
     const owner = document.getElementById('world-owner');
     owner.hidden = !current.project.owner;
-    owner.textContent = current.project.owner?.[root.lang] ?? '';
+    owner.textContent = current.project.owner ? localized(current.project.owner) : '';
     for (const paragraph of world.querySelectorAll('[data-story]')) {
         const { story } = current.project;
         const part = paragraph.dataset.story;
-        paragraph.textContent = story ? story[part]?.[root.lang] ?? '' : text('storyStub');
+        paragraph.textContent = !story ? text('storyStub') : story[part] ? localized(story[part]) : '';
         // у чужого проєкту є лише «моя роль», у своїх її немає
         const isEmpty = story ? !story[part] : part === 'role';
         paragraph.hidden = isEmpty;
         paragraph.previousElementSibling.hidden = isEmpty;
     }
     [...shotList.querySelectorAll('img')].forEach((image, index) => {
-        image.alt = current.project.shots[index].alt[root.lang];
+        image.alt = localized(current.project.shots[index].alt);
     });
 }
 langHooks.push(translate);

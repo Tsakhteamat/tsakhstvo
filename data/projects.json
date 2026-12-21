@@ -1,25 +1,13 @@
 [
     {
         "id": "td3ma",
-        "name": {
-            "uk": "td3ma",
-            "en": "td3ma"
-        },
+        "name": "td3ma",
         "title": {
-            "uk": {
-                "symbols": [
-                    "td3ma"
-                ],
-                "width": 39,
-                "height": 18
-            },
-            "en": {
-                "symbols": [
-                    "td3ma"
-                ],
-                "width": 39,
-                "height": 18
-            }
+            "symbols": [
+                "td3ma"
+            ],
+            "width": 39,
+            "height": 18
         },
         "head": "images/stickers/headphones.webp",
         "video": "video/projects/td3ma.mp4",
@@ -31,7 +19,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Пентаграма на старті гри",
-                    "en": "The pentagram that starts the game"
+                    "en": "The pentagram that starts the game",
+                    "ru": "Пентаграмма на старте игры",
+                    "sk": "Pentagram na začiatku hry"
                 }
             },
             {
@@ -40,7 +30,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Сім замкнених файлів навколо ока",
-                    "en": "Seven locked files around an eye"
+                    "en": "Seven locked files around an eye",
+                    "ru": "Семь закрытых файлов вокруг глаза",
+                    "sk": "Sedem zamknutých súborov okolo oka"
                 }
             },
             {
@@ -49,7 +41,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Кімната гордині",
-                    "en": "The pride room"
+                    "en": "The pride room",
+                    "ru": "Комната гордыни",
+                    "sk": "Miestnosť pýchy"
                 }
             },
             {
@@ -58,7 +52,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Кімната жадібності",
-                    "en": "The greed room"
+                    "en": "The greed room",
+                    "ru": "Комната алчности",
+                    "sk": "Miestnosť lakomstva"
                 }
             },
             {
@@ -67,7 +63,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Кімната хоті",
-                    "en": "The lust room"
+                    "en": "The lust room",
+                    "ru": "Комната похоти",
+                    "sk": "Miestnosť smilstva"
                 }
             },
             {
@@ -76,7 +74,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Кімната заздрості",
-                    "en": "The envy room"
+                    "en": "The envy room",
+                    "ru": "Комната зависти",
+                    "sk": "Miestnosť závisti"
                 }
             },
             {
@@ -85,7 +85,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Кімната обжерливості",
-                    "en": "The gluttony room"
+                    "en": "The gluttony room",
+                    "ru": "Комната чревоугодия",
+                    "sk": "Miestnosť obžerstva"
                 }
             },
             {
@@ -94,7 +96,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Кімната гніву",
-                    "en": "The wrath room"
+                    "en": "The wrath room",
+                    "ru": "Комната гнева",
+                    "sk": "Miestnosť hnevu"
                 }
             },
             {
@@ -103,50 +107,48 @@
                 "height": 720,
                 "alt": {
                     "uk": "Кімната ліні",
-                    "en": "The sloth room"
+                    "en": "The sloth room",
+                    "ru": "Комната лени",
+                    "sk": "Miestnosť lenivosti"
                 }
             }
         ],
         "story": {
             "idea": {
                 "uk": "Це подарунок дівчині на день народження. Я дуже довго робив едіт про наші стосунки: хотів передати той вир почуттів, який накрив мене в перші дні, коли ми почали зустрічатись. Але просто скинути відео на день народження якось мало. І ось повертаюсь я від неї додому, і приходить проста, але цікава ідея: зробити міні-квест, за проходження якого відкривається цей едіт, і запакувати все на флешку, з якої воно й запускається.",
-                "en": "It was a birthday present for my girlfriend. I had spent ages on an edit about us, trying to catch the whirl of feelings that hit me in the first days after we started dating. But just sending a video on her birthday didn't feel like enough. Then, on my way home from her place, I got a simple but fun idea: make a mini quest that unlocks the edit once you finish it, and pack it all onto a USB stick it runs from."
+                "en": "It was a birthday present for my girlfriend. I had spent ages on an edit about us, trying to catch the whirl of feelings that hit me in the first days after we started dating. But just sending a video on her birthday didn't feel like enough. Then, on my way home from her place, I got a simple but fun idea: make a mini quest that unlocks the edit once you finish it, and pack it all onto a USB stick it runs from.",
+                "ru": "Это подарок девушке на день рождения. Я очень долго делал эдит о наших отношениях: хотел передать тот водоворот чувств, который накрыл меня в первые дни, когда мы начали встречаться. Но просто скинуть видео на день рождения как-то мало. И вот возвращаюсь я от неё домой, и приходит простая, но интересная идея: сделать мини-квест, за прохождение которого открывается этот эдит, и упаковать всё на флешку, с которой оно и запускается.",
+                "sk": "Je to darček pre moju frajerku k narodeninám. Veľmi dlho som robil edit o našom vzťahu: chcel som zachytiť ten vír pocitov, ktorý ma pohltil v prvých dňoch, keď sme spolu začali chodiť. Lenže iba poslať video na narodeniny je akosi málo. A potom, cestou od nej domov, mi napadla jednoduchá, ale zaujímavá vec: urobiť mini quest, po ktorého prejdení sa edit odomkne, a zbaliť to celé na USB kľúč, z ktorého sa to aj spúšťa."
             },
             "inspiration": {
                 "uk": "Ігри, які ми проходили разом. Найбільше дала FAITH: звідти сатанинський вайб, дизайн персонажів і гріхи. А флешка вилізла з кібербезпеки, яку я вивчаю: ніби це не подарунок, а щось, що треба зламати, щоб побачити, що всередині.",
-                "en": "Games we finished together. FAITH gave the most: the satanic mood, the character design and the sins. The USB stick came from cybersecurity, which I study: as if it weren't a present but something you have to hack to see what's inside."
+                "en": "Games we finished together. FAITH gave the most: the satanic mood, the character design and the sins. The USB stick came from cybersecurity, which I study: as if it weren't a present but something you have to hack to see what's inside.",
+                "ru": "Игры, которые мы проходили вместе. Больше всего дала FAITH: оттуда сатанинский вайб, дизайн персонажей и грехи. А флешка вылезла из кибербезопасности, которую я изучаю: будто это не подарок, а что-то, что надо взломать, чтобы увидеть, что внутри.",
+                "sk": "Hry, ktoré sme spolu prešli. Najviac dala FAITH: odtiaľ je satanský vibe, dizajn postáv aj hriechy. A USB kľúč prišiel z kyberbezpečnosti, ktorú študujem: akoby to nebol darček, ale niečo, čo treba hacknúť, aby si videl, čo je vnútri."
             },
             "making": {
                 "uk": "Гра написана на чистому JavaScript і малюється на canvas. Піксельні кімнати й анімації зібрані кодом, більшість звуків синтезується прямо в браузері, а сцени гріхів розписані по мілісекундах під музику. Флешка це окрема маленька система на Debian: комп завантажується з неї замість Windows, сам піднімає локальний сервер і відкриває гру на весь екран, без робочого столу й без інтернету. Після фінального відео сервер вимикає комп.\n\nСпершу я декілька тижнів продумував, як усе має виглядати, і потроху монтував відео: із семи хвилин було готово лише дві з половиною. А тоді за два тижні, паралельно з парами й залом, доробив решту відео, зняв живе привітання, зібрав частину з кімнатою і всі сім гріхів. Для такого обсягу це дуже мало часу, але код я писав разом із ШІ, і це прискорило все в рази.",
-                "en": "The game is written in plain JavaScript and drawn on a canvas. The pixel rooms and animations are built in code, most sounds are synthesized right in the browser, and the sin scenes are timed to the music down to the millisecond. The USB stick is a small Debian system of its own: the computer boots from it instead of Windows, starts a local server and opens the game full screen, with no desktop and no internet. After the final video the server turns the computer off.\n\nFirst I spent several weeks working out how everything should look and slowly editing the video: only two and a half of its seven minutes were ready. Then in two weeks, between classes and the gym, I finished the rest of the video, recorded a live greeting, and put together the room part and all seven sins. That's very little time for this much work, but I wrote the code together with AI, which made everything many times faster."
+                "en": "The game is written in plain JavaScript and drawn on a canvas. The pixel rooms and animations are built in code, most sounds are synthesized right in the browser, and the sin scenes are timed to the music down to the millisecond. The USB stick is a small Debian system of its own: the computer boots from it instead of Windows, starts a local server and opens the game full screen, with no desktop and no internet. After the final video the server turns the computer off.\n\nFirst I spent several weeks working out how everything should look and slowly editing the video: only two and a half of its seven minutes were ready. Then in two weeks, between classes and the gym, I finished the rest of the video, recorded a live greeting, and put together the room part and all seven sins. That's very little time for this much work, but I wrote the code together with AI, which made everything many times faster.",
+                "ru": "Игра написана на чистом JavaScript и рисуется на canvas. Пиксельные комнаты и анимации собраны кодом, большинство звуков синтезируется прямо в браузере, а сцены грехов расписаны по миллисекундам под музыку. Флешка это отдельная маленькая система на Debian: комп загружается с неё вместо Windows, сам поднимает локальный сервер и открывает игру на весь экран, без рабочего стола и без интернета. После финального видео сервер выключает комп.\n\nСначала я несколько недель продумывал, как всё должно выглядеть, и понемногу монтировал видео: из семи минут было готово всего две с половиной. А потом за две недели, параллельно с парами и залом, доделал остальное видео, снял живое поздравление, собрал часть с комнатой и все семь грехов. Для такого объёма это очень мало времени, но код я писал вместе с ИИ, и это ускорило всё в разы.",
+                "sk": "Hra je napísaná v čistom JavaScripte a kreslí sa na canvas. Pixelové miestnosti a animácie sú poskladané kódom, väčšina zvukov sa syntetizuje priamo v prehliadači a scény hriechov sú načasované na hudbu na milisekundy. USB kľúč je samostatný malý systém na Debiane: počítač sa z neho spustí namiesto Windowsu, sám rozbehne lokálny server a otvorí hru na celú obrazovku, bez plochy a bez internetu. Po záverečnom videu server počítač vypne.\n\nNajprv som niekoľko týždňov premýšľal, ako má všetko vyzerať, a pomaly strihal video: zo siedmich minút boli hotové len dve a pol. A potom som za dva týždne, popri škole a posilke, dokončil zvyšok videa, natočil živé blahoželanie a poskladal časť s izbou aj všetkých sedem hriechov. Na taký objem je to veľmi málo času, ale kód som písal spolu s AI a to všetko mnohonásobne zrýchlilo."
             },
             "now": {
                 "uk": "Флешку подаровано. Для мене це дуже теплий момент із життя й незвичайний досвід.",
-                "en": "The stick has been given. For me it's a very warm moment of my life and an unusual experience."
+                "en": "The stick has been given. For me it's a very warm moment of my life and an unusual experience.",
+                "ru": "Флешка подарена. Для меня это очень тёплый момент из жизни и необычный опыт.",
+                "sk": "USB kľúč je darovaný. Je to pre mňa veľmi teplý moment zo života a nezvyčajná skúsenosť."
             }
         }
     },
     {
         "id": "hellvizer",
-        "name": {
-            "uk": "hellvizer",
-            "en": "hellvizer"
-        },
+        "name": "hellvizer",
         "title": {
-            "uk": {
-                "symbols": [
-                    "hellvizer"
-                ],
-                "width": 184,
-                "height": 28
-            },
-            "en": {
-                "symbols": [
-                    "hellvizer"
-                ],
-                "width": 184,
-                "height": 28
-            }
+            "symbols": [
+                "hellvizer"
+            ],
+            "width": 184,
+            "height": 28
         },
         "head": "images/stickers/chewing.webp",
         "video": "video/projects/hellvizer.mp4",
@@ -158,7 +160,9 @@
                 "height": 320,
                 "alt": {
                     "uk": "Вигляд Pill, чорно-біла тема",
-                    "en": "Pill layout, mono theme"
+                    "en": "Pill layout, mono theme",
+                    "ru": "Вид Pill, чёрно-белая тема",
+                    "sk": "Vzhľad Pill, čiernobiela téma"
                 }
             },
             {
@@ -167,7 +171,9 @@
                 "height": 980,
                 "alt": {
                     "uk": "Вигляд Card, неонова тема",
-                    "en": "Card layout, neon theme"
+                    "en": "Card layout, neon theme",
+                    "ru": "Вид Card, неоновая тема",
+                    "sk": "Vzhľad Card, neónová téma"
                 }
             },
             {
@@ -176,7 +182,9 @@
                 "height": 760,
                 "alt": {
                     "uk": "Вигляд Orb, кислотна тема",
-                    "en": "Orb layout, acid theme"
+                    "en": "Orb layout, acid theme",
+                    "ru": "Вид Orb, кислотная тема",
+                    "sk": "Vzhľad Orb, kyslá téma"
                 }
             },
             {
@@ -185,54 +193,50 @@
                 "height": 320,
                 "alt": {
                     "uk": "Вигляд Strip на всю ширину екрана",
-                    "en": "Strip layout across the screen"
+                    "en": "Strip layout across the screen",
+                    "ru": "Вид Strip на всю ширину экрана",
+                    "sk": "Vzhľad Strip na celú šírku obrazovky"
                 }
             }
         ],
         "story": {
             "idea": {
                 "uk": "Стильний віджет для Windows, який показує музику, що зараз грає на компі: зі Spotify, браузера чи з власного плеєра. Головна фішка в тому, що вигляд не нав'язаний: теми можна робити самому, збирати їх у скіни й ділитися з іншими.",
-                "en": "A stylish Windows widget that shows the music playing on your computer right now: from Spotify, a browser or its own player. The main thing is that the look isn't forced on you: you can make your own themes, collect them into skins and share them."
+                "en": "A stylish Windows widget that shows the music playing on your computer right now: from Spotify, a browser or its own player. The main thing is that the look isn't forced on you: you can make your own themes, collect them into skins and share them.",
+                "ru": "Стильный виджет для Windows, который показывает музыку, что сейчас играет на компе: из Spotify, браузера или собственного плеера. Главная фишка в том, что внешний вид не навязан: темы можно делать самому, собирать их в скины и делиться с другими.",
+                "sk": "Štýlový widget pre Windows, ktorý ukazuje hudbu, čo práve hrá na počítači: zo Spotify, z prehliadača alebo z vlastného prehrávača. Hlavná vec je, že vzhľad nie je daný natvrdo: témy si môžeš robiť sám, skladať ich do skinov a zdieľať s ostatnými."
             },
             "inspiration": {
                 "uk": "У дитинстві я обожнював музичні програвачі з купою налаштувань і ефектами, які рухаються під музику. Потім мені сподобались віджети на лінуксі, але сам лінукс мені не заходить, тож хотілось чогось такого на вінді. А добив мене міні-програвач Spotify: він такий страшний, що я вирішив зробити свій.",
-                "en": "As a kid I loved music players with lots of settings and effects that move along with the music. Later I got into Linux widgets, but Linux itself isn't for me, so I wanted something like that on Windows. The last straw was Spotify's mini player: it's so ugly that I decided to make my own."
+                "en": "As a kid I loved music players with lots of settings and effects that move along with the music. Later I got into Linux widgets, but Linux itself isn't for me, so I wanted something like that on Windows. The last straw was Spotify's mini player: it's so ugly that I decided to make my own.",
+                "ru": "В детстве я обожал музыкальные проигрыватели с кучей настроек и эффектами, которые двигаются под музыку. Потом мне понравились виджеты на линуксе, но сам линукс мне не заходит, поэтому хотелось чего-то такого на винде. А добил меня мини-плеер Spotify: он такой страшный, что я решил сделать свой.",
+                "sk": "Ako decko som miloval hudobné prehrávače s kopou nastavení a efektmi, ktoré sa hýbu do hudby. Neskôr sa mi zapáčili widgety na Linuxe, ale samotný Linux mi nesadol, tak som chcel niečo také na Windowse. A dorazil ma mini prehrávač Spotify: je taký škaredý, že som sa rozhodol urobiť si vlastný."
             },
             "making": {
                 "uk": "Спершу це був простий віджет, потім з'явились плеєр, керування іншими програмами й редактор тем. Дорогою довелось переписати все з Electron на Rust, щоб віджет їв менше пам'яті.\n\nНайважче було навчити його чути ритм. Прості правила плутали бочку з басом і мелодією, готові нейронки не підійшли, тож довелось навчити свою. Поки що вона заточена суто під брейкор.",
-                "en": "It started as a simple widget, then came the player, control over other apps and a theme editor. Along the way everything had to be rewritten from Electron to Rust so the widget would use less memory.\n\nThe hardest part was teaching it to hear the rhythm. Simple rules mixed up the kick with the bass and the melody, ready-made neural networks didn't fit, so I had to train my own. For now it's tuned purely for breakcore."
+                "en": "It started as a simple widget, then came the player, control over other apps and a theme editor. Along the way everything had to be rewritten from Electron to Rust so the widget would use less memory.\n\nThe hardest part was teaching it to hear the rhythm. Simple rules mixed up the kick with the bass and the melody, ready-made neural networks didn't fit, so I had to train my own. For now it's tuned purely for breakcore.",
+                "ru": "Сначала это был простой виджет, потом появились плеер, управление другими программами и редактор тем. По дороге пришлось переписать всё с Electron на Rust, чтобы виджет ел меньше памяти.\n\nСложнее всего было научить его слышать ритм. Простые правила путали бочку с басом и мелодией, готовые нейронки не подошли, так что пришлось обучить свою. Пока что она заточена чисто под брейккор.",
+                "sk": "Najprv to bol jednoduchý widget, potom pribudol prehrávač, ovládanie iných programov a editor tém. Cestou bolo treba všetko prepísať z Electronu do Rustu, aby widget žral menej pamäte.\n\nNajťažšie bolo naučiť ho počuť rytmus. Jednoduché pravidlá si plietli kopák s basou a melódiou, hotové neurónky nesedeli, takže som musel natrénovať vlastnú. Zatiaľ je vyladená čisto na breakcore."
             },
             "now": {
                 "uk": "Альфа-версія вже в розробці, код відкритий на GitHub. Попереду нові режими й оформлення налаштувань, а потім архів скінів, звідки їх можна буде качати.",
-                "en": "The alpha version is already in development, with the code open on GitHub. Next come new modes and a redesigned settings window, and later an archive of skins to download."
+                "en": "The alpha version is already in development, with the code open on GitHub. Next come new modes and a redesigned settings window, and later an archive of skins to download.",
+                "ru": "Альфа-версия уже в разработке, код открыт на GitHub. Впереди новые режимы и оформление настроек, а потом архив скинов, откуда их можно будет качать.",
+                "sk": "Alfa verzia je už vo vývoji, kód je otvorený na GitHube. Pred nami sú nové režimy a vzhľad nastavení a neskôr archív skinov, odkiaľ sa budú dať sťahovať."
             }
         }
     },
     {
         "id": "tsakh",
-        "name": {
-            "uk": "tsakh project",
-            "en": "tsakh project"
-        },
+        "name": "tsakh project",
         "title": {
-            "uk": {
-                "symbols": [
-                    "tsakh-0",
-                    "tsakh-1",
-                    "tsakh-2"
-                ],
-                "width": 182,
-                "height": 39
-            },
-            "en": {
-                "symbols": [
-                    "tsakh-0",
-                    "tsakh-1",
-                    "tsakh-2"
-                ],
-                "width": 182,
-                "height": 39
-            }
+            "symbols": [
+                "tsakh-0",
+                "tsakh-1",
+                "tsakh-2"
+            ],
+            "width": 182,
+            "height": 39
         },
         "head": "images/stickers/wink.webp",
         "video": "video/projects/tsakh.mp4",
@@ -242,48 +246,46 @@
         "story": {
             "idea": {
                 "uk": "Музичний альбом, тільки з едітів. Беру трек, який мене зачепив, вибираю з нього найсмачніші моменти, роблю з них три-чотири короткі відео, а потім випускаю повне.",
-                "en": "A music album, only made of edits. I take a track that got to me, pick its tastiest moments, turn them into three or four short videos and then release the full one."
+                "en": "A music album, only made of edits. I take a track that got to me, pick its tastiest moments, turn them into three or four short videos and then release the full one.",
+                "ru": "Музыкальный альбом, только из эдитов. Беру трек, который меня зацепил, выбираю из него самые вкусные моменты, делаю из них три-четыре коротких видео, а потом выпускаю полное.",
+                "sk": "Hudobný album, len z editov. Vezmem track, ktorý ma chytil, vyberiem z neho najchutnejšie momenty, urobím z nich tri-štyri krátke videá a potom vydám celé."
             },
             "inspiration": {
                 "uk": "Хотілось перевірити, чи можна зробити едіт точно таким, як у голові, жодного разу не відкривши монтажку.",
-                "en": "I wanted to see if I could make an edit exactly the way it looks in my head without ever opening a video editor."
+                "en": "I wanted to see if I could make an edit exactly the way it looks in my head without ever opening a video editor.",
+                "ru": "Хотелось проверить, можно ли сделать эдит точно таким, как в голове, ни разу не открыв монтажку.",
+                "sk": "Chcel som zistiť, či sa dá urobiť edit presne taký, aký mám v hlave, bez toho, aby som čo i len raz otvoril strihací program."
             },
             "making": {
                 "uk": "Я придумую все до дрібниць і описую словами, а ШІ збирає відео кодом. Потім кажу, що не так, і ми переробляємо, поки не стане, як я уявляв.\n\nПочалось усе з пріквела під «Endlessly Dying Machine» від Cynthoni. Обличчя я намалював сам, а контур узятий з моєї аватарки й перемальований рваними штрихами, які весь час тремтять. На фоні під біт міняються фото, які я збирав вручну.",
-                "en": "I come up with every little detail and describe it in words, and AI puts the video together in code. Then I say what's wrong and we redo it until it looks the way I imagined.\n\nIt all started with a prequel set to \"Endlessly Dying Machine\" by Cynthoni. I drew the face myself, and the outline comes from my avatar, redrawn in rough strokes that never stop shaking. Behind it, photos I collected by hand change to the beat."
+                "en": "I come up with every little detail and describe it in words, and AI puts the video together in code. Then I say what's wrong and we redo it until it looks the way I imagined.\n\nIt all started with a prequel set to \"Endlessly Dying Machine\" by Cynthoni. I drew the face myself, and the outline comes from my avatar, redrawn in rough strokes that never stop shaking. Behind it, photos I collected by hand change to the beat.",
+                "ru": "Я придумываю всё до мелочей и описываю словами, а ИИ собирает видео кодом. Потом говорю, что не так, и мы переделываем, пока не станет так, как я представлял.\n\nНачалось всё с приквела под «Endlessly Dying Machine» от Cynthoni. Лицо я нарисовал сам, а контур взят с моей аватарки и перерисован рваными штрихами, которые всё время дрожат. На фоне под бит меняются фото, которые я собирал вручную.",
+                "sk": "Všetko vymyslím do najmenších detailov a opíšem slovami a AI poskladá video kódom. Potom poviem, čo nesedí, a prerábame to, kým to nie je také, ako som si predstavoval.\n\nZačalo sa to prequelom na „Endlessly Dying Machine“ od Cynthoni. Tvár som nakreslil sám a obrys je z môjho avatara, prekreslený drsnými ťahmi, ktoré sa stále chvejú. V pozadí sa do beatu menia fotky, ktoré som zbieral ručne."
             },
             "now": {
                 "uk": "Далі буде.",
-                "en": "To be continued."
+                "en": "To be continued.",
+                "ru": "Продолжение следует.",
+                "sk": "Pokračovanie nabudúce."
             }
         },
         "fit": "contain"
     },
     {
         "id": "rageview",
-        "name": {
-            "uk": "rageview",
-            "en": "rageview"
-        },
+        "name": "rageview",
         "owner": {
             "uk": "проєкт мого друга",
-            "en": "my friend's project"
+            "en": "my friend's project",
+            "ru": "проект моего друга",
+            "sk": "projekt môjho kamaráta"
         },
         "title": {
-            "uk": {
-                "symbols": [
-                    "rageview"
-                ],
-                "width": 150,
-                "height": 32
-            },
-            "en": {
-                "symbols": [
-                    "rageview"
-                ],
-                "width": 150,
-                "height": 32
-            }
+            "symbols": [
+                "rageview"
+            ],
+            "width": 150,
+            "height": 32
         },
         "head": "images/stickers/suspicious.webp",
         "video": "video/projects/rageview.mp4",
@@ -295,7 +297,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Розбір раунду: мапа й список ходів з оцінками-очима",
-                    "en": "Round review: the map and the moves with eye marks"
+                    "en": "Round review: the map and the moves with eye marks",
+                    "ru": "Разбор раунда: карта и список ходов с оценками-глазами",
+                    "sk": "Rozbor kola: mapa a zoznam ťahov s hodnotením v podobe očí"
                 }
             },
             {
@@ -304,7 +308,9 @@
                 "height": 720,
                 "alt": {
                     "uk": "Розбір раунду на мапі Mirage",
-                    "en": "Round review on Mirage"
+                    "en": "Round review on Mirage",
+                    "ru": "Разбор раунда на карте Mirage",
+                    "sk": "Rozbor kola na mape Mirage"
                 }
             },
             {
@@ -313,14 +319,18 @@
                 "height": 720,
                 "alt": {
                     "uk": "Підсумок матчу",
-                    "en": "Match recap"
+                    "en": "Match recap",
+                    "ru": "Итог матча",
+                    "sk": "Zhrnutie zápasu"
                 }
             }
         ],
         "story": {
             "role": {
                 "uk": "RageView придумав і зробив мій друг, а я відповідаю за просування. Після релізу проєкту я вестиму його в соцмережах. Ідеї для цього вже готові, просто поки що проєкт заморожений.\n\nЩе я допоміг із графікою: намалював оцінки ходів у вигляді очей, від сяючого для найкращого ходу до ока з катарактою для найгіршого. Кожне по-своєму розплющується.",
-                "en": "RageView is my friend's idea and work, and I'm in charge of promoting it. Once the project is released, I'll be running it on social media. The ideas for that are ready, the project is just frozen for now.\n\nI also helped with the graphics: I drew the move grades as eyes, from a shining one for the best move to one with a cataract for the worst. Each opens in its own way."
+                "en": "RageView is my friend's idea and work, and I'm in charge of promoting it. Once the project is released, I'll be running it on social media. The ideas for that are ready, the project is just frozen for now.\n\nI also helped with the graphics: I drew the move grades as eyes, from a shining one for the best move to one with a cataract for the worst. Each opens in its own way.",
+                "ru": "RageView придумал и сделал мой друг, а я отвечаю за продвижение. После релиза проекта я буду вести его в соцсетях. Идеи для этого уже готовы, просто пока что проект заморожен.\n\nЕщё я помог с графикой: нарисовал оценки ходов в виде глаз, от сияющего для лучшего хода до глаза с катарактой для худшего. Каждый по-своему открывается.",
+                "sk": "RageView vymyslel a urobil môj kamarát a ja mám na starosti propagáciu. Po vydaní projektu ho budem viesť na sociálnych sieťach. Nápady sú už pripravené, len je projekt zatiaľ zmrazený.\n\nPomohol som aj s grafikou: nakreslil som hodnotenia ťahov ako oči, od žiarivého pre najlepší ťah až po oko so sivým zákalom pre najhorší. Každé sa otvára po svojom."
             }
         }
     }

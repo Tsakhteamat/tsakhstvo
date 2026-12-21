@@ -181,13 +181,13 @@ li:nth-child(even) .window-head { transform: rotate(8deg); }
 
 /* Поки світ відкритий, підлога в його кольорах, в обох темах сайту */
 :root .floor[data-world] {
-    background: color-mix(in srgb, var(--ink) 10%, var(--ground));
-    color: var(--ink);
-}
-
-:root .floor[data-world] .switch span.is-active {
-    color: var(--bright);
-    text-decoration-color: var(--ink);
+    --floor-back: color-mix(in srgb, var(--ink) 22%, var(--ground));
+    --floor-ink: var(--ink);
+    --floor-edge: var(--ink);
+    --patch: var(--ink);
+    --patch-ink: var(--ground);
+    --call: var(--ink);
+    --call-ink: var(--ground);
 }
 
 /* Запис роботи цілим кадром, без обрізання */

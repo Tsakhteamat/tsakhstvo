@@ -25,7 +25,7 @@ let openVideo = null;   // відео, відкрите у віконці (що�
 
 function tagName(key) {
     const tag = catalog.tags[key];
-    return tag ? tag[root.lang] : key;
+    return tag ? localized(tag) : key;
 }
 
 // Нічого не вибрано — все; інакше лише відео, де є кожен вибраний тег
@@ -193,7 +193,7 @@ function renderGrid() {
 
         const title = document.createElement('span');
         title.className = 'video-card-title';
-        title.textContent = video.title[root.lang];
+        title.textContent = localized(video.title);
 
         // Теги відео під назвою, щоб видно було, що це, ще до відкриття
         const tags = document.createElement('span');
@@ -233,9 +233,9 @@ function renderGrid() {
 
 // ---------- Віконце з відео ----------
 function fillDialog(video) {
-    document.getElementById('video-title').textContent = video.title[root.lang];
+    document.getElementById('video-title').textContent = localized(video.title);
     const description = document.getElementById('video-description');
-    description.textContent = video.description[root.lang];
+    description.textContent = localized(video.description);
     description.hidden = description.textContent === '';   // не в усіх відео є опис
     const tagList = document.getElementById('video-tags');
     tagList.replaceChildren(...video.tags.map((key) => {
@@ -252,26 +252,23 @@ function showVideo(video) {
         // youtube-nocookie: YouTube не ставить кукі, поки відео не запустили
         const frame = document.createElement('iframe');
         frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.youtube)}?autoplay=1&rel=0`;
-        frame.title = video.title[root.lang];
+        frame.title = localized(video.title);
         frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         frame.allowFullscreen = true;
         videoPlayer.replaceChildren(frame);
     } else if (video.video) {
         // Поки відео нема на YouTube, граємо власний файл з R2 (media.tsakhstvo.xyz)
-        const player = document.createElement('video');
-        player.src = video.video;
-        player.poster = video.poster;
-        player.controls = true;
-        player.autoplay = true;
-        player.playsInline = true;
-        // Файл ще не залитий або не відкрився — показуємо ту саму заглушку, а не биту рамку плеєра
-        player.addEventListener('error', () => {
-            const placeholder = document.createElement('p');
-            placeholder.className = 'video-placeholder';
-            placeholder.textContent = text('videoSoon');
-            videoPlayer.replaceChildren(placeholder);
-        });
-        videoPlayer.replaceChildren(player);
+        videoPlayer.replaceChildren(createPlayer({
+            src: video.video,
+            poster: video.poster,
+            // Файл ще не залитий або не відкрився — показуємо ту саму заглушку, а не биту рамку плеєра
+            onError() {
+                const placeholder = document.createElement('p');
+                placeholder.className = 'video-placeholder';
+                placeholder.textContent = text('videoSoon');
+                videoPlayer.replaceChildren(placeholder);
+            },
+        }));
     } else {
         // Заглушка, поки відео ще ніде не залите
         const placeholder = document.createElement('p');

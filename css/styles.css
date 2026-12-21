@@ -1052,6 +1052,180 @@ button.contact-link {
     background: #000000;
 }
 
+/* ---------- Керування відео (js/player.js) ---------- */
+
+.player {
+    position: relative;
+    height: 100%;
+    background: #000000;
+    overflow: hidden;
+}
+
+.player.is-idle { cursor: none; }
+
+.player-controls {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 3rem 1rem .5rem;
+    color: var(--light);
+    background: linear-gradient(transparent, rgba(5, 1, 12, .85));
+    pointer-events: none;                 /* тло не заважає тапати по відео */
+    transition: opacity .25s ease;
+}
+
+.player-controls button,
+.player-controls input { pointer-events: auto; }
+
+.player.is-idle .player-controls { opacity: 0; }
+.player.is-idle .player-controls * { pointer-events: none; }
+
+.player-seek,
+.player-volume {
+    --thumb: 12px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 40px;
+}
+
+/* Пульс (js/player.js малює шлях): ширина між центрами бігунка в крайніх положеннях */
+.player-pulse {
+    position: absolute;
+    top: 0;
+    left: calc(var(--thumb) / 2);
+    width: calc(100% - var(--thumb));
+    height: 100%;
+    overflow: visible;
+}
+
+.pulse-rest { stroke: rgba(198, 168, 255, .3); stroke-width: 3; }
+.pulse-loaded { stroke: rgba(198, 168, 255, .4); stroke-width: 3; }
+.pulse-glow { stroke: var(--purple); stroke-width: 5; opacity: .75; }
+.pulse-played { stroke: var(--light); stroke-width: 2; }
+.pulse-mark { stroke: var(--glow); stroke-width: 5; }
+
+.player.is-waiting .pulse-mark { animation: pulse-wait .8s ease-in-out infinite alternate; }
+
+@keyframes pulse-wait {
+    to { opacity: .2; }
+}
+
+/* Гучність: смуга криво обрізана, як картки. Доріжка закінчується там, де центр бігунка */
+.player-line {
+    position: absolute;
+    inset: auto calc(var(--thumb) / 2);
+    height: 8px;
+    background: rgba(198, 168, 255, .25);
+    clip-path: polygon(0 25%, 100% 0, 99.5% 100%, .3% 85%);
+}
+
+.player-line i {
+    position: absolute;
+    inset: 0 auto 0 0;
+}
+
+.player-played {
+    width: calc(var(--at, 0) * 100%);
+    background: var(--purple);
+}
+
+.player-controls input {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* Бігунок смуги часу невидимий, замість нього риска пульсу. Правила для Chrome і Firefox не можна об'єднати в одне */
+.player-seek input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: 40px;
+}
+
+.player-seek input::-moz-range-thumb {
+    width: var(--thumb);
+    height: 40px;
+    border: 0;
+    background: none;
+}
+
+.player-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.player-button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: color .15s ease;
+}
+
+.player-button:hover { color: var(--glow); }
+.player-button svg { width: 24px; height: 24px; }
+.player-toggle svg { width: 28px; height: 28px; }
+
+.player-time {
+    margin-right: auto;
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-volume {
+    width: 96px;
+}
+
+.player-volume .player-line { height: 6px; }
+
+.player-volume input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: 18px;
+    background: var(--light);
+    clip-path: polygon(10% 0, 100% 8%, 88% 100%, 0 92%);
+}
+
+.player-volume input::-moz-range-thumb {
+    width: var(--thumb);
+    height: 18px;
+    border: 0;
+    border-radius: 0;
+    background: var(--light);
+    clip-path: polygon(10% 0, 100% 8%, 88% 100%, 0 92%);
+}
+
+.player-button:focus-visible,
+.player-controls input:focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 0;
+}
+
+/* На телефоні гучність міняють кнопками збоку, лишаємо тільки вимкнення звуку */
+@media (pointer: coarse) {
+    .player-volume { display: none; }
+}
+
+@media (max-width: 639px) {
+    .player-controls { padding: 2rem .5rem 0; }
+    .player-row { gap: .25rem; margin-top: -.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .player-controls { transition: none; }
+    .player.is-waiting .pulse-mark { animation: none; }
+}
+
 .video-placeholder {
     height: 100%;
     margin: 0;
@@ -1113,9 +1287,18 @@ button.contact-link {
     }
 }
 
-/* ---------- Підлога ---------- */
+/* ---------- Підлога ----------
+   Крива смуга, як картки: верхній край навскіс, зі світлою рискою. Вибране й «написати мені» — криві латки.
+   Кольори у змінних, щоб світ проєкту міг підставити свої (css/projects.css) */
 
 .floor {
+    --floor-back: #2B1458;
+    --floor-ink: var(--light);
+    --floor-edge: var(--purple);
+    --patch: var(--light);
+    --patch-ink: var(--black);
+    --call: var(--purple);
+    --call-ink: #FFFFFF;
     position: fixed;
     left: 0;
     right: 0;
@@ -1124,64 +1307,130 @@ button.contact-link {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: .75rem 1.25rem;
-    background: var(--black);
-    color: var(--light);
+    padding: 1.125rem 1.25rem .625rem;
+    color: var(--floor-ink);
 }
 
 :root[data-theme="light"] .floor {
-    background: #E9DEFF;
-    color: var(--deep);
+    --floor-back: #C3A6F2;
+    --floor-ink: var(--deep);
+    --floor-edge: var(--purple);
+    --patch: var(--deep);
+    --patch-ink: var(--glow);
 }
 
-.theme-ready .floor {
-    transition: background-color var(--switch), color var(--switch);
+/* тло й риска окремими шарами, щоб обрізка не зачіпала кнопки */
+.floor::before,
+.floor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
 }
 
-.switch,
+.floor::before {
+    background: var(--floor-back);
+    clip-path: polygon(0 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.floor::after {
+    background: var(--floor-edge);
+    clip-path: polygon(0 0, 100% 10px, 100% 12px, 0 5px);
+}
+
+.theme-ready .floor::before,
+.theme-ready .floor::after {
+    transition: background-color var(--switch);
+}
+
+.switch {
+    display: flex;
+}
+
+.switch button,
 .contact {
-    white-space: nowrap;   /* перемикачі не ламаються на два рядки */
-    font: inherit;
-    color: inherit;
-    background: none;
+    position: relative;
+    z-index: 0;
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 .5rem;
     border: 0;
-    padding: 0;
-    cursor: pointer;
+    background: none;
+    color: inherit;
+    font: inherit;
     text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .2s ease, transform .15s ease;
 }
+
+.switch svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* латка під вибраним: у кожного сусіда трохи інша, щоб не виглядало штампом */
+.switch button::before,
+.contact::before {
+    content: "";
+    position: absolute;
+    inset: 3px 2px;
+    z-index: -1;
+    background: var(--patch);
+    clip-path: polygon(6% 0, 100% 8%, 94% 100%, 0 90%);
+    transform: scale(0);
+    transition: transform .2s cubic-bezier(.3, 1.5, .5, 1);
+}
+
+.switch button:nth-child(even)::before { clip-path: polygon(0 9%, 95% 0, 100% 92%, 7% 100%); }
+
+.switch button[aria-pressed="true"] { color: var(--patch-ink); }
+.switch button[aria-pressed="true"]::before { transform: none; }
+.switch button:not([aria-pressed="true"]):hover { transform: translateY(-2px); }
 
 .contact {
     margin-left: auto;
+    padding: 0 1.125rem;
+    color: var(--call-ink);
 }
 
-/* На вузьких екранах Russo One заширокий, тому підлога трохи щільніша */
-@media (max-width: 420px) {
-    .floor {
-        gap: 1rem;
-        padding: .75rem 1rem;
-        font-size: .875rem;
-    }
+.contact::before {
+    inset: 1px 0;
+    background: var(--call);
+    clip-path: polygon(3% 0, 100% 7%, 97% 100%, 0 92%);
+    transform: none;
 }
 
-/* неактивний варіант перемикача тьмяніший */
-.switch span {
-    opacity: .65;   /* так контраст ≈4.5:1 в обох темах */
-}
+.contact:hover { transform: translateY(-2px) rotate(-1.5deg); }
+.contact:active,
+.switch button:active { transform: scale(.95); }
 
-/* вибраний варіант: повна яскравість і фіолетове підкреслення */
-.switch span.is-active {
-    opacity: 1;
-    color: var(--glow);
-    text-decoration: underline 2px var(--purple);
-    text-underline-offset: .3em;
-}
-
-:root[data-theme="light"] .switch span.is-active {
-    color: var(--black);
-}
-
-.switch:focus-visible,
+.switch button:focus-visible,
 .contact:focus-visible {
     outline: 2px solid currentColor;
-    outline-offset: 3px;
+    outline-offset: 2px;
+}
+
+/* На телефоні чотири мови, тема й посилання мають влізти в один рядок */
+@media (max-width: 480px) {
+    .floor {
+        gap: .5rem;
+        padding-inline: .5rem;
+        font-size: .875rem;
+    }
+
+    .switch button {
+        min-width: 34px;
+        padding: 0;
+    }
+
+    .contact { padding: 0 .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .switch button,
+    .switch button::before,
+    .contact { transition: none; }
 }

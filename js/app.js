@@ -77,7 +77,8 @@ if (!reducedMotion) {
     setInterval(animate, 1000 / ANIMATION_FPS);
 }
 
-// ---------- Тексти uk / en ----------
+// ---------- Тексти ----------
+// Нова мова — ще один блок тут, кнопка в підлозі кожної сторінки й переклади в data/*.json
 const TEXTS = {
     uk: {
         dark: 'темна', light: 'світла', theme: 'Тема', lang: 'Мова',
@@ -91,6 +92,7 @@ const TEXTS = {
         viberHint: 'відскануй камерою телефона або у Viber', viberQrAlt: 'QR-код Viber',
         tagsLabel: 'Теги', resetTags: 'скинути все', activeFilters: 'активні фільтри:', noFilters: 'нічого не вибрано', removeTag: 'Прибрати тег', noVideos: 'з такими тегами відео немає',
         videoSoon: 'відео скоро з\'явиться', loadError: 'не вдалося завантажити відео, онови сторінку',
+        playerPlay: 'Грати', playerPause: 'Пауза', playerSeek: 'Перемотка', playerVolume: 'Гучність', playerExpand: 'На весь екран', playerShrink: 'Вийти з повного екрана',
         allProjects: 'усі проєкти', shots: 'Скріни', shotPrev: 'назад', shotNext: 'далі',
         projectsError: 'не вдалося завантажити проєкти, онови сторінку',
         storyRole: 'моя роль', storyIdea: 'ідея', storyInspiration: 'натхнення', storyMaking: 'як робилось', storyNow: 'зараз',
@@ -108,22 +110,69 @@ const TEXTS = {
         viberHint: 'scan it with your phone camera or in Viber', viberQrAlt: 'Viber QR code',
         tagsLabel: 'Tags', resetTags: 'clear all', activeFilters: 'active filters:', noFilters: 'nothing selected', removeTag: 'Remove tag', noVideos: 'no videos with these tags',
         videoSoon: 'the video is coming soon', loadError: 'couldn\'t load the videos, refresh the page',
+        playerPlay: 'Play', playerPause: 'Pause', playerSeek: 'Seek', playerVolume: 'Volume', playerExpand: 'Full screen', playerShrink: 'Exit full screen',
         allProjects: 'all projects', shots: 'Screenshots', shotPrev: 'back', shotNext: 'next',
         projectsError: 'couldn\'t load the projects, refresh the page',
         storyRole: 'my role', storyIdea: 'the idea', storyInspiration: 'inspiration', storyMaking: 'how it was made', storyNow: 'now',
         storyStub: 'Your text goes here, two or three sentences.',
     },
+    ru: {
+        dark: 'тёмная', light: 'светлая', theme: 'Тема', lang: 'Язык',
+        contact: 'написать мне', home: 'на главную',
+        portfolio: 'портфолио', projects: 'проекты', about: 'обо мне', sections: 'Разделы',
+        prev: 'Предыдущий раздел', next: 'Следующий раздел', details: 'нажми, там больше',
+        soundOn: 'тапни, чтобы включить звук', soundOff: 'тапни, чтобы выключить звук',
+        soundOnLabel: 'Включить звук', soundOffLabel: 'Выключить звук',
+        contactsCall: 'связаться со мной',
+        contactsList: 'Контакты', close: 'закрыть',
+        viberHint: 'отсканируй камерой телефона или в Viber', viberQrAlt: 'QR-код Viber',
+        tagsLabel: 'Теги', resetTags: 'сбросить всё', activeFilters: 'активные фильтры:', noFilters: 'ничего не выбрано', removeTag: 'Убрать тег', noVideos: 'с такими тегами видео нет',
+        videoSoon: 'видео скоро появится', loadError: 'не удалось загрузить видео, обнови страницу',
+        playerPlay: 'Играть', playerPause: 'Пауза', playerSeek: 'Перемотка', playerVolume: 'Громкость', playerExpand: 'На весь экран', playerShrink: 'Выйти из полного экрана',
+        allProjects: 'все проекты', shots: 'Скриншоты', shotPrev: 'назад', shotNext: 'дальше',
+        projectsError: 'не удалось загрузить проекты, обнови страницу',
+        storyRole: 'моя роль', storyIdea: 'идея', storyInspiration: 'вдохновение', storyMaking: 'как делалось', storyNow: 'сейчас',
+        storyStub: 'Здесь будет твой текст, два-три предложения.',
+    },
+    sk: {
+        dark: 'tmavá', light: 'svetlá', theme: 'Téma', lang: 'Jazyk',
+        contact: 'napíš mi', home: 'domov',
+        portfolio: 'portfólio', projects: 'projekty', about: 'o mne', sections: 'Sekcie',
+        prev: 'Predchádzajúca sekcia', next: 'Ďalšia sekcia', details: 'ťukni pre viac',
+        soundOn: 'ťukni a zapni zvuk', soundOff: 'ťukni a vypni zvuk',
+        soundOnLabel: 'Zapnúť zvuk', soundOffLabel: 'Vypnúť zvuk',
+        contactsCall: 'ozvi sa mi',
+        contactsList: 'Kontakty', close: 'zavrieť',
+        viberHint: 'naskenuj fotoaparátom telefónu alebo vo Viberi', viberQrAlt: 'QR kód pre Viber',
+        tagsLabel: 'Tagy', resetTags: 'zrušiť všetko', activeFilters: 'aktívne filtre:', noFilters: 'nič nie je vybrané', removeTag: 'Odstrániť tag', noVideos: 's týmito tagmi tu nie je žiadne video',
+        videoSoon: 'video sa čoskoro objaví', loadError: 'videá sa nepodarilo načítať, obnov stránku',
+        playerPlay: 'Prehrať', playerPause: 'Pauza', playerSeek: 'Posun vo videu', playerVolume: 'Hlasitosť', playerExpand: 'Na celú obrazovku', playerShrink: 'Ukončiť celú obrazovku',
+        allProjects: 'všetky projekty', shots: 'Snímky obrazovky', shotPrev: 'späť', shotNext: 'ďalej',
+        projectsError: 'projekty sa nepodarilo načítať, obnov stránku',
+        storyRole: 'moja rola', storyIdea: 'nápad', storyInspiration: 'inšpirácia', storyMaking: 'ako to vznikalo', storyNow: 'teraz',
+        storyStub: 'Tu bude tvoj text, dve-tri vety.',
+    },
 };
 
 const root = document.documentElement;
-const themeButton = document.getElementById('theme');
-const langButton = document.getElementById('lang');
+const themeSwitch = document.getElementById('theme');
+const langSwitch = document.getElementById('lang');
 
 // Підсвічує в перемикачі той варіант, що зараз увімкнений
-function markActive(button, value) {
-    for (const option of button.querySelectorAll('[data-value]')) {
-        option.classList.toggle('is-active', option.dataset.value === value);
+function markActive(group, value) {
+    for (const option of group.children) {
+        option.setAttribute('aria-pressed', option.dataset.value === value);
     }
+}
+
+// Клік по варіанту в перемикачі вмикає саме його й запам'ятовує
+function onChoice(group, key, apply) {
+    group.addEventListener('click', (event) => {
+        const option = event.target.closest('[data-value]');
+        if (!option) return;
+        apply(option.dataset.value);
+        localStorage.setItem(key, option.dataset.value);
+    });
 }
 
 // Вибір теми й мови запам'ятовується; без нього — як у системі / браузері
@@ -140,6 +189,11 @@ function text(key) {
     return TEXTS[root.lang][key];
 }
 
+// Текст із data/*.json потрібною мовою. Де переклад не відрізняється від англійського (назви), його там немає
+function localized(value) {
+    return value[root.lang] ?? value.en;
+}
+
 function applyLang(lang) {
     root.lang = lang;
     for (const element of document.querySelectorAll('[data-i18n]')) {
@@ -151,24 +205,19 @@ function applyLang(lang) {
     for (const element of document.querySelectorAll('[data-i18n-alt]')) {
         element.alt = text(element.dataset.i18nAlt);
     }
-    themeButton.setAttribute('aria-label', text('theme'));
-    langButton.setAttribute('aria-label', text('lang'));
-    markActive(langButton, lang);
+    markActive(langSwitch, lang);
     for (const hook of langHooks) hook();
 }
 
-applyLang(saved('lang', ['uk', 'en'], navigator.language.startsWith('uk') ? 'uk' : 'en'));
-
-langButton.addEventListener('click', () => {
-    const next = root.lang === 'uk' ? 'en' : 'uk';
-    applyLang(next);
-    localStorage.setItem('lang', next);
-});
+const LANGS = Object.keys(TEXTS);
+const browserLang = navigator.languages.map((lang) => lang.slice(0, 2)).find((lang) => LANGS.includes(lang));
+applyLang(saved('lang', LANGS, browserLang || 'en'));
+onChoice(langSwitch, 'lang', applyLang);
 
 // ---------- Тема ----------
 function applyTheme(theme) {
     root.dataset.theme = theme;
-    markActive(themeButton, theme);
+    markActive(themeSwitch, theme);
 }
 
 const systemTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -177,8 +226,4 @@ applyTheme(saved('theme', ['light', 'dark'], systemTheme));
 // Плавний перехід вмикаємо лише після першого кадру, щоб при завантаженні тема не «перетікала»
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('theme-ready')));
 
-themeButton.addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    localStorage.setItem('theme', next);
-});
+onChoice(themeSwitch, 'theme', applyTheme);
