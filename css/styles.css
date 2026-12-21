@@ -258,20 +258,24 @@ body {
     flex-direction: column;
     gap: .5rem;
     padding: clamp(1.25rem, 3vw, 2rem);
-    border-radius: 8px;
-    background: #140A26;   /* непрозорий, щоб задні картки не просвічували */
     color: var(--light);
     text-decoration: none;
     opacity: .3;
-    transition: opacity .7s ease, background-color .2s ease;
+    transition: opacity .7s ease;
+}
+
+/* Тло картки окремим шаром: криву форму обрізаємо тільки в нього, щоб стікери могли вилазити за край */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #140A26;   /* непрозорий, щоб задні картки не просвічували */
+    clip-path: var(--shape);
+    transition: background-color .2s ease;
 }
 
 .card.is-front {
     opacity: 1;
-}
-
-.card.is-front:hover {
-    background: #1C0F35;
 }
 
 .card:focus-visible {
@@ -299,8 +303,7 @@ body {
     position: absolute;
     inset: 0;
     z-index: 0;
-    border-radius: inherit;
-    overflow: hidden;
+    clip-path: var(--shape);
     transition: opacity .4s ease;
 }
 
@@ -308,9 +311,19 @@ body {
     position: absolute;
     width: 58%;   /* висота кадру ≈24.5% картки: три влазять під назвою без перекриття */
     aspect-ratio: 16 / 9;
-    border-radius: 4px;
     object-fit: cover;
     background: var(--black);
+    /* м'які краї: кадр розчиняється в картці з усіх чотирьох боків */
+    mask-image:
+        linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+        linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
+    filter: brightness(.35);   /* чекає своєї черги */
+    transition: filter .6s ease;
+}
+
+.card-reels video.is-active {
+    filter: none;
 }
 
 .card-reels video:nth-child(1) {
@@ -330,24 +343,55 @@ body {
 
 /* Картки кола криві, кожна по-своєму: кути трохи зсунуті, як відео драбинкою */
 .card {
-    border-radius: 0;
-    clip-path: polygon(3% 1.5%, 97% 0, 100% 97%, 0 100%);
+    --shape: polygon(3% 1.5%, 97% 0, 100% 97%, 0 100%);
 }
 
 .card:nth-child(2) {
-    clip-path: polygon(0 0, 98% 2.5%, 96% 100%, 2% 97.5%);
+    --shape: polygon(0 0, 98% 2.5%, 96% 100%, 2% 97.5%);
 }
 
 .card:nth-child(3) {
-    clip-path: polygon(2% 2%, 100% 0, 97.5% 98%, 0 99%);
+    --shape: polygon(2% 2%, 100% 0, 97.5% 98%, 0 99%);
 }
 
-.card:nth-child(4) {
-    clip-path: polygon(0 3%, 96.5% 0, 100% 100%, 3% 97%);
-}
-
-.card:not(.is-front) .card-reels {
+.card:not(.is-front) .card-reels,
+.card:not(.is-front) .sticker {
     opacity: 0;
+}
+
+/* Стікери: наліплені на край картки й трохи вилазять за нього */
+.sticker {
+    position: absolute;
+    z-index: 2;
+    width: 31%;
+    height: auto;
+    pointer-events: none;   /* перетягування картинки не має заважати свайпу */
+    transition: opacity .4s ease;
+}
+
+.sticker-top {
+    top: -6%;
+    right: -7%;
+    transform: rotate(9deg);
+}
+
+.sticker-left {
+    top: 58%;   /* на телефоні нижче й ближче до картки, щоб не налазив на підпис під стрілкою */
+    left: -1%;
+    transform: rotate(-10deg);
+}
+
+@media (min-width: 768px) {
+    .sticker-left {
+        top: 52%;
+        left: -6%;
+    }
+}
+
+.sticker-bottom {
+    bottom: -5%;
+    right: -4%;
+    transform: rotate(-6deg);
 }
 
 .card-name,
@@ -363,12 +407,11 @@ body {
 }
 
 :root[data-theme="light"] .card {
-    background: #D6C3F7;
     color: var(--deep);
 }
 
-:root[data-theme="light"] .card.is-front:hover {
-    background: #CBB4F4;
+:root[data-theme="light"] .card::before {
+    background: #D6C3F7;
 }
 
 /* Кнопки повороту: просто стрілки, без плашок */
@@ -430,8 +473,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .ring,
     .card,
+    .card::before,
     .card-name,
-    .card-hint {
+    .card-hint,
+    .card-reels,
+    .card-reels video,
+    .sticker {
         transition: none;
     }
 }

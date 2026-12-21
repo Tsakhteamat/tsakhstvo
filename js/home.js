@@ -160,6 +160,7 @@ let activeReel = 0;
 function updateReel() {
     const playing = ringVisible && reelCard.classList.contains('is-front');
     reels.forEach((reel, i) => {
+        reel.element.classList.toggle('is-active', i === activeReel);   // решта затемнені
         if (reel.clips.length === 0) return;
         if (playing && i === activeReel) reel.element.play().catch(() => {});   // автозапуск може заборонити браузер — тоді лишається постер
         else reel.element.pause();
