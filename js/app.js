@@ -93,7 +93,7 @@ const TEXTS = {
         videoSoon: 'відео скоро з\'явиться', loadError: 'не вдалося завантажити відео, онови сторінку',
         allProjects: 'усі проєкти', shots: 'Скріни', shotPrev: 'назад', shotNext: 'далі',
         projectsError: 'не вдалося завантажити проєкти, онови сторінку',
-        storyIdea: 'ідея', storyInspiration: 'натхнення', storyMaking: 'як робилось', storyNow: 'зараз',
+        storyRole: 'моя роль', storyIdea: 'ідея', storyInspiration: 'натхнення', storyMaking: 'як робилось', storyNow: 'зараз',
         storyStub: 'Тут буде твій текст, два-три речення.',
     },
     en: {
@@ -110,7 +110,7 @@ const TEXTS = {
         videoSoon: 'the video is coming soon', loadError: 'couldn\'t load the videos, refresh the page',
         allProjects: 'all projects', shots: 'Screenshots', shotPrev: 'back', shotNext: 'next',
         projectsError: 'couldn\'t load the projects, refresh the page',
-        storyIdea: 'the idea', storyInspiration: 'inspiration', storyMaking: 'how it was made', storyNow: 'now',
+        storyRole: 'my role', storyIdea: 'the idea', storyInspiration: 'inspiration', storyMaking: 'how it was made', storyNow: 'now',
         storyStub: 'Your text goes here, two or three sentences.',
     },
 };

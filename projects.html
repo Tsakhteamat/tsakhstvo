@@ -34,8 +34,7 @@
         <p class="video-empty" id="projects-error" data-i18n="projectsError" hidden>не вдалося завантажити проєкти, онови сторінку</p>
     </main>
 
-    <!-- Світ проєкту на весь екран. Один на всіх: відео, скріни, напис і тексти підставляє js/projects.js.
-         TODO: у data/projects.json ще немає story для трьох проєктів, замість нього видно заглушку -->
+    <!-- Світ проєкту на весь екран. Один на всіх: відео, скріни, напис і тексти підставляє js/projects.js. -->
     <section class="world" id="world" tabindex="-1" aria-labelledby="world-name" hidden>
         <!-- Вихід до всіх проєктів: завжди зверху, скільки б не прокрутили -->
         <div class="world-top">
@@ -47,6 +46,10 @@
         <video class="world-video" id="world-video" muted loop playsinline aria-hidden="true"></video>
         <div class="world-story">
             <h2 class="world-name" id="world-name"></h2>
+            <!-- Лише для чужих проєктів: чий він -->
+            <p class="world-owner" id="world-owner" hidden></p>
+            <h3 data-i18n="storyRole">моя роль</h3>
+            <p data-story="role"></p>
             <h3 data-i18n="storyIdea">ідея</h3>
             <p data-story="idea"></p>
             <h3 data-i18n="storyInspiration">натхнення</h3>

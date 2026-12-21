@@ -1,5 +1,5 @@
 // Сторінка проєктів. Спільне (фон, тема, мова) — у js/app.js, він підключений раніше.
-// Проєкти лежать у data/projects.json: назва, напис, голова-стікер, відео, скріни й тексти (story). Новий проєкт — ще один запис там
+// Проєкти лежать у data/projects.json: назва, напис, голова-стікер, відео, скріни й тексти (story), для чужого проєкту ще owner. Новий проєкт — ще один запис там
 // і його кольори в css/projects.css.
 
 const list = document.getElementById('projects');
@@ -121,8 +121,13 @@ function openWorld(item) {
     current = item;
     world.dataset.world = project.id;
     floor.dataset.world = project.id;   // підлога бере кольори проєкту
-    worldVideo.poster = project.poster;
-    worldVideo.src = project.video;
+    worldVideo.hidden = project.videoInside === false;   // відео лише у вікні, всередині одразу напис і текст
+    if (worldVideo.hidden) {
+        worldVideo.removeAttribute('src');
+    } else {
+        worldVideo.poster = project.poster;
+        worldVideo.src = project.video;
+    }
     shotList.replaceChildren(...project.shots.map((shot, index) => {
         const cell = document.createElement('li');
         const button = document.createElement('button');
@@ -148,7 +153,7 @@ function openWorld(item) {
     root.style.overflow = 'hidden';
     list.inert = true;
     world.focus({ preventScroll: true });
-    if (!reducedMotion) worldVideo.play().catch(() => {});
+    if (!reducedMotion && !worldVideo.hidden) worldVideo.play().catch(() => {});
 }
 
 function closeWorld() {
@@ -213,11 +218,28 @@ document.addEventListener('keydown', (event) => {
 
 // ---------- Мова ----------
 function translate() {
-    for (const { project, name } of windows) name.replaceChildren(createTitle(project));
+    for (const { project, name } of windows) {
+        name.replaceChildren(createTitle(project));
+        if (project.owner) {
+            const owner = document.createElement('span');
+            owner.className = 'window-owner';
+            owner.textContent = project.owner[root.lang];
+            name.append(owner);
+        }
+    }
     if (!current) return;
     document.getElementById('world-name').replaceChildren(createTitle(current.project));
+    const owner = document.getElementById('world-owner');
+    owner.hidden = !current.project.owner;
+    owner.textContent = current.project.owner?.[root.lang] ?? '';
     for (const paragraph of world.querySelectorAll('[data-story]')) {
-        paragraph.textContent = current.project.story?.[paragraph.dataset.story][root.lang] ?? text('storyStub');
+        const { story } = current.project;
+        const part = paragraph.dataset.story;
+        paragraph.textContent = story ? story[part]?.[root.lang] ?? '' : text('storyStub');
+        // у чужого проєкту є лише «моя роль», у своїх її немає
+        const isEmpty = story ? !story[part] : part === 'role';
+        paragraph.hidden = isEmpty;
+        paragraph.previousElementSibling.hidden = isEmpty;
     }
     [...shotList.querySelectorAll('img')].forEach((image, index) => {
         image.alt = current.project.shots[index].alt[root.lang];

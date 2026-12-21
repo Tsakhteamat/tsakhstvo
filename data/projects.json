@@ -127,30 +127,30 @@
         }
     },
     {
-        "id": "visualizer",
+        "id": "hellvizer",
         "name": {
-            "uk": "візуалізатор",
-            "en": "visualizer"
+            "uk": "hellvizer",
+            "en": "hellvizer"
         },
         "title": {
             "uk": {
                 "symbols": [
-                    "visualizer-uk"
+                    "hellvizer"
                 ],
-                "width": 238,
+                "width": 184,
                 "height": 28
             },
             "en": {
                 "symbols": [
-                    "visualizer-en"
+                    "hellvizer"
                 ],
-                "width": 194,
+                "width": 184,
                 "height": 28
             }
         },
         "head": "images/stickers/chewing.webp",
-        "video": "video/projects/visualizer.mp4",
-        "poster": "video/projects/visualizer.jpg",
+        "video": "video/projects/hellvizer.mp4",
+        "poster": "video/projects/hellvizer.jpg",
         "shots": [
             {
                 "src": "images/projects/viz-pill.webp",
@@ -188,99 +188,85 @@
                     "en": "Strip layout across the screen"
                 }
             }
-        ]
+        ],
+        "story": {
+            "idea": {
+                "uk": "Стильний віджет для Windows, який показує музику, що зараз грає на компі: зі Spotify, браузера чи з власного плеєра. Головна фішка в тому, що вигляд не нав'язаний: теми можна робити самому, збирати їх у скіни й ділитися з іншими.",
+                "en": "A stylish Windows widget that shows the music playing on your computer right now: from Spotify, a browser or its own player. The main thing is that the look isn't forced on you: you can make your own themes, collect them into skins and share them."
+            },
+            "inspiration": {
+                "uk": "У дитинстві я обожнював музичні програвачі з купою налаштувань і ефектами, які рухаються під музику. Потім мені сподобались віджети на лінуксі, але сам лінукс мені не заходить, тож хотілось чогось такого на вінді. А добив мене міні-програвач Spotify: він такий страшний, що я вирішив зробити свій.",
+                "en": "As a kid I loved music players with lots of settings and effects that move along with the music. Later I got into Linux widgets, but Linux itself isn't for me, so I wanted something like that on Windows. The last straw was Spotify's mini player: it's so ugly that I decided to make my own."
+            },
+            "making": {
+                "uk": "Спершу це був простий віджет, потім з'явились плеєр, керування іншими програмами й редактор тем. Дорогою довелось переписати все з Electron на Rust, щоб віджет їв менше пам'яті.\n\nНайважче було навчити його чути ритм. Прості правила плутали бочку з басом і мелодією, готові нейронки не підійшли, тож довелось навчити свою. Поки що вона заточена суто під брейкор.",
+                "en": "It started as a simple widget, then came the player, control over other apps and a theme editor. Along the way everything had to be rewritten from Electron to Rust so the widget would use less memory.\n\nThe hardest part was teaching it to hear the rhythm. Simple rules mixed up the kick with the bass and the melody, ready-made neural networks didn't fit, so I had to train my own. For now it's tuned purely for breakcore."
+            },
+            "now": {
+                "uk": "Альфа-версія вже в розробці, код відкритий на GitHub. Попереду нові режими й оформлення налаштувань, а потім архів скінів, звідки їх можна буде качати.",
+                "en": "The alpha version is already in development, with the code open on GitHub. Next come new modes and a redesigned settings window, and later an archive of skins to download."
+            }
+        }
     },
     {
         "id": "tsakh",
         "name": {
-            "uk": "цах проджект",
+            "uk": "tsakh project",
             "en": "tsakh project"
         },
         "title": {
             "uk": {
                 "symbols": [
-                    "tsakh-uk-0",
-                    "tsakh-uk-1",
-                    "tsakh-uk-2"
+                    "tsakh-0",
+                    "tsakh-1",
+                    "tsakh-2"
                 ],
-                "width": 188,
+                "width": 182,
                 "height": 39
             },
             "en": {
                 "symbols": [
-                    "tsakh-en-0",
-                    "tsakh-en-1",
-                    "tsakh-en-2"
+                    "tsakh-0",
+                    "tsakh-1",
+                    "tsakh-2"
                 ],
                 "width": 182,
                 "height": 39
             }
         },
         "head": "images/stickers/wink.webp",
-        "video": "video/prequel.mp4",
-        "poster": "video/prequel-poster.jpg",
-        "shots": [
-            {
-                "src": "images/projects/ts-11.webp",
-                "width": 1280,
-                "height": 720,
-                "alt": {
-                    "uk": "Кадр із пріквела",
-                    "en": "A frame from the prequel"
-                }
+        "video": "video/projects/tsakh.mp4",
+        "poster": "video/projects/tsakh.jpg",
+        "videoInside": false,
+        "shots": [],
+        "story": {
+            "idea": {
+                "uk": "Музичний альбом, тільки з едітів. Беру трек, який мене зачепив, вибираю з нього найсмачніші моменти, роблю з них три-чотири короткі відео, а потім випускаю повне.",
+                "en": "A music album, only made of edits. I take a track that got to me, pick its tastiest moments, turn them into three or four short videos and then release the full one."
             },
-            {
-                "src": "images/projects/ts-15.webp",
-                "width": 1280,
-                "height": 720,
-                "alt": {
-                    "uk": "Кадр із пріквела",
-                    "en": "A frame from the prequel"
-                }
+            "inspiration": {
+                "uk": "Хотілось перевірити, чи можна зробити едіт точно таким, як у голові, жодного разу не відкривши монтажку.",
+                "en": "I wanted to see if I could make an edit exactly the way it looks in my head without ever opening a video editor."
             },
-            {
-                "src": "images/projects/ts-19.webp",
-                "width": 1280,
-                "height": 720,
-                "alt": {
-                    "uk": "Кадр із пріквела",
-                    "en": "A frame from the prequel"
-                }
+            "making": {
+                "uk": "Я придумую все до дрібниць і описую словами, а ШІ збирає відео кодом. Потім кажу, що не так, і ми переробляємо, поки не стане, як я уявляв.\n\nПочалось усе з пріквела під «Endlessly Dying Machine» від Cynthoni. Обличчя я намалював сам, а контур узятий з моєї аватарки й перемальований рваними штрихами, які весь час тремтять. На фоні під біт міняються фото, які я збирав вручну.",
+                "en": "I come up with every little detail and describe it in words, and AI puts the video together in code. Then I say what's wrong and we redo it until it looks the way I imagined.\n\nIt all started with a prequel set to \"Endlessly Dying Machine\" by Cynthoni. I drew the face myself, and the outline comes from my avatar, redrawn in rough strokes that never stop shaking. Behind it, photos I collected by hand change to the beat."
             },
-            {
-                "src": "images/projects/ts-2.webp",
-                "width": 1280,
-                "height": 720,
-                "alt": {
-                    "uk": "Кадр із пріквела",
-                    "en": "A frame from the prequel"
-                }
-            },
-            {
-                "src": "images/projects/ts-4.webp",
-                "width": 1280,
-                "height": 720,
-                "alt": {
-                    "uk": "Кадр із пріквела",
-                    "en": "A frame from the prequel"
-                }
-            },
-            {
-                "src": "images/projects/ts-17.webp",
-                "width": 1280,
-                "height": 720,
-                "alt": {
-                    "uk": "Кадр із пріквела",
-                    "en": "A frame from the prequel"
-                }
+            "now": {
+                "uk": "Далі буде.",
+                "en": "To be continued."
             }
-        ]
+        }
     },
     {
         "id": "rageview",
         "name": {
             "uk": "rageview",
             "en": "rageview"
+        },
+        "owner": {
+            "uk": "проєкт мого друга",
+            "en": "my friend's project"
         },
         "title": {
             "uk": {
@@ -329,6 +315,12 @@
                     "en": "Match recap"
                 }
             }
-        ]
+        ],
+        "story": {
+            "role": {
+                "uk": "RageView придумав і зробив мій друг, а я відповідаю за просування. Після релізу проєкту я вестиму його в соцмережах. Ідеї для цього вже готові, просто поки що проєкт заморожений.\n\nЩе я допоміг із графікою: намалював оцінки ходів у вигляді очей, від сяючого для найкращого ходу до ока з катарактою для найгіршого. Кожне по-своєму розплющується.",
+                "en": "RageView is my friend's idea and work, and I'm in charge of promoting it. Once the project is released, I'll be running it on social media. The ideas for that are ready, the project is just frozen for now.\n\nI also helped with the graphics: I drew the move grades as eyes, from a shining one for the best move to one with a cataract for the worst. Each opens in its own way."
+            }
+        }
     }
 ]
