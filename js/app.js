@@ -91,6 +91,10 @@ const TEXTS = {
         viberHint: 'відскануй камерою телефона або у Viber', viberQrAlt: 'QR-код Viber',
         tagsLabel: 'Теги', resetTags: 'скинути все', activeFilters: 'активні фільтри:', noFilters: 'нічого не вибрано', removeTag: 'Прибрати тег', noVideos: 'з такими тегами відео немає',
         videoSoon: 'відео скоро з\'явиться', loadError: 'не вдалося завантажити відео, онови сторінку',
+        allProjects: 'усі проєкти', shots: 'Скріни', shotPrev: 'назад', shotNext: 'далі',
+        projectsError: 'не вдалося завантажити проєкти, онови сторінку',
+        storyIdea: 'ідея', storyInspiration: 'натхнення', storyMaking: 'як робилось', storyNow: 'зараз',
+        storyStub: 'Тут буде твій текст, два-три речення.',
     },
     en: {
         dark: 'dark', light: 'light', theme: 'Theme', lang: 'Language',
@@ -104,6 +108,10 @@ const TEXTS = {
         viberHint: 'scan it with your phone camera or in Viber', viberQrAlt: 'Viber QR code',
         tagsLabel: 'Tags', resetTags: 'clear all', activeFilters: 'active filters:', noFilters: 'nothing selected', removeTag: 'Remove tag', noVideos: 'no videos with these tags',
         videoSoon: 'the video is coming soon', loadError: 'couldn\'t load the videos, refresh the page',
+        allProjects: 'all projects', shots: 'Screenshots', shotPrev: 'back', shotNext: 'next',
+        projectsError: 'couldn\'t load the projects, refresh the page',
+        storyIdea: 'the idea', storyInspiration: 'inspiration', storyMaking: 'how it was made', storyNow: 'now',
+        storyStub: 'Your text goes here, two or three sentences.',
     },
 };
 

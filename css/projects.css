@@ -1,0 +1,324 @@
+/* Сторінка проєктів. Спільне (фон, підлога, кольори) — у css/styles.css */
+
+.projects {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 3rem 1.25rem 7rem;   /* знизу місце під підлогу */
+}
+
+/* ---------- Вікна ---------- */
+
+.windows {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem 1.25rem;
+}
+
+.window {
+    --shape: polygon(1% 3%, 99% 0, 100% 96%, 0 100%);
+    position: relative;
+    display: block;
+    color: var(--light);
+    text-decoration: none;
+}
+
+li:nth-child(2) .window { --shape: polygon(0 0, 98% 4%, 100% 100%, 2% 96%); }
+li:nth-child(3) .window { --shape: polygon(2% 0, 100% 3%, 97.5% 98%, 0 100%); }
+li:nth-child(4) .window { --shape: polygon(0 4%, 99% 0, 100% 100%, 1.5% 97%); }
+
+.window-view {
+    display: block;
+    height: clamp(200px, 32svh, 320px);
+    overflow: hidden;
+    clip-path: var(--shape);
+    background: var(--ground);
+}
+
+/* Відео грають по черзі, решта чекає притемненою, як на картці портфоліо */
+.window video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.4);
+    transition: filter .6s ease;
+}
+
+.window video.is-active { filter: none; }
+
+/* у вікні показуємо мапу, а не панелі навколо неї */
+[data-world="rageview"].window video { transform: scale(1.35); }
+
+.window-name {
+    display: block;
+    margin-top: .75rem;
+    padding-right: 8.5rem;   /* місце під голову */
+}
+
+/* ---------- Написи проєктів ----------
+   Кожен зі своєї роботи: криваві букви з гри, цеглинки еквалайзера, штрихи з пріквела, око-оцінка */
+
+.title-art {
+    display: block;
+    height: var(--title-height);
+    max-width: 100%;
+    overflow: visible;
+}
+
+.window-name .title-art { --title-height: 2.75rem; }
+[data-world="td3ma"] .window-name .title-art { --title-height: 4.5rem; }
+[data-world="visualizer"] .window-name .title-art { --title-height: 2.25rem; }
+.world-name .title-art { --title-height: 4.5rem; }
+[data-world="td3ma"] .world-name .title-art { --title-height: 8rem; }
+[data-world="visualizer"] .world-name .title-art { --title-height: 3.5rem; }
+
+[data-world="td3ma"] .title-art,
+[data-world="visualizer"] .title-art { shape-rendering: crispEdges; }
+
+[data-world="visualizer"] { --v1: #4F46FF; --v2: #6A3DF0; --v3: #BB33DB; --v4: #F2A6FF; --v5: #FFFFFF; }   /* кольори віджета, низ трохи світліший */
+[data-world="rageview"] { --eye: #F2A23A; }
+.window .title-art { color: var(--ink); }
+[data-world="rageview"] .title-art { color: var(--bright); }
+
+/* На світлій темі написи лишаються яскравими, але наліплені, як стікери: з темною обводкою,
+   тож фіолетові рядки фону їх не з'їдають. Чотири тіні разом дають суцільний контур завтовшки --line */
+:root[data-theme="light"] .window .title-art {
+    --line: 3px;
+    filter:
+        drop-shadow(var(--line) 0 0 var(--ground)) drop-shadow(calc(-1 * var(--line)) 0 0 var(--ground))
+        drop-shadow(0 var(--line) 0 var(--ground)) drop-shadow(0 calc(-1 * var(--line)) 0 var(--ground));
+}
+
+:root[data-theme="light"] .window[data-world="visualizer"] .title-art { --line: 2px; }   /* щоб не залило просвіти букв */
+
+/* штрихи «киплять», як обводка в пріквелі: три кадри по колу */
+.title-art use:nth-child(n + 2) { visibility: hidden; }
+[data-world="tsakh"] .window-name .title-art { --title-height: 3.25rem; }   /* штрихи тонкі, тому більший */
+[data-world="tsakh"] .title-art use { visibility: hidden; animation: title-boil .45s step-end infinite; }
+[data-world="tsakh"] .title-art use:nth-child(2) { animation-delay: -.3s; }
+[data-world="tsakh"] .title-art use:nth-child(3) { animation-delay: -.15s; }
+
+@keyframes title-boil {
+    0% { visibility: visible; }
+    33.4%, 100% { visibility: hidden; }
+}
+
+.window-head {
+    position: absolute;
+    width: clamp(92px, 24%, 128px);
+    height: auto;
+    right: -.5rem;
+    bottom: .5rem;
+    transform: rotate(-7deg);
+}
+
+li:nth-child(even) .window-head { transform: rotate(8deg); }
+
+:root[data-theme="light"] .window { color: var(--deep); }
+
+.window:focus-visible,
+.shot:focus-visible,
+.world-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* Широке й вузьке вікно міняються місцями в другому ряду */
+@media (min-width: 768px) {
+    .windows { grid-template-columns: repeat(12, 1fr); }
+    .windows li { grid-column: span 5; }
+    .windows li:nth-child(1),
+    .windows li:nth-child(4) { grid-column: span 7; }
+}
+
+/* ---------- Кольори світів: з самих робіт, однакові в обох темах сайту ---------- */
+
+[data-world="td3ma"] { --ground: #050505; --ink: #83E9A1; --bright: #D9FFE0; }
+[data-world="visualizer"] { --ground: #0B0618; --ink: #C6A8FF; --bright: #F8F3FF; }
+[data-world="tsakh"] { --ground: #030104; --ink: #EBD3E8; --bright: #FFFFFF; }
+[data-world="rageview"] { --ground: #0A0C10; --ink: #F2A23A; --bright: #ECEFF4; }
+
+/* ---------- Світ на весь екран ---------- */
+
+.world {
+    --top: 3.5rem;           /* висота верхньої смуги зі стрілкою */
+    position: fixed;
+    inset: 0;
+    z-index: 1;              /* підлога йде в розмітці далі, тому лишається зверху */
+    overflow-y: auto;
+    padding: var(--top) 0 6rem;
+    background: var(--ground);
+    color: var(--ink);
+    outline: none;
+    scrollbar-color: var(--ink) var(--ground);
+    transition: clip-path .6s cubic-bezier(.6, 0, .15, 1);   /* росте з форми вікна, яке натиснули */
+}
+
+.world[hidden] { display: none; }
+
+/* Поки світ відкритий, підлога в його кольорах, в обох темах сайту */
+:root .floor[data-world] {
+    background: color-mix(in srgb, var(--ink) 10%, var(--ground));
+    color: var(--ink);
+}
+
+:root .floor[data-world] .switch span.is-active {
+    color: var(--bright);
+    text-decoration-color: var(--ink);
+}
+
+/* Запис роботи цілим кадром, без обрізання */
+.world-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.world-story {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 0;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.world.is-open .world-story { opacity: 1; }
+
+.world-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: var(--top);
+    padding: 0 1.25rem;
+    background: var(--ground);
+}
+
+.world-close {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.world-arrow {
+    width: 2rem;
+    height: 1.5rem;
+    transition: transform .2s ease;
+}
+
+.world-close:hover .world-arrow { transform: translateX(-4px); }
+
+.world-name { margin: 0 0 1.75rem; }
+
+.world-story h3 {
+    margin: 1.5rem 0 .25rem;
+    font-weight: 400;
+    font-size: 1.25rem;
+}
+
+.world-story p {
+    margin: 0;
+    white-space: pre-line;   /* абзаци в data/projects.json розділені порожнім рядком */
+    color: var(--bright);
+    opacity: .85;
+}
+
+/* Галерея: рядки однакової висоти, скріни не обрізаються. --ratio (ширина / висота) ставить js/projects.js */
+.shots {
+    list-style: none;
+    margin: 0;
+    padding: 2rem 1.25rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.shots li { flex: var(--ratio) 1 calc(var(--ratio) * 5.5rem); }
+
+.shot {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: zoom-in;
+}
+
+.shot img { display: block; width: 100%; height: auto; }
+
+/* Одна колонка: відео, текст, галерея. На широкому екрані відео менше, щоб під ним одразу було видно
+   напис і початок тексту, а не здавалось, що відкрився просто плеєр */
+@media (min-width: 900px) {
+    .world { padding-top: calc(var(--top) + .5rem); }
+    .world-top { padding: 0 3rem; }
+
+    .world-video {
+        width: min(100% - 6rem, 880px, (100svh - var(--top) - 20rem) * 16 / 9);
+        margin: 0 auto;
+    }
+
+    .shots {
+        width: min(100% - 6rem, 1000px);
+        margin: 0 auto;
+    }
+
+    .world-story { padding: 2rem 0 1rem; }
+    .shots { padding: 2rem 0 0; }
+    .shots li { flex-basis: calc(var(--ratio) * 11rem); }
+}
+
+/* ---------- Скрін на весь екран ---------- */
+
+.shot-dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100svh;
+    max-height: none;
+    padding: 1rem;
+    border: 0;
+    background: rgba(5, 1, 12, .94);
+    color: var(--light);
+}
+
+.shot-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* малі скріни збільшуються до розміру екрана, пропорції лишаються */
+.shot-full {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+}
+
+.shot-actions {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .world, .world-story, .world-arrow, .window video { transition: none; }
+    [data-world="tsakh"] .title-art use { animation: none; }
+    [data-world="tsakh"] .title-art use:first-child { visibility: visible; }
+}

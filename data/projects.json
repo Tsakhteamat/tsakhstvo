@@ -1,0 +1,334 @@
+[
+    {
+        "id": "td3ma",
+        "name": {
+            "uk": "td3ma",
+            "en": "td3ma"
+        },
+        "title": {
+            "uk": {
+                "symbols": [
+                    "td3ma"
+                ],
+                "width": 39,
+                "height": 18
+            },
+            "en": {
+                "symbols": [
+                    "td3ma"
+                ],
+                "width": 39,
+                "height": 18
+            }
+        },
+        "head": "images/stickers/headphones.webp",
+        "video": "video/projects/td3ma.mp4",
+        "poster": "video/projects/td3ma.jpg",
+        "shots": [
+            {
+                "src": "images/projects/td-sigil.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Пентаграма на старті гри",
+                    "en": "The pentagram that starts the game"
+                }
+            },
+            {
+                "src": "images/projects/td-files.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Сім замкнених файлів навколо ока",
+                    "en": "Seven locked files around an eye"
+                }
+            },
+            {
+                "src": "images/projects/td-pride.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кімната гордині",
+                    "en": "The pride room"
+                }
+            },
+            {
+                "src": "images/projects/td-greed.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кімната жадібності",
+                    "en": "The greed room"
+                }
+            },
+            {
+                "src": "images/projects/td-lust.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кімната хоті",
+                    "en": "The lust room"
+                }
+            },
+            {
+                "src": "images/projects/td-envy.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кімната заздрості",
+                    "en": "The envy room"
+                }
+            },
+            {
+                "src": "images/projects/td-gluttony.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кімната обжерливості",
+                    "en": "The gluttony room"
+                }
+            },
+            {
+                "src": "images/projects/td-wrath.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кімната гніву",
+                    "en": "The wrath room"
+                }
+            },
+            {
+                "src": "images/projects/td-sloth.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кімната ліні",
+                    "en": "The sloth room"
+                }
+            }
+        ],
+        "story": {
+            "idea": {
+                "uk": "Це подарунок дівчині на день народження. Я дуже довго робив едіт про наші стосунки: хотів передати той вир почуттів, який накрив мене в перші дні, коли ми почали зустрічатись. Але просто скинути відео на день народження якось мало. І ось повертаюсь я від неї додому, і приходить проста, але цікава ідея: зробити міні-квест, за проходження якого відкривається цей едіт, і запакувати все на флешку, з якої воно й запускається.",
+                "en": "It was a birthday present for my girlfriend. I had spent ages on an edit about us, trying to catch the whirl of feelings that hit me in the first days after we started dating. But just sending a video on her birthday didn't feel like enough. Then, on my way home from her place, I got a simple but fun idea: make a mini quest that unlocks the edit once you finish it, and pack it all onto a USB stick it runs from."
+            },
+            "inspiration": {
+                "uk": "Ігри, які ми проходили разом. Найбільше дала FAITH: звідти сатанинський вайб, дизайн персонажів і гріхи. А флешка вилізла з кібербезпеки, яку я вивчаю: ніби це не подарунок, а щось, що треба зламати, щоб побачити, що всередині.",
+                "en": "Games we finished together. FAITH gave the most: the satanic mood, the character design and the sins. The USB stick came from cybersecurity, which I study: as if it weren't a present but something you have to hack to see what's inside."
+            },
+            "making": {
+                "uk": "Гра написана на чистому JavaScript і малюється на canvas. Піксельні кімнати й анімації зібрані кодом, більшість звуків синтезується прямо в браузері, а сцени гріхів розписані по мілісекундах під музику. Флешка це окрема маленька система на Debian: комп завантажується з неї замість Windows, сам піднімає локальний сервер і відкриває гру на весь екран, без робочого столу й без інтернету. Після фінального відео сервер вимикає комп.\n\nСпершу я декілька тижнів продумував, як усе має виглядати, і потроху монтував відео: із семи хвилин було готово лише дві з половиною. А тоді за два тижні, паралельно з парами й залом, доробив решту відео, зняв живе привітання, зібрав частину з кімнатою і всі сім гріхів. Для такого обсягу це дуже мало часу, але код я писав разом із ШІ, і це прискорило все в рази.",
+                "en": "The game is written in plain JavaScript and drawn on a canvas. The pixel rooms and animations are built in code, most sounds are synthesized right in the browser, and the sin scenes are timed to the music down to the millisecond. The USB stick is a small Debian system of its own: the computer boots from it instead of Windows, starts a local server and opens the game full screen, with no desktop and no internet. After the final video the server turns the computer off.\n\nFirst I spent several weeks working out how everything should look and slowly editing the video: only two and a half of its seven minutes were ready. Then in two weeks, between classes and the gym, I finished the rest of the video, recorded a live greeting, and put together the room part and all seven sins. That's very little time for this much work, but I wrote the code together with AI, which made everything many times faster."
+            },
+            "now": {
+                "uk": "Флешку подаровано. Для мене це дуже теплий момент із життя й незвичайний досвід.",
+                "en": "The stick has been given. For me it's a very warm moment of my life and an unusual experience."
+            }
+        }
+    },
+    {
+        "id": "visualizer",
+        "name": {
+            "uk": "візуалізатор",
+            "en": "visualizer"
+        },
+        "title": {
+            "uk": {
+                "symbols": [
+                    "visualizer-uk"
+                ],
+                "width": 238,
+                "height": 28
+            },
+            "en": {
+                "symbols": [
+                    "visualizer-en"
+                ],
+                "width": 194,
+                "height": 28
+            }
+        },
+        "head": "images/stickers/chewing.webp",
+        "video": "video/projects/visualizer.mp4",
+        "poster": "video/projects/visualizer.jpg",
+        "shots": [
+            {
+                "src": "images/projects/viz-pill.webp",
+                "width": 1160,
+                "height": 320,
+                "alt": {
+                    "uk": "Вигляд Pill, чорно-біла тема",
+                    "en": "Pill layout, mono theme"
+                }
+            },
+            {
+                "src": "images/projects/viz-card.webp",
+                "width": 660,
+                "height": 980,
+                "alt": {
+                    "uk": "Вигляд Card, неонова тема",
+                    "en": "Card layout, neon theme"
+                }
+            },
+            {
+                "src": "images/projects/viz-orb.webp",
+                "width": 760,
+                "height": 760,
+                "alt": {
+                    "uk": "Вигляд Orb, кислотна тема",
+                    "en": "Orb layout, acid theme"
+                }
+            },
+            {
+                "src": "images/projects/viz-strip.webp",
+                "width": 2000,
+                "height": 320,
+                "alt": {
+                    "uk": "Вигляд Strip на всю ширину екрана",
+                    "en": "Strip layout across the screen"
+                }
+            }
+        ]
+    },
+    {
+        "id": "tsakh",
+        "name": {
+            "uk": "цах проджект",
+            "en": "tsakh project"
+        },
+        "title": {
+            "uk": {
+                "symbols": [
+                    "tsakh-uk-0",
+                    "tsakh-uk-1",
+                    "tsakh-uk-2"
+                ],
+                "width": 188,
+                "height": 39
+            },
+            "en": {
+                "symbols": [
+                    "tsakh-en-0",
+                    "tsakh-en-1",
+                    "tsakh-en-2"
+                ],
+                "width": 182,
+                "height": 39
+            }
+        },
+        "head": "images/stickers/wink.webp",
+        "video": "video/prequel.mp4",
+        "poster": "video/prequel-poster.jpg",
+        "shots": [
+            {
+                "src": "images/projects/ts-11.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кадр із пріквела",
+                    "en": "A frame from the prequel"
+                }
+            },
+            {
+                "src": "images/projects/ts-15.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кадр із пріквела",
+                    "en": "A frame from the prequel"
+                }
+            },
+            {
+                "src": "images/projects/ts-19.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кадр із пріквела",
+                    "en": "A frame from the prequel"
+                }
+            },
+            {
+                "src": "images/projects/ts-2.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кадр із пріквела",
+                    "en": "A frame from the prequel"
+                }
+            },
+            {
+                "src": "images/projects/ts-4.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кадр із пріквела",
+                    "en": "A frame from the prequel"
+                }
+            },
+            {
+                "src": "images/projects/ts-17.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Кадр із пріквела",
+                    "en": "A frame from the prequel"
+                }
+            }
+        ]
+    },
+    {
+        "id": "rageview",
+        "name": {
+            "uk": "rageview",
+            "en": "rageview"
+        },
+        "title": {
+            "uk": {
+                "symbols": [
+                    "rageview"
+                ],
+                "width": 150,
+                "height": 32
+            },
+            "en": {
+                "symbols": [
+                    "rageview"
+                ],
+                "width": 150,
+                "height": 32
+            }
+        },
+        "head": "images/stickers/suspicious.webp",
+        "video": "video/projects/rageview.mp4",
+        "poster": "video/projects/rageview.jpg",
+        "shots": [
+            {
+                "src": "images/projects/sb-review2.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Розбір раунду: мапа й список ходів з оцінками-очима",
+                    "en": "Round review: the map and the moves with eye marks"
+                }
+            },
+            {
+                "src": "images/projects/sb-review.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Розбір раунду на мапі Mirage",
+                    "en": "Round review on Mirage"
+                }
+            },
+            {
+                "src": "images/projects/sb-recap.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                    "uk": "Підсумок матчу",
+                    "en": "Match recap"
+                }
+            }
+        ]
+    }
+]

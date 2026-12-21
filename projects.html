@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- цахство — мої проєкти: чотири вікна, кожне відкривається у свій світ на весь екран -->
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>цахство — мої проєкти</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=Grenze+Gotisch:wght@600&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <script src="js/app.js" defer></script>
+    <script src="js/projects.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Фон: як на головній -->
+    <div class="bg bg-dark" aria-hidden="true"></div>
+    <div class="bg bg-light" aria-hidden="true"></div>
+    <div class="drift" id="drift" aria-hidden="true"></div>
+    <div class="grain grain-dark" aria-hidden="true"></div>
+    <div class="grain grain-light" aria-hidden="true"></div>
+
+    <main class="projects" id="projects">
+        <a class="contacts-home" href="/">tsakhstvo</a>
+        <h1 class="contacts-call" data-i18n="projects">мої проєкти</h1>
+
+        <!-- Вікна проєктів. Їх створює js/projects.js з data/projects.json.
+             Голова-стікер показує стан проєкту -->
+        <ul class="windows" id="windows"></ul>
+        <p class="video-empty" id="projects-error" data-i18n="projectsError" hidden>не вдалося завантажити проєкти, онови сторінку</p>
+    </main>
+
+    <!-- Світ проєкту на весь екран. Один на всіх: відео, скріни, напис і тексти підставляє js/projects.js.
+         TODO: у data/projects.json ще немає story для трьох проєктів, замість нього видно заглушку -->
+    <section class="world" id="world" tabindex="-1" aria-labelledby="world-name" hidden>
+        <!-- Вихід до всіх проєктів: завжди зверху, скільки б не прокрутили -->
+        <div class="world-top">
+            <button type="button" class="world-close" id="world-close">
+                <svg class="world-arrow" viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12H3M12 3 3 12l9 9"/></svg>
+                <span data-i18n="allProjects">усі проєкти</span>
+            </button>
+        </div>
+        <video class="world-video" id="world-video" muted loop playsinline aria-hidden="true"></video>
+        <div class="world-story">
+            <h2 class="world-name" id="world-name"></h2>
+            <h3 data-i18n="storyIdea">ідея</h3>
+            <p data-story="idea"></p>
+            <h3 data-i18n="storyInspiration">натхнення</h3>
+            <p data-story="inspiration"></p>
+            <h3 data-i18n="storyMaking">як робилось</h3>
+            <p data-story="making"></p>
+            <h3 data-i18n="storyNow">зараз</h3>
+            <p data-story="now"></p>
+        </div>
+        <ul class="shots" id="shots" aria-label="Скріни" data-i18n-label="shots"></ul>
+    </section>
+
+    <!-- Скрін на весь екран -->
+    <dialog class="shot-dialog" id="shot-dialog" aria-label="Скріни" data-i18n-label="shots">
+        <img class="shot-full" id="shot-full" alt="">
+        <div class="shot-actions">
+            <button type="button" class="qr-action" id="shot-prev" data-i18n="shotPrev">назад</button>
+            <span id="shot-count"></span>
+            <button type="button" class="qr-action" id="shot-next" data-i18n="shotNext">далі</button>
+            <button type="button" class="qr-action" id="shot-close" data-i18n="close">закрити</button>
+        </div>
+    </dialog>
+
+    <!-- Підлога: як на контактах -->
+    <footer class="floor">
+        <button type="button" id="lang" class="switch" aria-label="Мова / language">
+            <span data-value="uk">uk</span> / <span data-value="en">en</span>
+        </button>
+        <button type="button" id="theme" class="switch">
+            <span data-value="dark" data-i18n="dark">темна</span> / <span data-value="light" data-i18n="light">світла</span>
+        </button>
+        <a class="contact" href="/" data-i18n="home">на головну</a>
+    </footer>
+
+</body>
+
+</html>
