@@ -1288,17 +1288,15 @@ button.contact-link {
 }
 
 /* ---------- Підлога ----------
-   Крива смуга, як картки: верхній край навскіс, зі світлою рискою. Вибране й «написати мені» — криві латки.
+   Крива смуга, як картки: верхній край навскіс, зі світлою рискою. Вибраний варіант і посилання справа — на кривих латках.
    Кольори у змінних, щоб світ проєкту міг підставити свої (css/projects.css) */
 
 .floor {
-    --floor-back: #2B1458;
+    --floor-back: #140829;
     --floor-ink: var(--light);
     --floor-edge: var(--purple);
     --patch: var(--light);
     --patch-ink: var(--black);
-    --call: var(--purple);
-    --call-ink: #FFFFFF;
     position: fixed;
     left: 0;
     right: 0;
@@ -1390,20 +1388,19 @@ button.contact-link {
 .switch button[aria-pressed="true"]::before { transform: none; }
 .switch button:not([aria-pressed="true"]):hover { transform: translateY(-2px); }
 
+/* посилання справа — на такій самій латці, як вибраний варіант */
 .contact {
     margin-left: auto;
-    padding: 0 1.125rem;
-    color: var(--call-ink);
+    padding: 0 1rem;
+    color: var(--patch-ink);
 }
 
 .contact::before {
-    inset: 1px 0;
-    background: var(--call);
-    clip-path: polygon(3% 0, 100% 7%, 97% 100%, 0 92%);
+    clip-path: polygon(2% 0, 100% 8%, 98% 100%, 0 90%);
     transform: none;
 }
 
-.contact:hover { transform: translateY(-2px) rotate(-1.5deg); }
+.contact:hover { transform: translateY(-2px); }
 .contact:active,
 .switch button:active { transform: scale(.95); }
 
@@ -1425,8 +1422,12 @@ button.contact-link {
         min-width: 34px;
         padding: 0;
     }
+}
 
-    .contact { padding: 0 .75rem; }
+@media (max-width: 350px) {
+    .floor { gap: .25rem; }
+    .switch button { min-width: 30px; }
+    .contact { padding: 0 .5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
