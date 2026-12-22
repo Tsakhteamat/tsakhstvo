@@ -218,6 +218,7 @@ onChoice(langSwitch, 'lang', applyLang);
 function applyTheme(theme) {
     root.dataset.theme = theme;
     markActive(themeSwitch, theme);
+    document.getElementById('favicon').href = `/images/icon-${theme}.svg`;   // іконка вкладки в кольорах теми
 }
 
 const systemTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
