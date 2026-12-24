@@ -42,6 +42,40 @@ function movePhantoms(seconds) {
 
 animationTicks.push(movePhantoms);
 
+// ---------- Hellvizer на ниточці ----------
+// Легенько гойдається там, де прив'язаний, а бари стрибають, як у самій програмі
+const hang = document.getElementById('hang');
+const hangBars = document.getElementById('hang-bars');
+const hangContext = hangBars.getContext('2d');
+const HANG_COLORS = ['#4F46FF', '#6A3DF0', '#BB33DB', '#F2A6FF', '#FFFFFF'];   // від середини до країв
+const BAR = 4;                              // крок бара в пікселях полотна, з них один — просвіт
+const BAND = 5;                             // висота однієї смуги кольору
+const barCount = hangBars.width / BAR;
+
+function moveHang(seconds) {
+    if (!titleVisible) return;
+    hang.style.setProperty('--swing', `${Math.sin(seconds * 1.3) * 1.8}deg`);
+
+    const middle = hangBars.height / 2;
+    const beat = Math.exp(-(seconds % .5) * 6);
+    hangContext.clearRect(0, 0, hangBars.width, hangBars.height);
+    for (let i = 0; i < barCount; i++) {
+        const place = i / barCount;
+        const wave = Math.sin(i * .9 + seconds * 5) * Math.sin(i * .37 - seconds * 3.1);
+        const level = .3 + .22 * wave + beat * .5 * (1 - place);   // ліворуч низькі частоти, вони б'ють сильніше
+        const height = Math.round(Math.min(Math.max(level, .1), 1) * (middle - 2));
+        for (let from = 0; from < height; from += BAND) {
+            const size = Math.min(BAND, height - from);
+            hangContext.fillStyle = HANG_COLORS[Math.min(from / BAND, HANG_COLORS.length - 1)];
+            hangContext.fillRect(i * BAR, middle - from - size, BAR - 1, size);
+            hangContext.fillRect(i * BAR, middle + from, BAR - 1, size);
+        }
+    }
+}
+
+animationTicks.push(moveHang);
+moveHang(0);   // при вимкненому русі лишається цей кадр
+
 // ---------- Затемнення фону при прокрутці ----------
 // Поки титулка їде вгору, фон темнішає, а написи «Tsakh te amat» плавно зникають.
 // Коли титулка прогорнута повністю, написи вимикаються зовсім: малювати 36 рядків у кожному кадрі

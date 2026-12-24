@@ -56,6 +56,16 @@
                    autoplay muted loop playsinline tabindex="0" role="button"
                    aria-describedby="sound-hint"></video>
             <p class="sound-hint" id="sound-hint">тапни, щоб увімкнути звук</p>
+            <!-- Hellvizer висить на ниточці від відео. Гойдання й бари рахує js/home.js -->
+            <div class="hang">
+                <svg class="hang-thread hang-side" viewBox="0 0 200 140" aria-hidden="true"><path d="M-3 25C38 5 80 38 63 62 48 82 27 58 51 44c42-23 99-10 99 95"/><path d="M-3 22c42-15 84 18 68 41-15 21-41-3-13-20 44-22 97-6 98 96"/></svg>
+                <svg class="hang-thread hang-down" viewBox="0 0 60 70" aria-hidden="true"><path d="M31-3c6 18-15 23-13 34 2 10 19 6 14-3-4-8-15-1-10 12 4 11 9 16 8 30"/><path d="M29-3c8 18-13 24-13 35 1 11 21 6 17-4-5-8-17 0-11 13 5 10 8 16 8 29"/></svg>
+                <a class="hang-link" id="hang" href="/hellvizer" aria-label="hellvizer" aria-describedby="hang-hint">
+                    <canvas class="hang-bars" id="hang-bars" width="116" height="52" aria-hidden="true"></canvas>
+                    <svg class="hang-name" viewBox="0 0 184 28" aria-hidden="true"><use href="images/projects/titles.svg#hellvizer"/></svg>
+                    <span class="hang-hint" id="hang-hint" data-i18n="hellvizerHint">мій візуалізатор музики</span>
+                </a>
+            </div>
         </div>
     </section>
 
