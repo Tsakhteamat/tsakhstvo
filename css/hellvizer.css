@@ -1,0 +1,140 @@
+/* Сторінка Hellvizer. Спільне (фон, підлога, кольори) — у css/styles.css, напис і його кольори — у css/projects.css */
+
+.hellvizer {
+    --gap: clamp(3.5rem, 9vw, 7rem);
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: 3rem 1.25rem 8rem;   /* знизу місце під підлогу */
+    overflow-x: clip;
+}
+
+.hellvizer p { margin: 0; }
+
+.viz {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 1rem 1.5rem rgba(5, 1, 12, .55));   /* віджет висить над сторінкою, як над робочим столом */
+}
+
+/* ---------- Перший екран: напис, завантаження, віджет ---------- */
+
+.viz-hero {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    margin-top: calc(2rem - var(--gap));   /* назва сайту ближче, щоб завантаження влізло в перший екран */
+}
+
+.viz-hero .viz { max-width: 30rem; margin: 0 auto; }
+
+/* Текст на суцільному тлі, бо поверх рядків фону він читався б погано */
+.viz-intro,
+.viz-text {
+    padding: 1.5rem;
+    background: #140A26;
+    clip-path: polygon(.6% 0, 99.2% 1.5%, 100% 98%, 0 100%);
+}
+
+.viz-name { margin: 0 0 1.25rem; }
+.viz-name .title-art { width: 100%; height: auto; max-width: 23rem; }
+.viz-lead { font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); }
+
+/* та сама латка, що в підлозі, лише більша */
+.viz-download {
+    --patch: var(--light);
+    --patch-ink: var(--black);
+    width: fit-content;
+    height: 3.5rem;
+    margin: 1.5rem 0 .5rem -2px;
+    padding: 0 1.75rem;
+    font-size: 1.25rem;
+}
+
+.viz-size { color: var(--light); }
+
+.hellvizer .viz-warning {
+    margin-top: 1.25rem;
+    font-size: .9375rem;
+}
+
+/* ---------- Частини ---------- */
+
+.viz-part { display: grid; gap: 1.75rem; }
+
+.viz-text h2 {
+    margin: 0 0 .5rem;
+    font-weight: 400;
+    font-size: clamp(1.375rem, 1rem + 1.5vw, 1.875rem);
+    line-height: 1.2;
+    color: var(--light);
+}
+
+.viz-text p { white-space: pre-line; }   /* абзаци в data/hellvizer.json розділені порожнім рядком */
+
+.viz-shots { display: grid; gap: 1rem; align-items: center; }
+
+[data-part="forms"] .viz-wings { width: 62%; margin: 0 auto; }
+
+@media (min-width: 640px) {
+    /* панель і міні-бар стосом, крила поруч */
+    [data-part="forms"] .viz-shots { grid-template-columns: 1.9fr 1fr; }
+    [data-part="forms"] .viz-wings { grid-area: 1 / 2 / 3 / 3; width: 100%; }
+    [data-part="forms"] .viz-panel { align-self: end; }
+    [data-part="forms"] .viz-mini { align-self: start; }
+
+    [data-part="visuals"] .viz-shots { grid-template-columns: 1fr 1.27fr; }   /* однакова висота обох */
+}
+
+.viz-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2rem;
+}
+
+.viz-links a {
+    color: var(--light);
+    font-size: 1.125rem;
+    text-decoration: underline 2px var(--purple);
+    text-underline-offset: .3em;
+}
+
+.viz-links a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+    .viz-hero { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .viz-hero .viz { max-width: min(100%, 100svh - 15.5rem); }
+    .viz-intro { padding: 2.25rem; }
+    .viz-text { padding: 2rem; }
+
+    [data-part="forms"],
+    [data-part="themes"] { grid-template-columns: 1fr 1.9fr; gap: 2.5rem; align-items: center; }
+    [data-part="themes"] { grid-template-columns: 1.2fr 1fr; }
+    [data-part="themes"] .viz-shots { order: -1; }
+    [data-part="visuals"] .viz-text { justify-self: center; max-width: 44rem; }
+    .viz-last { grid-template-columns: 1fr 1.5fr; align-items: start; }
+}
+
+/* ---------- Світла тема ---------- */
+
+:root[data-theme="light"] .viz-intro,
+:root[data-theme="light"] .viz-text { background: #D6C3F7; color: var(--black); }
+:root[data-theme="light"] .viz-text h2,
+:root[data-theme="light"] .viz-size,
+:root[data-theme="light"] .viz-links a { color: var(--deep); }
+:root[data-theme="light"] .viz-download { --patch: var(--deep); --patch-ink: var(--glow); }
+
+/* напис лишається яскравим, але з темною обводкою, як у вікнах проєктів */
+:root[data-theme="light"] .viz-name .title-art {
+    filter:
+        drop-shadow(2px 0 0 var(--ground)) drop-shadow(-2px 0 0 var(--ground))
+        drop-shadow(0 2px 0 var(--ground)) drop-shadow(0 -2px 0 var(--ground));
+}

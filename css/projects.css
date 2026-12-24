@@ -141,6 +141,7 @@ li:nth-child(even) .window-head { transform: rotate(8deg); }
 
 .window:focus-visible,
 .shot:focus-visible,
+.world-page:focus-visible,
 .world-close:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
@@ -259,6 +260,16 @@ li:nth-child(even) .window-head { transform: rotate(8deg); }
     color: var(--bright);
     opacity: .85;
 }
+
+.world-page {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--ink);
+    font-size: 1.125rem;
+    text-underline-offset: .3em;
+}
+
+.world-page[hidden] { display: none; }
 
 /* Галерея: рядки однакової висоти, скріни не обрізаються. --ratio (ширина / висота) ставить js/projects.js */
 .shots {

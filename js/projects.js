@@ -1,5 +1,5 @@
 // Сторінка проєктів. Спільне (фон, тема, мова) — у js/app.js, він підключений раніше.
-// Проєкти лежать у data/projects.json: назва, напис, голова-стікер, відео, скріни й тексти (story), для чужого проєкту ще owner. Новий проєкт — ще один запис там
+// Проєкти лежать у data/projects.json: назва, напис, голова-стікер, відео, скріни й тексти (story), для чужого проєкту ще owner, для проєкту з власною сторінкою page. Новий проєкт — ще один запис там
 // і його кольори в css/projects.css.
 
 const list = document.getElementById('projects');
@@ -232,6 +232,12 @@ function translate() {
     const owner = document.getElementById('world-owner');
     owner.hidden = !current.project.owner;
     owner.textContent = current.project.owner ? localized(current.project.owner) : '';
+    const page = document.getElementById('world-page');
+    page.hidden = !current.project.page;
+    if (current.project.page) {
+        page.href = current.project.page.href;
+        page.textContent = localized(current.project.page.text);
+    }
     for (const paragraph of world.querySelectorAll('[data-story]')) {
         const { story } = current.project;
         const part = paragraph.dataset.story;

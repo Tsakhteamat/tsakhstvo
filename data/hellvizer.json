@@ -1,0 +1,150 @@
+{
+    "texts": {
+        "lead": {
+            "uk": "Піксельний візуалізатор музики для Windows. Живе поверх робочого столу й рухається під усе, що грає на компі.",
+            "en": "A pixel music visualizer for Windows. It sits on top of your desktop and moves to whatever is playing on your computer.",
+            "ru": "Пиксельный визуализатор музыки для Windows. Живёт поверх рабочего стола и двигается под всё, что играет на компе.",
+            "sk": "Pixelový vizualizér hudby pre Windows. Žije nad pracovnou plochou a hýbe sa do všetkého, čo hrá na počítači."
+        },
+        "download": {
+            "uk": "завантажити альфу",
+            "en": "download the alpha",
+            "ru": "скачать альфу",
+            "sk": "stiahnuť alfu"
+        },
+        "size": {
+            "uk": "версія {version}, {size} МБ",
+            "en": "version {version}, {size} MB",
+            "ru": "версия {version}, {size} МБ",
+            "sk": "verzia {version}, {size} MB"
+        },
+        "warning": {
+            "uk": "Програма ще без цифрового підпису, тому Windows спершу її зупинить. У вікні, що з'явиться, натисни «Докладніше», потім «Виконати».",
+            "en": "The app isn't digitally signed yet, so Windows will stop it at first. In the window that appears, click “More info”, then “Run anyway”.",
+            "ru": "У программы ещё нет цифровой подписи, поэтому Windows сначала её остановит. В появившемся окне нажми маленькую ссылку под текстом, и появится кнопка запуска.",
+            "sk": "Program ešte nemá digitálny podpis, takže ho Windows najprv zastaví. V okne, ktoré sa objaví, klikni na malý odkaz pod textom a zobrazí sa tlačidlo na spustenie."
+        },
+        "formsTitle": {
+            "uk": "три форми",
+            "en": "three shapes",
+            "ru": "три формы",
+            "sk": "tri tvary"
+        },
+        "forms": {
+            "uk": "Панель, полотно або крила. Заважає — згорни в міні-бар, хочеться більше — розгорни на весь екран.",
+            "en": "Panel, canvas or wings. If it's in the way, shrink it to a mini bar. If you want more, go full screen.",
+            "ru": "Панель, полотно или крылья. Мешает — сверни в мини-бар, хочется больше — разверни на весь экран.",
+            "sk": "Panel, plátno alebo krídla. Ak zavadzia, zmenši ho na mini lištu. Ak chceš viac, daj ho na celú obrazovku."
+        },
+        "visualsTitle": {
+            "uk": "бари, хвиля, жар",
+            "en": "bars, wave, embers",
+            "ru": "бары, волна, жар",
+            "sk": "stĺpce, vlna, žeravé uhlíky"
+        },
+        "visuals": {
+            "uk": "Три візуали на вибір. Бари стрибають, хвиля малює сам звук, а в жарі знизу летять іскри.",
+            "en": "Three visuals to choose from. Bars jump, the wave draws the sound itself, and embers throw sparks up from below.",
+            "ru": "Три визуала на выбор. Бары прыгают, волна рисует сам звук, а в жаре снизу летят искры.",
+            "sk": "Na výber sú tri vizuály. Stĺpce skáču, vlna kreslí samotný zvuk a z uhlíkov zospodu lietajú iskry."
+        },
+        "themesTitle": {
+            "uk": "свої теми",
+            "en": "your own themes",
+            "ru": "свои темы",
+            "sk": "vlastné témy"
+        },
+        "themes": {
+            "uk": "Бери готову тему або збери свою в редакторі. Скін — це один файл, його легко скинути другові.",
+            "en": "Pick a ready-made theme or build your own in the editor. A skin is a single file, so it's easy to send to a friend.",
+            "ru": "Бери готовую тему или собери свою в редакторе. Скин — это один файл, его легко скинуть другу.",
+            "sk": "Vyber si hotovú tému alebo si v editore poskladaj vlastnú. Skin je jeden súbor, takže ho ľahko pošleš kamošovi."
+        },
+        "musicTitle": {
+            "uk": "музика звідки завгодно",
+            "en": "music from anywhere",
+            "ru": "музыка откуда угодно",
+            "sk": "hudba odkiaľkoľvek"
+        },
+        "music": {
+            "uk": "Керує Spotify, браузером та іншими плеєрами. Є і власний плеєр для папок з музикою.",
+            "en": "It controls Spotify, your browser and other players. There's also a built-in player for your music folders.",
+            "ru": "Управляет Spotify, браузером и другими плеерами. Есть и собственный плеер для папок с музыкой.",
+            "sk": "Ovláda Spotify, prehliadač aj iné prehrávače. Má aj vlastný prehrávač pre priečinky s hudbou."
+        },
+        "honestTitle": {
+            "uk": "це ще альфа",
+            "en": "it's still an alpha",
+            "ru": "это ещё альфа",
+            "sk": "je to ešte alfa"
+        },
+        "honest": {
+            "uk": "Удари ловить маленька нейромережа. Найкраще вона чує брейкор, на інших жанрах може помилятись. Інтерфейс поки лише українською, а перевірено все на одному комп'ютері з одним монітором.\n\nКоли вийде нова версія, програма скаже сама, але поставить її тільки після твого натискання.",
+            "en": "A small neural network catches the beats. It hears breakcore best and can get other genres wrong. The interface is only in Ukrainian for now, and everything has been tested on one computer with one monitor.\n\nWhen a new version comes out, the app will tell you, but it only installs it once you click.",
+            "ru": "Удары ловит маленькая нейросеть. Лучше всего она слышит брейккор, на других жанрах может ошибаться. Интерфейс пока только на украинском, а проверено всё на одном компьютере с одним монитором.\n\nКогда выйдет новая версия, программа скажет сама, но поставит её только после твоего нажатия.",
+            "sk": "Údery chytá malá neurónová sieť. Najlepšie počuje breakcore, pri iných žánroch sa môže mýliť. Rozhranie je zatiaľ len v ukrajinčine a všetko je vyskúšané na jednom počítači s jedným monitorom.\n\nKeď vyjde nová verzia, program ti dá vedieť, ale nainštaluje ju až po tvojom kliknutí."
+        },
+        "story": {
+            "uk": "як він з'явився",
+            "en": "how it came to be",
+            "ru": "как он появился",
+            "sk": "ako vznikol"
+        },
+        "code": {
+            "uk": "код на GitHub",
+            "en": "code on GitHub",
+            "ru": "код на GitHub",
+            "sk": "kód na GitHube"
+        },
+        "releases": {
+            "uk": "усі версії",
+            "en": "all versions",
+            "ru": "все версии",
+            "sk": "všetky verzie"
+        }
+    },
+    "alts": {
+        "panel": {
+            "uk": "Форма «Панель», тема «Обої», бари",
+            "en": "Panel shape, Wallpaper theme, bars",
+            "ru": "Форма «Панель», тема «Обои», бары",
+            "sk": "Tvar Panel, téma Tapeta, stĺpce"
+        },
+        "canvas": {
+            "uk": "Форма «Полотно», тема Neon, бари",
+            "en": "Canvas shape, Neon theme, bars",
+            "ru": "Форма «Полотно», тема Neon, бары",
+            "sk": "Tvar Plátno, téma Neon, stĺpce"
+        },
+        "canvas-heat": {
+            "uk": "Форма «Полотно», тема «Обої», жар",
+            "en": "Canvas shape, Wallpaper theme, embers",
+            "ru": "Форма «Полотно», тема «Обои», жар",
+            "sk": "Tvar Plátno, téma Tapeta, žeravé uhlíky"
+        },
+        "wings": {
+            "uk": "Форма «Крила», тема Mono, бари",
+            "en": "Wings shape, Mono theme, bars",
+            "ru": "Форма «Крылья», тема Mono, бары",
+            "sk": "Tvar Krídla, téma Mono, stĺpce"
+        },
+        "wings-settings": {
+            "uk": "«Крила» з відкритими налаштуваннями вигляду, хвиля",
+            "en": "Wings with the appearance settings open, wave",
+            "ru": "«Крылья» с открытыми настройками вида, волна",
+            "sk": "Krídla s otvorenými nastaveniami vzhľadu, vlna"
+        },
+        "settings": {
+            "uk": "«Панель» з налаштуваннями: візуали, скіни й форми",
+            "en": "Panel with settings: visuals, skins and shapes",
+            "ru": "«Панель» с настройками: визуалы, скины и формы",
+            "sk": "Panel s nastaveniami: vizuály, skiny a tvary"
+        },
+        "mini": {
+            "uk": "Міні-бар, тема Acid",
+            "en": "Mini bar, Acid theme",
+            "ru": "Мини-бар, тема Acid",
+            "sk": "Mini lišta, téma Acid"
+        }
+    }
+}

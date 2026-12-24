@@ -155,47 +155,80 @@
         "poster": "video/projects/hellvizer.jpg",
         "shots": [
             {
-                "src": "images/projects/viz-pill.webp",
-                "width": 1160,
-                "height": 320,
+                "src": "images/projects/viz-panel.webp",
+                "width": 1280,
+                "height": 384,
                 "alt": {
-                    "uk": "Вигляд Pill, чорно-біла тема",
-                    "en": "Pill layout, mono theme",
-                    "ru": "Вид Pill, чёрно-белая тема",
-                    "sk": "Vzhľad Pill, čiernobiela téma"
+                    "uk": "Форма «Панель», тема «Обої», бари",
+                    "en": "Panel shape, Wallpaper theme, bars",
+                    "ru": "Форма «Панель», тема «Обои», бары",
+                    "sk": "Tvar Panel, téma Tapeta, stĺpce"
                 }
             },
             {
-                "src": "images/projects/viz-card.webp",
+                "src": "images/projects/viz-canvas.webp",
+                "width": 1020,
+                "height": 1020,
+                "alt": {
+                    "uk": "Форма «Полотно», тема Neon, бари",
+                    "en": "Canvas shape, Neon theme, bars",
+                    "ru": "Форма «Полотно», тема Neon, бары",
+                    "sk": "Tvar Plátno, téma Neon, stĺpce"
+                }
+            },
+            {
+                "src": "images/projects/viz-wings.webp",
                 "width": 660,
-                "height": 980,
+                "height": 1144,
                 "alt": {
-                    "uk": "Вигляд Card, неонова тема",
-                    "en": "Card layout, neon theme",
-                    "ru": "Вид Card, неоновая тема",
-                    "sk": "Vzhľad Card, neónová téma"
+                    "uk": "Форма «Крила», тема Mono, бари",
+                    "en": "Wings shape, Mono theme, bars",
+                    "ru": "Форма «Крылья», тема Mono, бары",
+                    "sk": "Tvar Krídla, téma Mono, stĺpce"
                 }
             },
             {
-                "src": "images/projects/viz-orb.webp",
-                "width": 760,
-                "height": 760,
+                "src": "images/projects/viz-canvas-heat.webp",
+                "width": 1020,
+                "height": 1020,
                 "alt": {
-                    "uk": "Вигляд Orb, кислотна тема",
-                    "en": "Orb layout, acid theme",
-                    "ru": "Вид Orb, кислотная тема",
-                    "sk": "Vzhľad Orb, kyslá téma"
+                    "uk": "Форма «Полотно», тема «Обої», жар",
+                    "en": "Canvas shape, Wallpaper theme, embers",
+                    "ru": "Форма «Полотно», тема «Обои», жар",
+                    "sk": "Tvar Plátno, téma Tapeta, žeravé uhlíky"
                 }
             },
             {
-                "src": "images/projects/viz-strip.webp",
-                "width": 2000,
-                "height": 320,
+                "src": "images/projects/viz-wings-settings.webp",
+                "width": 1296,
+                "height": 1144,
                 "alt": {
-                    "uk": "Вигляд Strip на всю ширину екрана",
-                    "en": "Strip layout across the screen",
-                    "ru": "Вид Strip на всю ширину экрана",
-                    "sk": "Vzhľad Strip na celú šírku obrazovky"
+                    "uk": "«Крила» з відкритими налаштуваннями вигляду, хвиля",
+                    "en": "Wings with the appearance settings open, wave",
+                    "ru": "«Крылья» с открытыми настройками вида, волна",
+                    "sk": "Krídla s otvorenými nastaveniami vzhľadu, vlna"
+                }
+            },
+            {
+                "src": "images/projects/viz-settings.webp",
+                "width": 1280,
+                "height": 1280,
+                "alt": {
+                    "uk": "«Панель» з налаштуваннями: візуали, скіни й форми",
+                    "en": "Panel with settings: visuals, skins and shapes",
+                    "ru": "«Панель» с настройками: визуалы, скины и формы",
+                    "sk": "Panel s nastaveniami: vizuály, skiny a tvary"
+                }
+            },
+            {
+                "src": "images/projects/viz-mini.webp",
+                "width": 1060,
+                "height": 108,
+                "alt": {
+                    "uk": "Міні-бар, тема Acid",
+                    "en": "Mini bar, Acid theme",
+                    "ru": "Мини-бар, тема Acid",
+                    "sk": "Mini lišta, téma Acid"
                 }
             }
         ],
@@ -219,10 +252,19 @@
                 "sk": "Najprv to bol jednoduchý widget, potom pribudol prehrávač, ovládanie iných programov a editor tém. Neskôr som všetko prepísal z Electronu do Rustu, aby widget žral menej pamäte.\n\nNajťažšie bolo naučiť ho počuť rytmus. Jednoduché pravidlá si plietli kopák s basmi a melódiou, hotové neurónky sa na to nehodili, takže som musel natrénovať vlastnú. Zatiaľ je vyladená čisto na breakcore."
             },
             "now": {
-                "uk": "Альфа-версія вже в розробці, код відкритий на GitHub. Попереду нові режими й оформлення налаштувань, а потім архів скінів, звідки їх можна буде качати.",
-                "en": "The alpha version is already in development, with the code open on GitHub. Next come new modes and a redesigned settings window, and later an archive of skins to download.",
-                "ru": "Альфа-версия уже в разработке, код открыт на GitHub. Впереди новые режимы и оформление настроек, а потом архив скинов, откуда их можно будет качать.",
-                "sk": "Alfa verzia je už vo vývoji, kód je otvorený na GitHube. Pred nami sú nové režimy a vzhľad nastavení a neskôr archív skinov, odkiaľ sa budú dať sťahovať."
+                "uk": "Перша альфа вже вийшла, її можна скачати. Попереду архів скінів, звідки їх можна буде качати.",
+                "en": "The first alpha is out and you can download it. Next comes an archive of skins to download.",
+                "ru": "Первая альфа уже вышла, её можно скачать. Впереди архив скинов, откуда их можно будет качать.",
+                "sk": "Prvá alfa je už vonku a dá sa stiahnuť. Ďalej príde archív skinov, odkiaľ sa budú dať sťahovať."
+            }
+        },
+        "page": {
+            "href": "/hellvizer",
+            "text": {
+                "uk": "сторінка hellvizer і завантаження",
+                "en": "hellvizer page and download",
+                "ru": "страница hellvizer и скачивание",
+                "sk": "stránka hellvizeru a stiahnutie"
             }
         }
     },
