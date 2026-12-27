@@ -31,10 +31,10 @@
             "sk": "tri tvary"
         },
         "forms": {
-            "uk": "Панель, полотно або крила. Заважає — згорни в міні-бар, хочеться більше — розгорни на весь екран.",
-            "en": "Panel, canvas or wings. If it's in the way, shrink it to a mini bar. If you want more, go full screen.",
-            "ru": "Панель, полотно или крылья. Мешает — сверни в мини-бар, хочется больше — разверни на весь экран.",
-            "sk": "Panel, plátno alebo krídla. Ak zavadzia, zmenši ho na mini lištu. Ak chceš viac, daj ho na celú obrazovku."
+            "uk": "Панель, полотно або крила. Наведи мишку, і зверху виїдуть кнопки: міні-бар, вікно й весь екран. У міні-барі трек перемотується прямо по візуалу.",
+            "en": "Panel, canvas or wings. Hover over it and buttons slide out at the top: mini bar, window and full screen. In the mini bar you can seek right on the visual.",
+            "ru": "Панель, полотно или крылья. Наведи мышку, и сверху выедут кнопки: мини-бар, окно и весь экран. В мини-баре трек перематывается прямо по визуалу.",
+            "sk": "Panel, plátno alebo krídla. Prejdi naň myšou a hore sa vysunú tlačidlá: mini lišta, okno a celá obrazovka. V mini lište sa skladba pretáča priamo na vizuáli."
         },
         "visualsTitle": {
             "uk": "бари, хвиля, жар",
@@ -67,10 +67,10 @@
             "sk": "hudba odkiaľkoľvek"
         },
         "music": {
-            "uk": "Керує Spotify, браузером та іншими плеєрами. Є і власний плеєр для папок з музикою.",
-            "en": "It controls Spotify, your browser and other players. There's also a built-in player for your music folders.",
-            "ru": "Управляет Spotify, браузером и другими плеерами. Есть и собственный плеер для папок с музыкой.",
-            "sk": "Ovláda Spotify, prehliadač aj iné prehrávače. Má aj vlastný prehrávač pre priečinky s hudbou."
+            "uk": "Керує Spotify, браузером та іншими плеєрами. Є і власний плеєр для папок з музикою. Хрестик лише ховає програму в трей, тож візуал працює далі.",
+            "en": "It controls Spotify, your browser and other players. There's also a built-in player for your music folders. The close button only hides the app in the tray, so the visual keeps running.",
+            "ru": "Управляет Spotify, браузером и другими плеерами. Есть и собственный плеер для папок с музыкой. Крестик лишь прячет программу в трей, так что визуал работает дальше.",
+            "sk": "Ovláda Spotify, prehliadač aj iné prehrávače. Má aj vlastný prehrávač pre priečinky s hudbou. Krížik program len schová do lišty pri hodinách, takže vizuál beží ďalej."
         },
         "honestTitle": {
             "uk": "це ще альфа",

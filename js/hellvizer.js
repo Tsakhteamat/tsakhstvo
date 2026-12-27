@@ -6,7 +6,7 @@ const download = document.getElementById('download');
 const size = document.getElementById('size');
 
 let content = null;
-let release = { version: '0.3.0-alpha.2', megabytes: 3.7 };   // запасна, та сама, що в розмітці
+let release = { version: '0.3.0-alpha.3', megabytes: 3.7 };   // запасна, та сама, що в розмітці
 
 function translate() {
     if (!content) return;
