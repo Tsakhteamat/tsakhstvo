@@ -252,10 +252,10 @@
                 "sk": "Najprv to bol jednoduchý widget, potom pribudol prehrávač, ovládanie iných programov a editor tém. Neskôr som všetko prepísal z Electronu do Rustu, aby widget žral menej pamäte.\n\nNajťažšie bolo naučiť ho počuť rytmus. Jednoduché pravidlá si plietli kopák s basmi a melódiou, hotové neurónky sa na to nehodili, takže som musel natrénovať vlastnú. Zatiaľ je vyladená čisto na breakcore."
             },
             "now": {
-                "uk": "Перша альфа вже вийшла, її можна скачати. Попереду архів скінів, звідки їх можна буде качати.",
-                "en": "The first alpha is out and you can download it. Next comes an archive of skins to download.",
-                "ru": "Первая альфа уже вышла, её можно скачать. Впереди архив скинов, откуда их можно будет качать.",
-                "sk": "Prvá alfa je už vonku a dá sa stiahnuť. Ďalej príde archív skinov, odkiaľ sa budú dať sťahovať."
+                "uk": "Альфа вже вийшла, її можна скачати. Попереду архів скінів, звідки їх можна буде качати.",
+                "en": "The alpha is out and you can download it. Next comes an archive of skins to download.",
+                "ru": "Альфа уже вышла, её можно скачать. Впереди архив скинов, откуда их можно будет качать.",
+                "sk": "Alfa je už vonku a dá sa stiahnuť. Ďalej príde archív skinov, odkiaľ sa budú dať sťahovať."
             }
         },
         "page": {
