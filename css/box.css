@@ -1,0 +1,159 @@
+/* Палітра й зерно ті самі, що в css/styles.css */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #05010C;
+    color: #C6A8FF;
+    font: 400 1rem/1.5 "Russo One", sans-serif;
+}
+
+.scene {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;             /* на телефоні без смуги під панеллю браузера */
+    cursor: grab;
+    touch-action: none;         /* палець крутить коробку, а не гортає сторінку */
+}
+
+.loading .scene {
+    opacity: 0;
+}
+
+.scene {
+    transition: opacity .8s ease;
+}
+
+.scene:active {
+    cursor: grabbing;
+}
+
+.scene.over-item {
+    cursor: pointer;
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    opacity: .05;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .6 .6 .6 0 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Крутимо обгортку, а не svg: transform браузер анімує окремо від скриптів,
+   тому колесико не завмирає, поки готується сцена */
+.loader {
+    position: fixed;
+    inset: 0;
+    width: 7rem;
+    height: 7rem;
+    margin: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+    animation: loader-turn 6s linear infinite paused;
+    will-change: transform;
+}
+
+.loading .loader {
+    opacity: 1;
+    animation-play-state: running;
+}
+
+.loader svg {
+    display: block;
+    fill: none;
+    stroke: #FF1A3C;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+
+@keyframes loader-turn {
+    to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader {
+        animation: none;
+    }
+}
+
+/* Проступає з темряви вся одразу, повільно набираючи сили */
+.thought {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    margin: 0;
+    padding: 0 8vw;
+    color: #D8102F;
+    font: 600 clamp(2.2rem, 6.4vw, 5rem)/1.1 Caveat, cursive;
+    text-align: center;
+    opacity: 0;
+    transition: opacity .7s ease;
+    pointer-events: none;
+}
+
+.thought.visible {
+    opacity: 1;
+    transition: opacity 2s ease-in;
+}
+
+.thought span,
+.thought i {
+    display: inline-block;
+    font-style: normal;
+}
+
+/* 16px, бо інакше айфон наближає сторінку, коли поле у фокусі */
+.flag {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Кнопки для клавіатури й читача з екрана: видно лише ту, що у фокусі */
+.keys button {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #F8F3FF;
+    font: inherit;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.keys button:focus-visible {
+    opacity: 1;
+}
+
+.hint {
+    position: fixed;
+    inset: max(1.25rem, env(safe-area-inset-top)) 1rem auto;
+    margin: 0;
+    text-align: center;
+    text-shadow: 0 0 .2rem #05010C, 0 0 .4rem #05010C, 0 0 .5rem #05010C, 0 0 .7rem #05010C;
+    pointer-events: none;
+}
+
+/* Після завантаження підказок на екрані немає, їх чують лише програми читання з екрана */
+body:not(.loading) .hint:not(.error) {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
