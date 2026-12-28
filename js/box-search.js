@@ -1,4 +1,4 @@
-// Обшук 27 грудня: дві дитячі картинки, на яких треба натапати докази зі списку. Кожен доказ відкриває одну букву
+// Квести на аркушах щоденника. Обшук 27 грудня: дві дитячі картинки, на яких треба натапати докази зі списку. Кожен доказ відкриває одну букву
 // шифру, яким дівчинка записала сьому догадку: малюночок доказу = буква. Аркуш 768×1024, координати в його пікселях
 const PEN = '#2B2170', RED = '#C01030', VIOLET = '#7A55B8', GREY = '#5B5468';
 
@@ -59,7 +59,14 @@ function hand(c, random) {
         c.fillText(text, 0, 0);
         c.restore();
     }
-    return { curve, lines, box, oval, shade, say };
+    // Папір під намальованим поверх іншого, щоб нижнє не просвічувало
+    function clear(points) {
+        c.fillStyle = '#F3EBDD';
+        c.beginPath();
+        points.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x, y));
+        c.fill();
+    }
+    return { curve, lines, box, oval, shade, say, clear };
 }
 
 function room(pen) {
@@ -182,7 +189,6 @@ function sign(pen, number, x, y, size, color = PEN) {
 
 // Сьома догадка: які малюночки стоять у кожному слові
 const CIPHER = [[1, 2, 3, 4, 2, 5, 4], [4, 6, 1, 4]];
-const LENGTH = CIPHER.flat().length;
 
 // Букви ключа намальовані рукою, а не шрифтом. Від 0 до 1
 const MARKS = [
@@ -270,10 +276,11 @@ export function drawCipher(c, random, { right }) {
 // Останній аркуш: під кожним малюночком пишуть його букву
 export const flagPage = {
     input: true,
+    length: CIPHER.flat().length,
     text: 'сьома догадка. кожен малюночок то буква, вони лишились там де докази. розгадую:',
     paint(c, random, { found, typed, writing, miss, right }) {
         const pen = hand(c, random);
-        const letters = lettersOf(typed);
+        const letters = lettersOf(typed, flagPage.length);
         let i = 0;
         CIPHER.forEach((word, row) => word.forEach((number, column) => {
             const x = 96 + column * 84, y = 462 + row * 176;
@@ -291,21 +298,212 @@ export const flagPage = {
     },
 };
 
+// ---------- 29 грудня: переплутала букву в пошуку, і прийшов не той. За кожну одежину він каже загадку, відгадка схожа на букву ----------
+const COAL = '#1C1220', FUR = '#4A3550', SKIN = '#8A5A2E';
+
+// Одежа намальована навколо нуля, moved ставить її на місце
+const moved = (points, x, y, size = 1, tilt = 0) => points.map(([u, v]) => [x + (u * Math.cos(tilt) - v * Math.sin(tilt)) * size, y + (u * Math.sin(tilt) + v * Math.cos(tilt)) * size]);
+
+// Штриховка до самих країв. Крива між точками зрізає розмах удвічі, тому середні точки винесені вдвічі далі
+function hatch({ curve }, from, to, step, sides, style) {
+    const points = [];
+    for (let y = from, i = 0; y <= to; y += step, i++) {
+        const [left, right] = sides(y), middle = (left + right) / 2;
+        const reach = (right - left) / 2 * (i && y + step <= to ? 1.8 : 0.8);
+        points.push([middle + (i % 2 ? reach : -reach), y]);
+    }
+    curve(points, { width: 5, twice: false, by: 3, ...style });
+}
+
+function hat({ curve, oval, clear }, x, y, tilt) {
+    const at = points => moved(points, x, y, 1, tilt);
+    clear(at([[-70, 48], [-48, -14], [0, -54], [54, -42], [58, 48]]));
+    curve(at([[-62, 34], [-40, -26], [4, -66], [58, -52], [82, -8]]), { color: RED, width: 6 });
+    curve(at([[82, -8], [50, -16], [58, 34]]), { color: RED, width: 6 });
+    curve(at([[-60, 24], [78, 16], [-66, 6], [80, -4], [-46, -14], [74, -24], [-20, -34], [50, -46]]), { color: RED, width: 5, twice: false });
+    curve(at([[-74, 34], [0, 24], [72, 34], [72, 54], [0, 46], [-74, 54], [-74, 34]]), { width: 5 });
+    oval(...at([[86, 4]])[0], 14, 14, { width: 5 });
+}
+
+function beard({ curve, clear }, x, y, tilt) {
+    const at = points => moved(points, x, y, 1, tilt);
+    clear(at([[-54, -40], [-54, 0], [-30, 44], [0, 60], [30, 44], [54, 0], [54, -40], [0, -34]]));
+    curve(at([[-60, -50], [-62, 0], [-34, 50], [0, 70], [34, 50], [62, 0], [60, -50], [28, -34], [0, -42], [-28, -34], [-60, -50]]), { width: 5 });
+    for (const u of [-38, -19, 0, 19, 38]) curve(at([[u, -24], [u + 6, 4], [u * 0.8 - 4, 36]]), { width: 3, twice: false });
+}
+
+function coat(pen, x, y, size) {
+    const { curve, lines, box, clear } = pen;
+    const at = points => moved(points, x, y, size);
+    clear(at([[-56, -106], [-94, -20], [-104, 90], [0, 108], [104, 90], [94, -20], [56, -106]]));
+    curve(at([[-58, -110], [-104, -20], [-116, 100], [0, 116], [116, 100], [104, -20], [58, -110]]), { color: RED, width: 6 });
+    hatch(pen, y - 88 * size, y + 96 * size, 14, row => [x - (84 + (row - y) / size * 0.24) * size, x + (84 + (row - y) / size * 0.24) * size], { color: RED, width: 5 });
+    lines(at([[-108, 22], [108, 22]]), { width: 8 });
+    lines(at([[-110, 42], [110, 42]]), { width: 8 });
+    const [[left, top]] = at([[-22, 14]]);
+    box(left, top, 44 * size, 36 * size, { color: '#D0902A', width: 6 });
+}
+
+function sack(pen, x, y) {
+    const { curve, clear } = pen;
+    clear(moved([[-44, -60], [-64, 0], [-62, 58], [0, 72], [62, 58], [64, 0], [44, -60]], x, y));
+    curve(moved([[-44, -62], [-72, 0], [-70, 62], [0, 78], [70, 62], [72, 0], [44, -62]], x, y), { color: SKIN, width: 5 });
+    hatch(pen, y - 34, y + 62, 16, () => [x - 60, x + 60], { color: SKIN });
+    curve(moved([[-48, -60], [0, -48], [48, -62]], x, y), { color: RED, width: 6 });
+    curve(moved([[-44, -64], [-56, -90], [0, -78], [54, -94], [44, -64]], x, y), { color: SKIN, width: 5 });
+}
+
+function goat(pen, dressed) {
+    const { curve, lines, oval } = pen;
+    lines([[45, 836], [700, 830]]);
+    // Зірка крейдою, на якій він стоїть, і свічки
+    const star = Array.from({ length: 6 }, (_, i) => [350 + Math.sin(i * Math.PI * 4 / 5) * 190, 826 + Math.cos(i * Math.PI * 4 / 5) * 30]);
+    lines(star, { color: VIOLET, width: 4 });
+    oval(350, 826, 200, 34, { color: VIOLET, width: 4 });
+    // Ноги з копитами
+    for (const side of [-1, 1]) {
+        curve([[350 + side * 26, 700], [350 + side * 62, 742], [350 + side * 34, 772], [350 + side * 44, 806]], { color: COAL, width: 13 });
+        curve([[350 + side * 44 - 22, 828], [350 + side * 44 - 14, 802], [350 + side * 44 + 14, 802], [350 + side * 44 + 22, 828], [350 + side * 44 - 22, 828]], { color: COAL, width: 7 });
+        lines([[350 + side * 44, 804], [350 + side * 44, 828]], { color: COAL, width: 4 });
+    }
+    // Тулуб і руки
+    curve([[304, 520], [274, 590], [278, 690], [350, 724], [422, 690], [426, 590], [396, 520]], { color: COAL, width: 6 });
+    hatch(pen, 530, 708, 10, y => [300 - Math.min(y - 530, 80) * 0.28, 400 + Math.min(y - 530, 80) * 0.28], { color: FUR, width: 7 });
+    if (dressed.has(3)) coat(pen, 350, 612, 0.95);
+    const sleeve = dressed.has(3) ? { color: RED, width: 17 } : { color: COAL, width: 13 };
+    curve([[288, 548], [236, 586], [214, 640]], sleeve);
+    curve([[412, 548], [464, 586], [494, 640]], sleeve);
+    for (const [x, side] of [[210, -1], [498, 1]]) for (const u of [-10, 0, 10]) lines([[x, 646], [x + u + side * 4, 672]], { color: COAL, width: 5, twice: false });
+    if (dressed.has(4)) sack(pen, 520, 748);
+    // Роги й вуха
+    for (const side of [-1, 1]) {
+        curve([[350 + side * 26, 384], [350 + side * 74, 366], [350 + side * 104, 326], [350 + side * 92, 292]], { color: COAL, width: 12 });
+        for (const [u, v] of [[52, 378], [76, 360], [94, 336]]) lines([[350 + side * u - 6, v - 9], [350 + side * u + 6, v + 7]], { color: GREY, width: 3, twice: false });
+        curve([[350 + side * 50, 416], [350 + side * 104, 404], [350 + side * 124, 428], [350 + side * 54, 440]], { color: COAL, width: 6 });
+    }
+    // Морда
+    curve([[298, 398], [306, 450], [326, 506], [350, 520], [374, 506], [394, 450], [402, 398], [350, 376], [298, 398]], { color: COAL, width: 6 });
+    hatch(pen, 398, 506, 9, y => [306 + Math.max(y - 436, 0) * 0.34, 394 - Math.max(y - 436, 0) * 0.34], { color: FUR, width: 5 });
+    for (const x of [326, 374]) {
+        oval(x, 430, 12, 10, { color: '#F3EBDD', width: 13 });
+        oval(x, 430, 14, 11, { color: RED, width: 4 });
+        lines([[x - 7, 430], [x + 7, 430]], { color: RED, width: 6 });
+    }
+    for (const x of [340, 360]) oval(x, 488, 3, 3, { color: '#F3EBDD', width: 4 });
+    if (dressed.has(2)) beard(pen, 350, 522, 0);
+    else curve([[336, 520], [342, 552], [350, 572], [358, 552], [364, 520]], { color: COAL, width: 6 });
+    if (dressed.has(1)) hat(pen, 350, 346, 0);
+    // Свічки
+    for (const x of [150, 566]) {
+        if (x > 500 && dressed.has(4)) continue;        // тут уже стоїть мішок
+        lines([[x - 11, 828], [x - 10, 776], [x + 10, 776], [x + 11, 828]], { width: 4 });
+        curve([[x, 774], [x - 9, 756], [x, 736], [x + 9, 756], [x, 774]], { color: RED, width: 5 });
+    }
+}
+
+// Де лежить одежина, як вона зветься і що він за неї каже
+const CLOTHES = [
+    { number: 1, x: 118, y: 404, r: 88, name: 'шапка', nameAt: [112, 496], lying: pen => hat(pen, 112, 404, -0.25), riddle: ['ПОЛОВИНА МІСЯЦЯ:', 'СПИНА ПРЯМА, ЖИВІТ КРУГЛИЙ'] },
+    { number: 2, x: 596, y: 404, r: 84, name: 'борода', nameAt: [596, 512], lying: pen => beard(pen, 596, 408, 0.2), riddle: ['БЕЗ ПОЧАТКУ Й БЕЗ КІНЦЯ.', 'ОБВЕДИ КРЕЙДОЮ Й СТАНЬ ТУДИ'] },
+    { number: 3, x: 112, y: 630, r: 94, name: 'шуба', nameAt: [92, 732], lying: pen => coat(pen, 112, 630, 0.62), riddle: ['ДВІ НОГИ, СПИНА ДУГОЮ.', 'ЗАЙДЕШ ПІД НЕЮ, НЕ ВИЙДЕШ'] },
+    { number: 4, x: 622, y: 650, r: 92, name: 'мішок', nameAt: [638, 758], lying: pen => sack(pen, 622, 650), riddle: ['У ЦЕРКВІ ВІН СТОЇТЬ РІВНО.', 'Я ЛЮБЛЮ ДОГОРИ НОГАМИ'] },
+];
+
+// Що їй вибило в інтернеті. Її дописки червоні
+export const searchPage = {
+    paint(c, random) {
+        const pen = hand(c, random);
+        const { lines, box, oval, curve } = pen;
+        const say = (text, x, y, size, color) => {
+            c.fillStyle = color ?? PEN;
+            c.font = `600 ${size}px "Caveat", cursive`;
+            c.fillText(text, x, y);
+            return c.measureText(text).width;
+        };
+        box(48, 96, 612, 720, { width: 5 });
+        lines([[50, 146], [658, 144]]);
+        for (const x of [80, 108, 136]) oval(x, 121, 8, 8, { color: x === 80 ? RED : GREY, width: 4 });
+        box(78, 170, 552, 66, { width: 5 });
+        say('сатана справжній де живе', 98, 216, 46);
+        oval(590, 198, 13, 13, { width: 5 });
+        lines([[600, 208], [614, 224]], { width: 6 });
+
+        const meant = 82 + say('можливо, ви шукали: ', 82, 290, 40, GREY), wide = say('санта', meant, 290, 46);
+        curve([0, 1, 2, 3, 4, 5, 6].map(i => [meant + wide * i / 6, 302 + (i % 2) * 7]), { color: RED, width: 4, twice: false });
+        say('та я ж так і написала!!', 250, 342, 42, RED);
+
+        [
+            [400, 'сатана. офіційна сторінка', 'живе внизу, там де жарко', 'бо через камін ходе'],
+            [530, 'що він любить', 'червоне, свічки і коли чемно просять', 'я чемна'],
+            [660, 'як покликати', 'зірка на підлозі, свічки, чемний лист', 'крейда є'],
+        ].forEach(([y, head, body, mine]) => {
+            const wide = say(head, 82, y, 46, VIOLET);
+            lines([[82, y + 8], [82 + wide, y + 6]], { color: VIOLET, width: 2.5, twice: false });
+            say(body, 82, y + 40, 38);
+            say(mine, 330, y + 80, 40, RED);
+        });
+        pen.say('червоний і все про всіх знає. точно він', 352, 868, 44, RED);
+    },
+};
+
+export const goatPage = {
+    evidence: CLOTHES,
+    no: 'це не одяг',
+    tell: ({ name, riddle }) => `${name}. ${riddle.join(' ').toLowerCase()}`,
+    paint(c, random, { found, miss }) {
+        const pen = hand(c, random);
+        const last = CLOTHES.find(({ number }) => number === [...found].at(-1));
+        const speech = last?.riddle ?? ['Я ПРИЙДУ. АЛЕ В ТАКОМУ ВИГЛЯДІ', 'МЕНЕ НЕ ВПУСТЯТЬ'];
+        speech.forEach((line, i) => pen.say(line, 352, 156 + i * 46, 42, COAL));
+        pen.curve([[90, 226], [220, 236], [330, 230], [350, 262], [372, 230], [500, 236], [620, 224]], { color: COAL, width: 4 });
+        goat(pen, found);
+        for (const { number, name, nameAt, lying } of CLOTHES) {
+            if (found.has(number)) continue;
+            lying(pen);
+            pen.say(name, ...nameAt, 36, RED);
+        }
+        pen.say(found.size === CLOTHES.length ? 'тепер як настоящий' : 'наряжу його як має бути', 352, 890, 42, RED);
+        if (miss) pen.say(miss.word, miss.x, miss.y, 44, RED, -0.12);
+    },
+};
+
+export const riddlePage = {
+    input: true,
+    length: CLOTHES.length,
+    text: 'він рота не відкриває, а я чую. каже намалюй кожну відгадку, вийде буква англійська',
+    paint(c, random, { found, typed, writing, miss, right }) {
+        const pen = hand(c, random);
+        const letters = lettersOf(typed, riddlePage.length);
+        CLOTHES.forEach(({ number, name, riddle }, i) => {
+            const y = 456 + i * 94;
+            const lines = found.has(number) ? riddle : [`(${name} ще лежить,`, 'тому мовчить)'];
+            lines.forEach((line, k) => pen.say(line, 286, y + k * 38, 35, found.has(number) ? COAL : GREY));
+            const next = writing && i === letters.length;       // сюди ляже наступна буква
+            pen.curve([[566, y + 44], [630, y + 42]], { color: next ? RED : PEN, width: next ? 9 : 4, by: 1.5 });
+            if (letters[i]) pen.say(letters[i], 598, y + 30, 80, RED);
+        });
+        if (right) {
+            pen.say(`tsakh{${letters.slice(0, 3)}'${letters.slice(3)}}`, 330, 868, 62, RED);
+            pen.oval(330, 850, 200, 42, { color: RED, width: 6, by: 5 }, 2.1);
+        } else if (miss) pen.say(miss.word, 330, 868, 54, RED, -0.03);
+    },
+};
+
 // Що було під пальцем: доказ або null
 export const evidenceAt = (page, x, y) => page.evidence.find(spot => Math.hypot(x - spot.x, y - spot.y) < spot.r) ?? null;
 
 const LOOKALIKE = { е: 'e', с: 'c', а: 'a', о: 'o', і: 'i', х: 'x', к: 'k', т: 't', м: 'm', ѕ: 's' };
 
 // Самі букви: без обгортки tsakh{…}, пробілів і розділових знаків. Українські двійники стають латинськими
-const lettersOf = typed => typed.toLowerCase().replace(/^\s*tsakh\{/, '').replace(/[а-яіѕ]/g, letter => LOOKALIKE[letter] ?? letter).replace(/[^\p{L}]/gu, '').slice(0, LENGTH);
+const lettersOf = (typed, length) => typed.toLowerCase().replace(/^\s*tsakh\{/, '').replace(/[а-яіѕ]/g, letter => LOOKALIKE[letter] ?? letter).replace(/[^\p{L}]/gu, '').slice(0, length);
 
-export const isFull = typed => lettersOf(typed).length === LENGTH;
+export const isFull = (typed, length) => lettersOf(typed, length).length === length;
 
 // Відповідь у коді лише хешем
-export async function isAnswer(day, typed, answer) {
-    if (!isFull(typed)) return false;
+export async function isAnswer(day, typed, answer, length) {
+    if (!isFull(typed, length)) return false;
     const bytes = text => new TextEncoder().encode(text);
-    const key = await crypto.subtle.importKey('raw', bytes(lettersOf(typed)), 'PBKDF2', false, ['deriveBits']);
+    const key = await crypto.subtle.importKey('raw', bytes(lettersOf(typed, length)), 'PBKDF2', false, ['deriveBits']);
     const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(`box-${day}`), iterations: 200000 }, key, 256);
     return Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join('') === answer;
 }

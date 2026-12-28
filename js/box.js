@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { buildRoom, buildReflections } from './box-room.js';
 import { blankPage, countdownPage, glowDot, notePage } from './box-textures.js';
 import { forgetWork, loadSolved, loadWork, saveSolved, saveWork } from './box-progress.js';
-import { drawCipher, evidenceAt, flagPage, housePage, isAnswer, isFull, roomPage } from './box-search.js';
+import { drawCipher, evidenceAt, flagPage, goatPage, housePage, isAnswer, isFull, riddlePage, roomPage, searchPage } from './box-search.js';
 import { TIMES } from './box-music.js';
 import { boxInverse, createScreen, cue, dissolve, glitchSlices, grown, levelAmbience, loadWinding, playAmbience, playSnap, renderSound, startClock, stopAmbience, tall, wakeAudio } from './box-scene.js';
 
@@ -42,7 +42,17 @@ const NOTES = [
         answer: '961a79f4fcaf7281413b99f636d8e04f0b431292410dfdeff498ec23e13df4a4',
         thought: 'щось не сходиться',
     },
-    { day: 29, sheets: 6 },
+    {
+        day: 29,
+        pages: [
+            { text: 'в школі всі сміялись, тому я сама написала в інтернеті «сатана справжній де живе». і зразу вибило, навіть як покликать.\nвін прийшов вночі, але якийся не такий. з рогами і без шапки. може він заболів. а може то зі мною шось не так' },
+            searchPage,
+            goatPage,
+            riddlePage,
+        ],
+        answer: 'aeb0b292e248af68919b36aadf93ec7ef76d802ca83586eda5616960a97944a1',
+        thought: 'з ним щось не так. або зі мною',
+    },
     { day: 30, sheets: 5 },
     { day: 31, sheets: 7 },
 ];
@@ -296,8 +306,8 @@ function search(page, x, y) {
         state.miss = null;
         saveWork(day, state);
         redraw(reading);            // пункт у списку теж закреслюється
-        hint.textContent = `доказ ${spot.number}: ${spot.note}`;
-    } else sayNo('не то', x, y);
+        hint.textContent = page.tell?.(spot) ?? `доказ ${spot.number}: ${spot.note}`;
+    } else sayNo(page.no ?? 'не то', x, y);
 }
 
 let noTimer = 0;
@@ -339,7 +349,7 @@ flag.addEventListener('input', () => {
     reading.state.miss = null;
     saveWork(reading.day, reading.state);
     redrawPage();
-    check(isFull(flag.value));      // усі клітинки заповнені, тож кажемо й про помилку
+    check(isFull(flag.value, reading.pages[reading.page].length));      // усі клітинки заповнені, тож кажемо й про помилку
 });
 flag.addEventListener('keydown', event => {
     event.stopPropagation();        // стрілки й решта клавіш тут для тексту
@@ -348,8 +358,8 @@ flag.addEventListener('keydown', event => {
 });
 
 async function check(aloud) {
-    const note = reading, { typed } = note.state;
-    if (!await isAnswer(note.day, typed, note.answer)) {
+    const note = reading, { typed } = note.state, { length } = note.pages[note.page];
+    if (!await isAnswer(note.day, typed, note.answer, length)) {
         if (aloud && reading === note && note.state.typed === typed) sayNo('не сходиться', 0, 0);
         return;
     }
