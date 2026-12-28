@@ -26,7 +26,7 @@ const TURN_SECONDS = 0.55;
 const TAP_SLOP = 6;                 // скільки пікселів палець може зсунутись, щоб це ще був тап
 
 // Щоденник дівчинки. На кожен день стільки аркушів, скільки треба: pages гортаються стрілками.
-// Кожен день додавати незадовго до відкриття: репозиторій публічний. thought — її думка в темряві після загадки
+// Кожен день додавати незадовго до відкриття: репозиторій публічний, а доти на столі лежить sheets чистих аркушів. thought — її думка в темряві після загадки
 const NOTES = [
     {
         day: 27,
@@ -42,9 +42,9 @@ const NOTES = [
         answer: '961a79f4fcaf7281413b99f636d8e04f0b431292410dfdeff498ec23e13df4a4',
         thought: 'щось не сходиться',
     },
-    { day: 28 },
-    { day: 29 },
-    { day: 30 },
+    { day: 29, sheets: 6 },
+    { day: 30, sheets: 5 },
+    { day: 31, sheets: 7 },
 ];
 // Де лежать записки: [x, z, поворот]. На вузькому екрані вони у два ряди перед коробкою
 const WIDE = [[-2.55, 0.75, 0.3], [-1.2, 2.3, 0.12], [1.2, 2.35, -0.15], [2.55, 0.7, -0.32]];
@@ -125,7 +125,7 @@ function placeLid() {
     const { lid, lidRest } = body;
     const up = part(opened, 0, 0.6);
     const back = part(opened, 0.35, 1);
-    lid.position.set(lidRest.x, lidRest.y + up * 0.03, lidRest.z - back * 0.06);
+    lid.position.set(lidRest.x, lidRest.y + up * 0.03, lidRest.z - back * 0.085);
     lid.rotation.x = -back * 0.95;
 }
 
@@ -194,7 +194,7 @@ function placeBox() {
 }
 
 // ---------- Записки ----------
-const notes = NOTES.map(({ day, pages, answer }) => ({ day, pages, answer, state: loadWork(day), page: 0, turn: 0, opensAt: Date.parse(`2026-12-${day}T08:00:00+02:00`), group: new THREE.Group(), lift: 0, shake: 0 }));
+const notes = NOTES.map(({ day, pages, sheets = 1, answer }) => ({ day, pages, blanks: sheets, answer, state: loadWork(day), page: 0, turn: 0, opensAt: Date.parse(`2026-12-${day}T08:00:00+02:00`), group: new THREE.Group(), lift: 0, shake: 0 }));
 let reading = null;
 
 function buildNotes() {
@@ -222,7 +222,7 @@ function buildNotes() {
         note.papers = (note.pages ?? []).map((page, i, all) => notePage(note.day * 10 + i, page, i > 0, i < all.length - 1));
         note.state.right = solved.includes(note.day);
         redraw(note);
-        note.sheets = (note.pages ?? [null]).map((page, i) => {
+        note.sheets = (note.pages ?? Array(note.blanks).fill(null)).map((page, i) => {
             const sheet = new THREE.Group();
             sheet.add(side(geometry, i ? blank : note.countdown.texture));
             if (page) sheet.add(side(backGeometry, note.papers[i].texture));
@@ -571,7 +571,7 @@ let finale = null;                  // обіцянка функції, що в�
 let built = null;                   // кімната
 
 function loadFinale() {
-    finale ??= import('./box-finale.js').then(({ load }) => load(built)).catch(error => { console.warn(error); finale = null; return () => {}; });
+    finale ??= import('./box-finale.js').then(({ load }) => load({ ...built, box, howOpen: () => opened })).catch(error => { console.warn(error); finale = null; return () => {}; });
     return finale;
 }
 
