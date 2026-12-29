@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { buildRoom, buildReflections } from './box-room.js';
 import { blankPage, countdownPage, glowDot, notePage } from './box-textures.js';
 import { forgetWork, loadSolved, loadWork, saveSolved, saveWork } from './box-progress.js';
-import { drawCipher, evidenceAt, flagPage, goatPage, housePage, isAnswer, isFull, riddlePage, roomPage, searchPage } from './box-search.js';
+import { chatPage, chatsPage, drawCipher, evidenceAt, flagPage, goatPage, housePage, isAnswer, isFull, riddlePage, roomPage, searchPage, sendPage } from './box-search.js';
 import { TIMES } from './box-music.js';
 import { boxInverse, createScreen, cue, dissolve, glitchSlices, grown, levelAmbience, loadWinding, playAmbience, playSnap, renderSound, startClock, stopAmbience, tall, wakeAudio } from './box-scene.js';
 
@@ -53,7 +53,17 @@ const NOTES = [
         answer: 'aeb0b292e248af68919b36aadf93ec7ef76d802ca83586eda5616960a97944a1',
         thought: 'з ним щось не так. або зі мною',
     },
-    { day: 30, sheets: 5 },
+    {
+        day: 30,
+        pages: [
+            { text: 'санта мені не відповідає. я три листи написала і всі вернулись. це через те шо я начала сумніватись і сложила той список. виходить я зря чемна була цілий рік.\nмама з папою тільки шепчуться. а він зразу відповів' },
+            chatPage,
+            chatsPage,
+            sendPage,
+        ],
+        answer: '642f5d35b064242bd1e852082a757b973bc6b3cd263b999409b379045edfdd7c',
+        thought: 'він один мені не бреше',
+    },
     { day: 31, sheets: 7 },
 ];
 // Де лежать записки: [x, z, поворот]. На вузькому екрані вони у два ряди перед коробкою
@@ -301,6 +311,7 @@ function search(page, x, y) {
     const { state, day } = reading;
     const spot = evidenceAt(page, x, y);
     if (spot && state.found.has(spot.number)) return;
+    if (spot?.keep) return sayNo(spot.keep, x, y);
     if (spot) {
         state.found.add(spot.number);
         state.miss = null;

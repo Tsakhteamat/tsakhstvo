@@ -489,8 +489,249 @@ export const riddlePage = {
     },
 };
 
-// Що було під пальцем: доказ або null
-export const evidenceAt = (page, x, y) => page.evidence.find(spot => Math.hypot(x - spot.x, y - spot.y) < spot.r) ?? null;
+// ---------- 30 грудня: переписка. Він каже заблокувати всіх, хто бреше. Від кожного лишається буква, а скільки разів людина писала, така буква по рахунку ----------
+const PAPER = '#F3EBDD';
+
+// Рядок зліва, а не по центру. Повертає ширину
+function note(c, text, x, y, size, color = PEN) {
+    c.fillStyle = color;
+    c.font = `600 ${size}px "Caveat", cursive`;
+    c.fillText(text, x, y);
+    return c.measureText(text).width;
+}
+
+function chatTop(c, pen) {
+    pen.oval(92, 116, 28, 28, { color: COAL, width: 5 });
+    for (const side of [-1, 1]) pen.curve([[92 + side * 12, 92], [92 + side * 30, 80], [92 + side * 26, 62]], { color: COAL, width: 6 });
+    for (const x of [82, 102]) pen.oval(x, 114, 3, 3, { color: RED, width: 5 });
+    note(c, 'сатана', 142, 114, 50, COAL);
+    note(c, 'завжди в мережі', 142, 146, 32, RED);
+    pen.lines([[46, 164], [660, 162]]);
+}
+
+// Повідомлення одне під одним: її справа, його зліва великими буквами
+function chat(c, pen, y, messages) {
+    for (const [mine, ...lines] of messages) {
+        c.font = '600 38px "Caveat", cursive';
+        const wide = Math.max(...lines.map(line => c.measureText(line).width)) + 36, high = lines.length * 40 + 16;
+        const x = mine ? 656 - wide : 50;
+        pen.box(x, y, wide, high, { color: mine ? VIOLET : COAL, width: 4 });
+        lines.forEach((line, i) => note(c, line, x + 18, y + 38 + i * 40, 38, mine ? PEN : COAL));
+        y += high + 16;
+    }
+}
+
+export const chatPage = {
+    paint(c, random) {
+        const pen = hand(c, random);
+        chatTop(c, pen);
+        chat(c, pen, 184, [
+            [true, 'добрий день це санта?'],
+            [false, 'МАЙЖЕ'],
+            [true, 'а ти прийдеш до мене?'],
+            [false, 'САНТА НЕ ПРИЙДЕ.', 'ТИ СКЛАЛА НА НЬОГО СПИСОК'],
+            [true, 'я ж просто провірить хотіла'],
+            [false, 'А Я ВІДПОВІВ ОДРАЗУ'],
+            [true, 'всі кажуть різне, хто бреше?'],
+            [false, 'УСІ. ЗАБЛОКУЙ ЇХ'],
+        ]);
+        pen.say('він один мені відповідає', 352, 876, 44, RED);
+    },
+};
+
+// Аватарки чатів, намальовані від центра кола радіусом 33
+const FACE = { width: 3.5, by: 1 };
+function eyes({ oval }, y = -2, style = FACE) {
+    for (const x of [-9, 9]) oval(x, y, 1.5, 2, { ...style, width: 4 });
+}
+function cat(pen, c, color) {
+    c.fillStyle = color;
+    c.globalAlpha = 0.4;
+    c.beginPath();
+    [[-21, 19], [-24, -6], [-21, -24], [-9, -14], [9, -14], [21, -24], [24, -6], [21, 19], [0, 24]].forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x, y));
+    c.fill();
+    c.globalAlpha = 1;
+    pen.curve([[-22, 20], [-25, -6], [-22, -27], [-9, -14], [9, -14], [22, -27], [25, -6], [22, 20], [0, 26], [-22, 20]], { ...FACE, color, width: 4.5 });
+    eyes(pen, -1, { ...FACE, color });
+    pen.curve([[-5, 9], [0, 12], [5, 9]], { ...FACE, color });
+    for (const side of [-1, 1]) for (const y of [7, 13]) pen.curve([[side * 12, y], [side * 29, y - 2]], { ...FACE, color, width: 2, twice: false });
+}
+const FACES = {
+    anton(pen, c) {
+        const fill = (points, color) => {
+            c.fillStyle = color;
+            c.beginPath();
+            points.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x, y));
+            c.fill();
+        };
+        const HAIR = '#3B2160';
+        fill([[-17, -22], [-31, -21], [-25, -14], [-29, 8], [-26, 25], [-12, 27], [12, 27], [25, 24], [28, 8], [31, 1], [25, -8], [23, -25], [12, -21], [0, -26]], HAIR);
+        fill([[-14, -8], [14, -8], [15, 5], [9, 15], [1, 20], [-8, 15], [-14, 5]], PAPER);
+        fill([[-16, -10], [-13, 4], [-9, -6], [-5, 1], [-1, -8], [5, -1], [8, -7], [13, 4], [16, -10]], HAIR);
+        for (const x of [-7, 8]) {
+            pen.curve([[x - 5, 1], [x, -2], [x + 5, 1]], { ...FACE, color: COAL });
+            pen.oval(x, 4, 2, 2.5, { ...FACE, color: VIOLET, by: 0.5 });
+        }
+        pen.curve([[-5, 11], [1, 14], [6, 11]], { ...FACE, color: COAL, width: 2.5, by: 0.5 });
+        pen.curve([[3, 14], [4, 18], [6, 13]], { ...FACE, color: RED, by: 0.5 });
+        pen.lines([[17, -9], [24, -3]], { ...FACE, color: PAPER, width: 2.5, by: 0.5 });       // заколка-хрестик
+        pen.lines([[24, -9], [17, -3]], { ...FACE, color: PAPER, width: 2.5, by: 0.5 });
+    },
+    maman(pen) {
+        pen.oval(0, 0, 15, 18, FACE);
+        eyes(pen);
+        pen.curve([[-5, 9], [0, 12], [5, 9]], { ...FACE, color: RED });
+        for (const side of [-1, 1]) pen.curve([[0, -21], [side * 21, -16], [side * 20, 8], [side * 25, 23]], { ...FACE, color: VIOLET, width: 7 });
+    },
+    batya(pen) {
+        pen.oval(0, 0, 18, 21, FACE);
+        eyes(pen, -4);
+        pen.curve([[-15, 11], [-7, 5], [0, 8], [7, 5], [15, 11]], { ...FACE, color: COAL, width: 7 });
+    },
+    lord(pen) {
+        pen.oval(0, 8, 15, 16, FACE);
+        eyes(pen, 6);
+        pen.curve([[-5, 16], [5, 16]], FACE);
+        pen.lines([[-18, -9], [-20, -28], [-9, -18], [0, -30], [9, -18], [20, -28], [18, -9], [-18, -9]], { ...FACE, color: RED });
+    },
+    corn(pen) {
+        pen.oval(0, -4, 12, 23, { ...FACE, color: SKIN });
+        for (const x of [-5, 4]) pen.curve([[x, -21], [x + 1, 12]], { ...FACE, color: SKIN, width: 2.5 });
+        for (const y of [-14, -5, 4]) pen.curve([[-11, y], [11, y]], { ...FACE, color: SKIN, width: 2.5 });
+        for (const side of [-1, 1]) pen.curve([[0, 28], [side * 21, 18], [side * 20, -8]], { ...FACE, width: 4.5 });
+    },
+    babia(pen) {
+        pen.oval(0, 0, 14, 16, FACE);
+        eyes(pen);
+        pen.curve([[-4, 8], [4, 8]], FACE);
+        pen.curve([[-9, 22], [-23, 8], [-17, -18], [0, -27], [17, -18], [23, 8], [9, 22]], { ...FACE, color: RED, width: 6 });
+        for (const side of [-1, 1]) pen.curve([[0, 20], [side * 12, 29]], { ...FACE, color: RED, width: 5 });
+    },
+    kurva: (pen, c) => cat(pen, c, '#66636C'),
+    podorozhnyk: (pen, c) => cat(pen, c, '#6F4526'),
+};
+
+// Емодзі замість тексту, від лівого краю рядка
+const EMOJI = '#E0A92E', TINY = { color: COAL, width: 2.5, by: 0.5 };
+function like(pen, c) {
+    const thumb = [[9, 2], [16, -5], [18, -17], [25, -16], [25, -4], [38, -3], [36, 14], [14, 15], [9, 12]];
+    c.fillStyle = EMOJI;
+    c.beginPath();
+    thumb.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x, y));
+    c.fill();
+    pen.lines([...thumb, thumb[0]], TINY);
+    for (const y of [3, 9]) pen.curve([[27, y], [37, y]], { ...TINY, width: 2 });
+    pen.box(1, 0, 7, 15, TINY);
+}
+function smiles(pen, c) {
+    for (let i = 0; i < 5; i++) {
+        const x = 14 + i * 34;
+        c.fillStyle = EMOJI;
+        c.beginPath();
+        c.arc(x, 0, 14, 0, Math.PI * 2);
+        c.fill();
+        pen.oval(x, 0, 14, 14, TINY);
+        for (const side of [-5, 5]) {
+            if (i === 2 && side > 0) pen.curve([[x + 2, -4], [x + 8, -4]], TINY);        // підморгує
+            else pen.oval(x + side, -4, 1, 1.5, TINY);
+        }
+        pen.curve([[x - 8, 3], [x, 11], [x + 8, 3]], TINY);
+        if (i % 2) pen.lines([[x - 8, 3], [x + 8, 3]], TINY);       // сміється
+    }
+}
+
+// Чати як у месенджері. Блокнеш людину, і замість аватарки лишається кружечок з буквою
+const CHATS = [
+    { number: 1, name: 'Anton barabass', face: 'anton', wrote: 'його нема лол', letter: 'e', times: 6 },
+    { number: 2, name: 'Маман', face: 'maman', wrote: 'хвате кормить курву', letter: 'o', times: 4 },
+    { number: 3, name: 'Батя', face: 'batya', wrote: like, letter: 'a', times: 1 },
+    { number: 4, name: 'Лорд Веріті', face: 'lord', wrote: smiles, letter: 'n', times: 2 },
+    { number: 5, name: 'Брат кукурузнік', face: 'corn', wrote: 'цукерки не я з\'їв', letter: 'y', times: 3 },
+    { number: 6, name: 'Бабія', face: 'babia', wrote: 'батя буде пізно', letter: 'n', times: 5 },
+    { number: 7, name: 'Курва', face: 'kurva', wrote: 'мяу', keep: 'киць не дам!!' },
+    { number: 8, name: 'Подорожник', face: 'podorozhnyk', wrote: 'мяу мяу', keep: 'киць не дам!!' },
+].map((chat, i) => ({ ...chat, x: 352, y: 200 + i * 82, high: 40 }));
+const LIARS = CHATS.filter(chat => !chat.keep);
+const BLOCKED = [RED, VIOLET, PEN, RED, VIOLET, PEN];      // колір кружечка
+
+export const chatsPage = {
+    evidence: CHATS,
+    no: 'мимо',
+    tell: ({ name, letter, times }) => `${name}: заблоковано. На аватарці буква ${letter}, повідомлень було ${times}`,
+    paint(c, random, { found, miss }) {
+        const pen = hand(c, random);
+        pen.say('мої чати', 352, 132, 54, RED);
+        for (const { number, name, face, wrote, letter, times, y } of CHATS) {
+            const gone = found.has(number);
+            pen.lines([[146, y + 41], [652, y + 40]], { color: GREY, width: 2, twice: false });
+            c.save();
+            c.translate(92, y);
+            if (gone) {
+                c.fillStyle = BLOCKED[number - 1];
+                c.beginPath();
+                c.arc(0, 0, 34, 0, Math.PI * 2);
+                c.fill();
+                pen.say(letter, 0, 15, 62, PAPER);
+            } else {
+                FACES[face](pen, c);
+                pen.oval(0, 0, 34, 34, { color: GREY, width: 2.5, by: 1 });
+            }
+            c.restore();
+            note(c, name, 146, y - 3, 44, gone ? GREY : PEN);
+            if (gone) note(c, 'заблоковано', 146, y + 29, 34, RED);
+            else if (typeof wrote === 'string') note(c, wrote, 146, y + 29, 34, GREY);
+            else {
+                c.save();
+                c.translate(148, y + 21);
+                wrote(pen, c);
+                c.restore();
+            }
+            if (times) {
+                pen.oval(610, y, 25, 25, { color: RED, width: 4 });
+                pen.say(String(times), 610, y + 14, 42, RED);
+            }
+        }
+        pen.say(found.size < LIARS.length ? 'блокую хто бреше' : 'лишились тільки він і киці', 352, 876, 44, RED);
+        if (miss) {
+            c.font = '600 48px "Caveat", cursive';
+            const wide = c.measureText(miss.word).width / 2 + 14;
+            c.fillStyle = PAPER;
+            c.fillRect(530 - wide, miss.y - 42, wide * 2, 58);       // праворуч, щоб не закрити ім'я
+            pen.say(miss.word, 530, miss.y, 48, RED, -0.04);
+        }
+    },
+};
+
+export const sendPage = {
+    input: true,
+    length: LIARS.length,
+    paint(c, random, { found, typed, writing, miss, right }) {
+        const pen = hand(c, random);
+        const letters = lettersOf(typed, sendPage.length);
+        chatTop(c, pen);
+        chat(c, pen, 190, [
+            [true, 'всьо, я всіх заблокувала'],
+            [false, 'ВІД КОЖНОГО ЛИШИЛАСЬ БУКВА.', 'ХТО СКІЛЬКИ ПИСАВ,', 'ТАКА ВОНА Й ПО РАХУНКУ'],
+            [false, 'СКЛАДИ І НАДІШЛИ МЕНІ'],
+        ]);
+        for (let i = 0; i < sendPage.length; i++) {
+            const x = 104 + i * 99;
+            const next = writing && i === letters.length;       // сюди ляже наступна буква
+            pen.curve([[x - 34, 648], [x + 34, 646]], { color: next ? RED : PEN, width: next ? 9 : 4, by: 1.5 });
+            if (letters[i]) pen.say(letters[i], x, 634, 92, RED);
+            pen.oval(x, 690, 22, 22, { color: RED, width: 4 });
+            pen.say(String(i + 1), x, 703, 38, RED);
+        }
+        if (right) {
+            pen.say(`tsakh{${letters}}`, 352, 822, 66, RED);
+            pen.oval(352, 802, 230, 48, { color: RED, width: 6, by: 5 }, 2.1);
+        } else if (miss) pen.say(miss.word, 352, 822, 54, RED, -0.03);
+        else if (found.size < LIARS.length) pen.say(`заблокувала ${found.size} з ${LIARS.length}`, 352, 822, 46);
+    },
+};
+
+// Що було під пальцем: доказ або null. Рядок списку (high) ловить на всю ширину
+export const evidenceAt = (page, x, y) => page.evidence.find(spot => spot.high ? Math.abs(y - spot.y) < spot.high : Math.hypot(x - spot.x, y - spot.y) < spot.r) ?? null;
 
 const LOOKALIKE = { е: 'e', с: 'c', а: 'a', о: 'o', і: 'i', х: 'x', к: 'k', т: 't', м: 'm', ѕ: 's' };
 
