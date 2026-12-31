@@ -339,13 +339,23 @@ export function countdownPage(day) {
 // Аркуш щоденника. show(state) перемальовує його, коли щось знайдено або вписано
 export function notePage(seed, content, back, next) {
     const { title, text, paint: draw } = content;
-    let c = null;
+    let c = null, paper = null, used = 0;       // used — скільки «випадкових» чисел пішло на папір
     const texture = paint(PAGE.width, PAGE.height, context => { c = context; });
 
     function show(state) {
         const random = seeded(seed * 211);          // той самий почерк щоразу, щоб рядки не стрибали
         c.clearRect(0, 0, PAGE.width, PAGE.height);
-        page(c, random, true);
+        if (paper) {
+            // Папір щоразу той самий, а намалювати його довго: на аркуші, де щось тягнуть, рух смикався б
+            c.drawImage(paper, 0, 0);
+            for (let i = 0; i < used; i++) random();
+        } else {
+            page(c, () => { used++; return random(); }, true);
+            paper = document.createElement('canvas');
+            paper.width = PAGE.width;
+            paper.height = PAGE.height;
+            paper.getContext('2d').drawImage(texture.image, 0, 0);
+        }
         const place = { left: 50, right: PAGE.width - PAGE.margin + 8 };
         if (title) write(c, random, title, { ...place, row: 1, size: 88 });
         if (text) write(c, random, text, { ...place, row: title ? 2.5 : 1, size: 60, crossed: state.found });

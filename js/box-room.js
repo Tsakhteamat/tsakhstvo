@@ -112,7 +112,7 @@ function waver(at) {
     return pick(step) + (pick(step + 1) - pick(step)) * t * t * (3 - 2 * t) - 0.5;
 }
 
-function buildFireplace(renderer) {
+function buildFireplace(renderer, lit) {
     const group = new THREE.Group();
     const map = stone();
     map.wrapS = map.wrapT = THREE.RepeatWrapping;
@@ -217,10 +217,13 @@ function buildFireplace(renderer) {
         now = time.value = seconds;
         flare.value = strength * Math.exp(-(seconds - snapped) * 4.5);
         fire.burn(seconds);
-        flicker.value = 1 + 0.32 * waver(seconds * 2.6) + 0.22 * waver(seconds * 7.1 + 50) + 0.1 * waver(seconds * 17 + 90) + flare.value * 0.45;
+        flicker.value = (1 + 0.32 * waver(seconds * 2.6) + 0.22 * waver(seconds * 7.1 + 50) + 0.1 * waver(seconds * 17 + 90) + flare.value * 0.45) * lit.fire;
+        fire.flame.visible = lit.fire > 0.02;
+        fire.flame.scale.y = width / 1.5 * lit.fire;
+        fire.flame.position.y = HEARTH + width / 3 * lit.fire + 0.12;       // полум'я осідає на поліна
         glow.intensity = 28 * flicker.value;
-        beam.intensity = 190 * (0.4 + flicker.value * 0.6);
-        haze.scale.setScalar(11 * (0.7 + flicker.value * 0.3));
+        beam.intensity = 190 * (0.4 * lit.fire + flicker.value * 0.6);
+        haze.scale.setScalar(11 * (0.7 * lit.fire + flicker.value * 0.3));
         const { position, color } = sparks.geometry.attributes;
         for (let i = 0; i < drifting; i++) {
             const life = (seconds * (0.13 + (i % 4) * 0.03) + i * 0.381) % 1;
@@ -277,7 +280,7 @@ function buildVoid() {
     return sky;
 }
 
-function buildAltar(head) {
+function buildAltar(head, lit) {
     const altar = new THREE.Group();
     const map = slate();
     map.wrapS = map.wrapT = THREE.RepeatWrapping;
@@ -381,9 +384,11 @@ function buildAltar(head) {
         lines.emissiveIntensity = sides.emissiveIntensity = 0.38 + 0.3 * pulse;
         flames.forEach(({ core, halo, light }, i) => {
             const flicker = 1 + 0.12 * Math.sin(seconds * 9 + i * 2.1) + 0.08 * Math.sin(seconds * 17 + i) + 0.07 * Math.sin(seconds * 2.3 + i * 4);
-            light.intensity = 2.3 * flicker * (1 - 0.75 * dread);
-            core.scale.set(0.2, 0.48 * flicker, 1);
-            halo.scale.setScalar(1.3 * flicker);
+            const burning = lit.candles[i];
+            light.intensity = 2.3 * flicker * (1 - 0.75 * dread) * burning;
+            core.visible = halo.visible = burning > 0.01;
+            core.scale.set(0.2, 0.48 * flicker * burning, 1);
+            halo.scale.setScalar(1.3 * flicker * burning);
         });
     }
     return { altar, candles, burn };
@@ -411,13 +416,16 @@ export function buildReflections() {
 // head — модель черепа. Тіні кидає лише камін, і перемальовуються вони, коли щось зрушило
 export function buildRoom(head, renderer) {
     const room = new THREE.Group();
-    const fireplace = buildFireplace(renderer);
-    const { altar, candles, burn: burnAltar } = buildAltar(head);
+    // Що ще горить, від 0 до 1. Після фрази js/box.js гасить усе по черзі
+    const lit = { candles: [1, 1, 1, 1, 1], fire: 1 };
+    const fireplace = buildFireplace(renderer, lit);
+    const { altar, candles, burn: burnAltar } = buildAltar(head, lit);
     fireplace.beam.target.position.set(0, 0, 0);
     const live = [];                // що ще оживає щокадру: функції від часу
     room.add(buildVoid(), altar, fireplace.group, fireplace.beam.target);
     return {
         room,
+        lit,
         candles,
         fireplace,
         live,

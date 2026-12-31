@@ -166,7 +166,11 @@ let audio = null;
 // Викликати просто в обробнику дотику: інакше браузер звук не дозволить
 export function wakeAudio() {
     try {
-        audio ??= new AudioContext();
+        if (!audio) {
+            audio = new AudioContext();
+            // Висмикнули навушники, і пристрій звуку зник: за мить пробуємо грати на іншому
+            audio.addEventListener('error', () => setTimeout(() => audio.resume().catch(console.warn), 500));
+        }
         audio.resume().catch(console.warn);
     } catch (error) {
         console.warn('Звуку не буде', error);
@@ -239,6 +243,165 @@ export function playSnap(power) {
     gain.gain.value = 0.35 + 0.65 * power;
     source.connect(gain).connect(audio.destination);
     source.start();
+}
+
+// ---------- Страх ----------
+// sounds/box-fear.mp3: перекручені записи крику, заліза, комара, дриля. Рядки — [з якої секунди, скільки триває].
+// rip — ножиці дійшли до кінця, heavy — темна думка, itch — дрібна, mush — каша з літер, rise — наростання спогадів, stab — удар у вівтар.
+// Після фрази: candles — гаснуть свічки й камін, dive — пірнання в екран
+const FEAR = {
+    rip: [[0, 2], [2.12, 1.7], [3.94, 2.3], [6.36, 1.9], [8.38, 2.6]],
+    heavy: [[11.1, 5.2], [16.42, 4.8], [21.34, 5.6], [27.06, 5], [32.18, 5.4]],
+    itch: [[37.7, 0.9], [38.72, 0.6], [39.44, 0.75], [40.31, 0.5], [40.93, 0.85], [41.9, 0.7], [42.72, 0.95], [43.79, 0.45], [44.36, 0.8], [45.28, 0.65], [46.05, 0.9], [47.07, 0.55], [47.74, 0.7], [48.56, 1]],
+    mush: [[49.68, 1.5], [51.3, 1.5], [52.92, 1.5], [54.54, 1.5]],
+    rise: [[56.16, 8.6]],
+    stab: [[64.88, 6.5]],
+    candles: [[71.5, 5.4]],
+    dive: [[90.86, 5.5]],
+};
+export const RISE = FEAR.rise[0][1];
+const lastTake = {};
+let fear = null;
+
+export const loadFear = () => fear ??= fetch('sounds/box-fear.mp3')
+    .then(response => {
+        if (!response.ok) throw new Error(`страшні звуки: ${response.status}`);
+        return response.arrayBuffer();
+    })
+    .then(data => new OfflineAudioContext(2, 1, RATE).decodeAudioData(data));
+
+// take — який саме звук, інакше випадковий, але не той самий двічі поспіль. exact — без перекручування швидкості
+export async function playFear(kind, power, { take, pan = 0, exact = false } = {}) {
+    if (audio?.state !== 'running') return;
+    const asked = audio.currentTime, buffer = await loadFear().catch(console.warn);
+    if (!buffer || audio.currentTime - asked > 0.4) return;         // запізнілий звук гірший за тишу
+    const takes = FEAR[kind], pick = take === undefined
+        ? (lastTake[kind] ?? -1) + 1 + Math.floor(Math.random() * Math.max(takes.length - 1, 1))
+        : take;
+    const [from, length] = takes[lastTake[kind] = pick % takes.length], now = audio.currentTime;
+    const source = audio.createBufferSource(), gain = audio.createGain(), side = audio.createStereoPanner();
+    const speed = exact ? 1 : 0.84 + 0.3 * Math.random();
+    source.buffer = buffer;
+    source.playbackRate.value = speed;
+    if (!exact) {
+        // Плівка тремтить, щоразу по-своєму
+        const wobble = audio.createOscillator(), deep = audio.createGain();
+        wobble.type = 'triangle';
+        wobble.frequency.value = 7 + 16 * Math.random();
+        deep.gain.value = 0.03 + 0.07 * Math.random();
+        wobble.connect(deep).connect(source.playbackRate);
+        wobble.start(now);
+        wobble.stop(now + length / speed);
+    }
+    gain.gain.value = power;
+    side.pan.value = Math.min(Math.max(pan, -0.9), 0.9);
+    source.connect(gain).connect(side).connect(audio.destination);
+    source.start(now, from, length);
+}
+
+// ---------- Музика останньої сцени ----------
+// sounds/box-recap.mp3: 9.6 с сну й тиші, 38.4 с треку під кадри, далі бас, що ходить колом, доки не торкнуться телефона.
+// sounds/box-drop.mp3: після дотику, 1.6 с тегу назви, далі дроп
+const ROUND = [52.8, 59.2], BEAT = 0.4, TAG = 1.6;
+// Під картками тихо ходить колом сама музика кадрів. AFTER — через скільки після удару дропу вона підіймається
+const BED = [22.4, 48], BED_POWER = 0.26, AFTER = 52.4;
+let tune = null;
+
+export const loadTune = () => tune ??= Promise.all(['recap', 'drop'].map(async name => {
+    const response = await fetch(`sounds/box-${name}.mp3`);
+    if (!response.ok) throw new Error(`музика ${name}: ${response.status}`);
+    return new OfflineAudioContext(2, 1, RATE).decodeAudioData(await response.arrayBuffer());
+}));
+
+// Грає з секунди from. heard() — яку секунду зараз чути, soften() — тихіше під телефоном,
+// drop() — з найближчого удару тег і дроп, повертає годинник: скільки секунд від удару дропу чути зараз, до нього від'ємні. Без дозволу на звук повертає null
+export async function playTune(from) {
+    const [buffer, next] = await loadTune().catch(console.warn) ?? [];
+    if (!buffer || audio?.state !== 'running') return null;
+    const source = audio.createBufferSource(), gain = audio.createGain(), start = audio.currentTime + 0.02;
+    // Готуємо одразу: буфер на хвилину чіпляється до джерела десяту секунди, після дотику це вже чутно
+    const tag = audio.createBufferSource();
+    tag.buffer = next;
+    tag.connect(audio.destination);
+    const bed = audio.createBufferSource(), low = audio.createGain();
+    bed.buffer = buffer;
+    bed.loop = true;
+    [bed.loopStart, bed.loopEnd] = BED;
+    low.gain.value = 0;
+    bed.connect(low).connect(audio.destination);
+    source.buffer = buffer;
+    source.loop = true;
+    [source.loopStart, source.loopEnd] = ROUND;
+    source.connect(gain).connect(audio.destination);
+    const at = from();
+    source.start(start, at);
+    return {
+        heard: () => audio.currentTime - (audio.outputLatency || 0) - start + at,
+        soften: () => fadeTo(gain, 0.7, 1.6),
+        drop() {
+            const now = audio.currentTime, gone = now + 0.03 - start + at - ROUND[0];
+            const turn = start - at + ROUND[0] + Math.ceil(gone / BEAT) * BEAT;
+            gain.gain.cancelScheduledValues(now);
+            gain.gain.setValueAtTime(gain.gain.value, now);
+            gain.gain.setValueAtTime(gain.gain.value, turn - 0.01);
+            gain.gain.linearRampToValueAtTime(0, turn + 0.01);
+            source.stop(turn + 0.05);
+            tag.start(turn);
+            const calm = turn + TAG + AFTER;
+            bed.start(calm, BED[0]);
+            low.gain.setValueAtTime(0, calm);
+            low.gain.linearRampToValueAtTime(BED_POWER, calm + 3.5);
+            // Вона вже не скінчиться сама, тож у схованій вкладці мовчить
+            document.addEventListener('visibilitychange', () => { if (audio.currentTime > calm) fadeTo(low, document.hidden ? 0 : BED_POWER, 0.5); });
+            return () => audio.currentTime - (audio.outputLatency || 0) - turn - TAG;
+        },
+    };
+}
+
+// Глухий удар із серця: speed 1 — спокійно
+export function playHeart(power) {
+    if (audio?.state !== 'running') return;
+    for (const [late, loud] of [[0, 1], [0.19, 0.6]]) {
+        const at = audio.currentTime + late, thud = audio.createOscillator(), gain = audio.createGain();
+        thud.frequency.setValueAtTime(78, at);
+        thud.frequency.exponentialRampToValueAtTime(34, at + 0.16);
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(0.5 * power * loud, at + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.3);
+        thud.connect(gain).connect(audio.destination);
+        thud.start(at);
+        thud.stop(at + 0.32);
+    }
+}
+
+// ---------- Шепіт ----------
+// sounds/box-whisper.mp3: латинські літери від a до z, кожна починається рівно через SLOT секунд
+const SLOT = 1.2;
+let whispers = null;
+
+export const loadWhisper = () => whispers ??= fetch('sounds/box-whisper.mp3')
+    .then(response => {
+        if (!response.ok) throw new Error(`шепіт: ${response.status}`);
+        return response.arrayBuffer();
+    })
+    .then(data => new OfflineAudioContext(1, 1, RATE).decodeAudioData(data));
+
+// Дівчина шепоче літеру просто у вухо, а її відлуння відстає
+export async function playWhisper(letter) {
+    const at = letter.charCodeAt(0) - 97;
+    if (audio?.state !== 'running' || at < 0 || at > 25) return;
+    const buffer = await loadWhisper().catch(console.warn);
+    if (!buffer) return;
+    const near = Math.random() < 0.5 ? -0.55 : 0.55, pitch = 0.94 + 0.12 * Math.random();
+    for (const [late, loud, pan, rate] of [[0, 1.5, near, pitch], [0.13, 0.4, -near, pitch * 0.97], [0.31, 0.2, near, pitch * 0.9]]) {
+        const source = audio.createBufferSource(), gain = audio.createGain(), side = audio.createStereoPanner();
+        source.buffer = buffer;
+        source.playbackRate.value = rate;
+        gain.gain.value = loud;
+        side.pan.value = pan;
+        source.connect(gain).connect(side).connect(audio.destination);
+        source.start(audio.currentTime + late, at * SLOT, SLOT - 0.05);
+    }
 }
 
 // ---------- Заведення ключа ----------

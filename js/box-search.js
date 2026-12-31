@@ -1,9 +1,11 @@
 // Квести на аркушах щоденника. Обшук 27 грудня: дві дитячі картинки, на яких треба натапати докази зі списку. Кожен доказ відкриває одну букву
 // шифру, яким дівчинка записала сьому догадку: малюночок доказу = буква. Аркуш 768×1024, координати в його пікселях
-const PEN = '#2B2170', RED = '#C01030', VIOLET = '#7A55B8', GREY = '#5B5468';
+import { arm, BEARD, COAT, dice, face, HAT, leg, paintGift, pupil, rip, VARIANTS } from './box-paint.js';
+
+export const PEN = '#2B2170', RED = '#C01030', VIOLET = '#7A55B8', GREY = '#5B5468';
 
 // Рука дитини: лінія тремтить, і кожна проведена двічі
-function hand(c, random) {
+export function hand(c, random) {
     const shake = (value, by = 3) => value + (random() - 0.5) * 2 * by;
 
     function curve(points, { color = PEN, width = 4, twice = true, by = 2.5 } = {}) {
@@ -490,7 +492,7 @@ export const riddlePage = {
 };
 
 // ---------- 30 грудня: переписка. Він каже заблокувати всіх, хто бреше. Від кожного лишається буква, а скільки разів людина писала, така буква по рахунку ----------
-const PAPER = '#F3EBDD';
+export const PAPER = '#F3EBDD';
 
 // Рядок зліва, а не по центру. Повертає ширину
 function note(c, text, x, y, size, color = PEN) {
@@ -730,13 +732,464 @@ export const sendPage = {
     },
 };
 
+// ---------- 31 грудня: фейкового Санту розрізають на шматки, а з них складають справжнього, з рогами. Коли все на місці, лінії на шматках сходяться в слово ----------
+// Шматки намальовані навколо свого центра так, як вони стоять на Санті
+const PART = 260;                   // сторона полотна одного шматка
+// santa і goat: [x, y, поворот], де шматок стоїть на кожній з фігур. away — куди він від'їжджає після розрізів [номер, x, y]. pile — де лежить, поки не поставлений
+const PARTS = [
+    { santa: [0, 430, 0], away: [[3, 0, 6], [6, 0, -6]], art: COAT },
+    { santa: [-104, 428, 0.3], away: [[4, -14, 4]], goat: [-166, -36, 1.42], pile: [112, 690], art: arm(1, false) },
+    { santa: [104, 428, -0.3], away: [[5, 14, 4]], goat: [166, -36, -1.42], pile: [606, 690], art: arm(-1, true) },
+    { santa: [-46, 612, 0], away: [[6, 0, 12], [7, -10, 0]], goat: [82, -146, Math.PI + 0.28], pile: [486, 770], art: leg(-1) },
+    { santa: [46, 612, 0], away: [[6, 0, 12], [7, 10, 0]], goat: [-82, -146, Math.PI - 0.28], pile: [222, 770], art: leg(1) },
+    { santa: [-40, 196, 0], away: [[0, 0, 5], [1, -9, 0], [2, 0, -5]], goat: [-40, -8, 0], pile: [98, 800], art: face(-1), eye: -1 },
+    { santa: [40, 196, 0], away: [[0, 0, 5], [1, 9, 0], [2, 0, -5]], goat: [40, -8, 0], pile: [354, 812], art: face(1), eye: 1 },
+    { santa: [0, 290, 0], away: [[2, 0, 7], [3, 0, -4]], goat: [0, 252, 0], pile: [618, 812], art: BEARD },
+    { santa: [0, 82, 0], away: [[0, 0, -12]], goat: [0, 112, Math.PI], pile: [354, 690], art: HAT },
+];
+const SANTA = [330, 146], GOAT = [350, 346], GOAT_SIZE = 0.92;
+const CUTS = [
+    [[222, 288], [438, 288]], [[330, 292], [330, 394]], [[238, 394], [422, 394]], [[238, 482], [422, 482]],
+    [[238, 484], [222, 664]], [[422, 484], [438, 664]], [[216, 678], [444, 678]], [[330, 684], [330, 846]],
+];
+const TICKS = 12;                   // на стільки шматочків ділиться лінія розрізу
+const SET = 20;                     // у state.found розрізи мають номери 0…7, а поставлені на місце шматки 20 + номер
+const LOOSE = PARTS.map((_, i) => i).filter(i => PARTS[i].goat);
+const allCut = found => CUTS.every((_, i) => found.has(i));
+const allSet = found => LOOSE.every(i => found.has(SET + i));
+
+// Те, що проступає на шматках: у зібраному козлі це слово й перевернута зірка
+function lines31(c) {
+    const pen = hand(c, dice(66));
+    const star = Array.from({ length: 6 }, (_, i) => [Math.sin(i * Math.PI * 4 / 5) * 222, 28 + Math.cos(i * Math.PI * 4 / 5) * 222]);
+    pen.lines(star, { color: '#3A1060', width: 5, by: 1 });
+    pen.oval(0, 28, 222, 222, { color: '#3A1060', width: 5, by: 1 });
+    c.fillStyle = '#12061A';
+    c.font = '600 104px "Caveat", cursive';
+    c.textAlign = 'center';
+    [['b', -180], ['e', -122], ['l', -58], ['i', -22], ['e', 22], ['v', 60], ['e', 142]].forEach(([letter, x]) => {
+        c.strokeStyle = '#FFFBF1';         // світлий край, щоб читалось і на рукаві
+        c.lineWidth = 15;
+        c.lineJoin = 'round';
+        c.strokeText(letter, x, -16);
+        c.fillText(letter, x, -16);
+        c.strokeStyle = '#12061A';
+        c.lineWidth = 3;
+        c.strokeText(letter, x, -16);
+    });
+}
+
+// Кожен вигляд шматка малюємо раз. edge — смужка паперу по краю, як вирізане ножицями
+const drawnParts = new Map();
+function partPaper(i, { variant = 0, mouth = 'grin', eyes = 'alive', marked = false, edge = 0 } = {}) {
+    const key = [i, variant, i === 7 && mouth, PARTS[i].eye && eyes, marked, edge].join();
+    if (drawnParts.has(key)) return drawnParts.get(key);
+    const sheet = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = PART;
+        return [canvas, canvas.getContext('2d')];
+    };
+    const [art, a] = sheet(), [out, c] = sheet(), random = dice(310 + i * 7 + variant), { shape } = PARTS[i].art;
+    a.translate(PART / 2, PART / 2);
+    if (edge) {
+        a.fillStyle = PAPER;
+        a.beginPath();
+        shape.forEach(([x, y], k) => a[k ? 'lineTo' : 'moveTo'](x, y));
+        a.fill();
+    }
+    PARTS[i].art.draw(hand(a, random), a, random, { mouth, eyes, cut: Boolean(edge) });
+    if (edge) {
+        for (let k = 0; k < 20; k++) c.drawImage(art, Math.cos(k * Math.PI / 10) * edge, Math.sin(k * Math.PI / 10) * edge);
+        c.globalCompositeOperation = 'source-in';
+        c.fillStyle = '#FFFBF1';
+        c.fillRect(0, 0, PART, PART);
+        c.globalCompositeOperation = 'source-over';
+    }
+    c.drawImage(art, 0, 0);
+    if (marked) {
+        const [x, y, turn] = PARTS[i].goat;
+        c.globalCompositeOperation = 'source-atop';
+        c.translate(PART / 2, PART / 2);
+        c.rotate(-turn);
+        c.translate(-x, -y);
+        lines31(c);
+    }
+    drawnParts.set(key, out);
+    return out;
+}
+const flicker = () => Math.floor(performance.now() / 150) % VARIANTS;
+
+function putPart(c, picture, x, y, turn, size = 1, lifted = false) {
+    c.save();
+    c.shadowColor = 'rgba(30, 8, 24, .55)';
+    c.shadowBlur = lifted ? 22 : 8;
+    c.shadowOffsetY = lifted ? 14 : 3;
+    c.translate(x, y);
+    c.rotate(turn);
+    c.drawImage(picture, -PART / 2 * size, -PART / 2 * size, PART * size, PART * size);
+    c.restore();
+}
+
+// Її думки. dark — екран у цю мить темніє
+const CUT_THOUGHTS = [
+    { text: 'папір чогось теплий' },
+    { text: 'він сам рухається. я його таким не малювала' },
+    { text: 'ножиці ідуть туго' },
+    { text: 'рот відкриває, а звука нема' },
+    { text: 'він хоче вийти з листка' },
+    { text: 'це не червона ручка. ручка не тепла' },
+    { text: 'вже повільніше. втомився' },
+    { text: 'всьо. тепер в хаті тихо', dark: true },
+];
+const SET_THOUGHTS = [
+    { text: 'ці шматки важкі. папір такий не буває' },
+    { text: 'справжній сидить рядом і показує, куди класти', dark: true },
+    { text: 'треба скласти, поки мама спить' },
+    { text: 'ше теплий' },
+    { text: 'папа казав прибирать за собою. я прибираю', dark: true },
+    { text: 'мама кличе папу. він не отвітить' },
+    { text: 'вже схожий' },
+    { text: 'здраствуй, санта', dark: true },
+];
+// А ці весь час мелькають біля нього, поки вона ріже
+const WHISPERS = [
+    ['він живий', 'не тікай', 'дивиться на мене', 'пахне папою', 'стій рівно', 'тихо'],
+    ['не ворушись', 'ше трошки', 'він мене знає', 'не дивись так', 'це тільки малюнок', 'не страшно'],
+    ['вже майже', 'холодніє', 'руки липкі', 'мама не почує', 'спи', 'тихо тихо'],
+];
+
+export const giftPage = {
+    alive: true,
+    opens: { text: 'він холодний. а в руці зразу теплий' },
+    says: 'намальовано: з темряви хтось тримає відкриту коробку-серце, у ній лежить кинжал. на бірці написано: від санти',
+    paint: c => paintGift(c, hand, flicker()),
+};
+
+const LAYERS = [3, 4, 1, 2, 0, 5, 6, 7, 8];     // що під чим лежить
+const HEAD = [5, 6, 7, 8];
+// Що кожен розріз відділяє одне від одного. Перший шматок у списку везе на собі пунктир
+const JOINS = [[[5, 8], [6, 8]], [[5, 6]], [[5, 7], [6, 7]], [[0, 7]], [[0, 1]], [[0, 2]], [[0, 3], [0, 4]], [[3, 4]]];
+
+// Усе, що досі тримається одне за одне, починаючи з шматка start
+function heldBy(found, start) {
+    const held = new Set([start]);
+    for (let grew = true; grew;) {
+        grew = false;
+        JOINS.forEach((pairs, cut) => {
+            if (!found.has(cut)) for (const [a, b] of pairs) if (held.has(a) !== held.has(b)) grew = Boolean(held.add(a).add(b));
+        });
+    }
+    return held;
+}
+
+const LOW = [104, 112, 112, 92, 92, 62, 62, 76, 62];    // як далеко шматок тягнеться донизу від свого центра
+const GROUND = 706;                                     // «підлога» аркуша відносно SANTA
+// Де найнижча точка шматків, якщо повернути їх усі разом на turn довкола pivot
+const bottomOf = (parts, pivot, turn) => Math.max(...[...parts].map(i => {
+    const [x, y] = PARTS[i].santa, flat = Math.abs(Math.sin(turn));
+    return pivot[1] + (x - pivot[0]) * Math.sin(turn) + (y - pivot[1]) * Math.cos(turn) + LOW[i] * (1 - flat) + 66 * flat;
+}));
+const near = (value, goal, step) => value + Math.sign(goal - value) * Math.min(Math.abs(goal - value), step);
+
+// Живе те, що тримається за ліве око, і рухається лише тим, що ще має. Є ноги — ходить, розрізані — кульгає. Нема ніг — падає
+// й повзе на руках. Нема й рук — лежить і смикається. Сама голова тільки дивиться. Торкнешся ножицями — завмирає
+function live(state) {
+    const now = performance.now(), passed = Math.min(now - (state.seenAt ?? now), 200) / 1000, { found } = state;
+    state.seenAt = now;
+    const alive = allCut(found) ? new Set() : heldBy(found, 5);
+    const body = alive.has(0), legs = alive.has(3), arms = [1, 2].filter(i => alive.has(i)), limps = legs && found.has(7);
+    const pivot = body ? [0, 430] : [0, 235];
+    state.at ??= { x: 0, y: 0, turn: 0, speed: 0, pivot };
+    const at = state.at;
+    if (at.pivot[1] !== pivot[1]) {
+        // Тулуб лишився позаду, тепер голова крутиться довкола себе. Перераховуємо, щоб вона не стрибнула
+        const gap = pivot[1] - at.pivot[1];
+        at.x -= Math.sin(at.turn) * gap;
+        at.y += Math.cos(at.turn) * gap - gap;
+        at.pivot = pivot;
+    }
+    state.fallen ??= new Map();
+    PARTS.forEach((_, i) => {
+        if (alive.has(i) || state.fallen.has(i)) return;
+        const pieces = heldBy(found, i), lands = at.turn + (pieces.has(3) ? 0 : (Math.random() - 0.5) * 1.1);
+        const piece = { x: at.x, y: at.y, turn: at.turn, speed: 0, lands, drift: (Math.random() - 0.5) * 34, pivot: at.pivot };
+        for (const k of pieces) state.fallen.set(k, piece);
+    });
+    for (const piece of new Set(state.fallen.values())) {
+        const pieces = [...state.fallen].filter(([, value]) => value === piece).map(([i]) => i);
+        piece.speed += 1500 * passed;
+        const rest = GROUND - bottomOf(pieces, piece.pivot, piece.turn);
+        if (piece.y + piece.speed * passed < rest) {
+            piece.y += piece.speed * passed;
+            piece.x += piece.drift * passed;
+            piece.turn = near(piece.turn, piece.lands, 1.6 * passed);
+        } else [piece.y, piece.speed] = [rest, 0];
+    }
+
+    const caught = now - (state.lookAt ?? -1e6) < 700, hurt = now - (state.hurtAt ?? -1e6) < 1500;
+    state.calm = clampTo((state.calm ?? 0) + (caught ? passed * 9 : -passed * 2.5), 0, 1);     // 1 — завмер
+    const free = 1 - state.calm;
+    state.beat = (state.beat ?? 0) + passed * free;
+    let pull = 0;                                       // наскільки зараз підтягується на руках
+    if (legs) {
+        at.turn = near(at.turn, 0, 2 * passed);
+        if (!state.until || (now > state.until && !caught)) {
+            state.walks = !state.walks;
+            state.until = now + (state.walks ? 2200 + Math.random() * 1600 : 1300 + Math.random() * 1400);
+            state.does = ['wave', 'bang', 'look'][Math.floor(Math.random() * 3)];
+            state.to = { x: -110 + Math.random() * 270, y: -30 + Math.random() * 40 };
+        }
+        const dx = state.to.x - at.x, dy = state.to.y - at.y, far = Math.hypot(dx, dy);
+        if (state.walks && !caught && far > 2) {
+            // Кульгаючи, одну ногу підтягує
+            const go = Math.min(far, passed * (limps ? 30 + 44 * Math.max(Math.sin(state.step ?? 0), 0) : 88));
+            at.x += dx / far * go;
+            at.y += dy / far * go;
+            state.step = (state.step ?? 0) + (limps ? passed * 5 : go * 0.11);
+        } else if (state.walks && !caught) state.until = 0;
+    } else {
+        state.walks = false;
+        // Падає в той бік, де більше місця
+        if (alive.size) state.side ??= at.x < 25 ? 1 : -1;
+        const side = state.side ?? 1, wriggle = Math.sin(state.beat * 13) * Math.max(Math.sin(state.beat * 1.7) - 0.55, 0);
+        const lean = side * (!body ? 0.95 : arms.length ? 1.05 : 1.42);
+        at.turn = near(at.turn, lean, 2.6 * passed) + wriggle * (body ? 0.05 : 0.03);
+        const rest = GROUND - (alive.size ? bottomOf(alive, pivot, at.turn) : 0);
+        at.speed += 1500 * passed;
+        if (at.y + at.speed * passed < rest) at.y += at.speed * passed;
+        else [at.y, at.speed] = [near(at.y, rest, 500 * passed), 0];
+        if (body) {
+            // Повзе ривками до краю листка, а далі нема куди
+            pull = arms.length ? Math.max(Math.sin(state.beat * 2.6), 0) : 0;
+            const edge = side > 0 ? -30 : 82;
+            const wants = arms.length ? edge : side > 0 ? Math.min(at.x, edge) : Math.max(at.x, edge);
+            at.x = near(at.x, wants, passed * (Math.abs(at.x - edge) > 90 && side * (at.x - edge) > 0 ? 160 : 12 + 40 * pull * free));
+        } else at.x = near(at.x, clampTo(at.x, -190, 200), 200 * passed);
+    }
+    const stride = legs ? Math.sin(state.step ?? 0) * free : 0, stands = legs && !state.walks;
+    const shake = alive.size && (caught || hurt) ? 2.6 : 0;
+    const face = [SANTA[0] + at.x, SANTA[1] + at.y + 205];
+    const look = now - (state.lookAt ?? -1e6) < 1200
+        ? { x: clampTo((state.look.x - face[0]) / 130, -1, 1), y: clampTo((state.look.y - face[1]) / 150, -1, 1) }
+        : state.walks ? { x: Math.sign(state.to.x - at.x) * 0.9, y: 0 } : { x: 0, y: 0 };
+    const gestures = !stands ? (legs ? [stride * 0.6, -stride * 0.6] : [2.5 - 0.9 * pull, -2.5 + 0.9 * pull])
+        : state.does === 'bang' ? [2.5 + Math.sin(state.beat * 15) * 0.35, -2.5 + Math.sin(state.beat * 15) * 0.35]
+        : state.does === 'wave' ? [Math.sin(state.beat * 2) * 0.1, -2.3 + Math.sin(state.beat * 11) * 0.45] : [0.1, -0.1];
+    return {
+        alive,
+        hop: -Math.abs(stride) * (limps ? 3 + 9 * (stride > 0) : 8),
+        tilt: (stands ? Math.sin(state.beat * 1.9) * 0.16 : legs ? stride * (limps ? 0.2 : 0.12) : Math.sin(state.beat * 2.6) * 0.09) * free,
+        legTurn: stride * (limps ? 0.24 : 0.42),
+        armTurn: gestures.map(turn => turn * (stands || !legs ? free : 1)),
+        shake: () => (Math.random() - 0.5) * 2 * shake,
+        look: { ...look, shut: (hurt && now - state.hurtAt < 260) || now % 2900 < 130 },
+        mouth: hurt || pull > 0.4 || (state.does === 'bang' && stands) || (caught && Math.floor(now / 260) % 2) ? 'scream' : 'grin',
+    };
+}
+
+export const cutPage = {
+    rips: true,                 // кожен розріз чути
+    alive: true,
+    whispers: ({ found }) => {
+        const done = CUTS.filter((_, i) => found.has(i)).length;
+        return done === CUTS.length ? null : WHISPERS[done < 3 ? 0 : done < 6 ? 1 : 2];
+    },
+    // Палець провели від from до to. Повертає, чи щось змінилось. Малюнок не міняється між шматочками, тому рахуємо їх
+    swipe(state, from, to) {
+        state.cutting ??= CUTS.map(() => new Set());
+        state.look = to;
+        state.lookAt = performance.now();
+        const steps = Math.max(Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 8), 1);
+        let changed = false;
+        for (let k = 0; k <= steps; k++) {
+            const x = from.x + (to.x - from.x) * k / steps, y = from.y + (to.y - from.y) * k / steps;
+            (state.lineAt ?? CUTS).forEach(([[x1, y1], [x2, y2]], line) => {        // пунктир ходить і падає разом із ним
+                const long = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / long, uy = (y2 - y1) / long;
+                const along = (x - x1) * ux + (y - y1) * uy, off = Math.abs((x - x1) * uy - (y - y1) * ux);
+                const tick = Math.floor(along / long * TICKS);
+                if (off > 30 || tick < 0 || tick >= TICKS || state.found.has(line) || state.cutting[line].has(tick)) return;
+                state.cutting[line].add(tick);
+                changed = true;
+                if (state.cutting[line].size < TICKS - 2) return;
+                state.thought = CUT_THOUGHTS[CUTS.filter((_, i) => state.found.has(i)).length];
+                state.hurtAt = performance.now();
+                state.found.add(line);
+            });
+        }
+        return changed;
+    },
+    tell: ({ found }) => allCut(found) ? 'він розпався' : `розрізано ${CUTS.filter((_, i) => found.has(i)).length} з ${CUTS.length}`,
+    paint(c, random, state) {
+        const { found, cutting } = state;
+        const variant = flicker(), dead = allCut(found), now = live(state), trembling = dice(77 + variant), scribble = hand(c, trembling);
+        hand(c, random).say(dead ? 'всьо' : 'ріжу фейкового', 352, 78, 50, RED);
+        const [sx, sy] = SANTA, neck = [sx, sy + 318], base = c.getTransform().inverse();
+        // Стати туди, де зараз стоїть чи лежить шматок i
+        const stand = i => {
+            const { x, y, turn, pivot: [px, py] } = now.alive.has(i) ? state.at : state.fallen.get(i);
+            c.translate(x + sx + px, y + sy + py);
+            c.rotate(turn);
+            c.translate(-sx - px, -sy - py);
+            if (!now.alive.has(i)) return;
+            c.translate(now.shake(), now.shake() + now.hop);
+            if (!HEAD.includes(i)) return;
+            c.translate(...neck);
+            c.rotate(now.tilt);
+            c.translate(-neck[0], -neck[1]);
+        };
+        const part = i => {
+            const { santa: [x, y, turn], away, eye } = PARTS[i], alive = now.alive.has(i);
+            let dx = 0, dy = 0;
+            for (const [cut, u, v] of away) if (found.has(cut)) [dx, dy] = [dx + u, dy + v];
+            c.save();
+            stand(i);
+            c.translate(sx + x + dx, sy + y + dy);
+            c.rotate(turn + (alive ? 0 : i % 2 ? 0.09 : -0.07));
+            const swing = !alive ? 0 : i === 3 ? now.legTurn : i === 4 ? -now.legTurn : i === 1 || i === 2 ? now.armTurn[i - 1] : 0;
+            if (swing) {
+                c.translate(0, -84);        // від плеча чи стегна
+                c.rotate(swing);
+                c.translate(0, 84);
+            }
+            c.drawImage(partPaper(i, { variant, mouth: dead ? 'scream' : now.mouth, eyes: alive ? 'alive' : 'dead' }), -PART / 2, -PART / 2);
+            if (eye && alive) pupil(scribble, eye, now.look);
+            c.restore();
+        };
+        for (const i of LAYERS) if (!now.alive.has(i)) part(i);
+        for (const i of LAYERS) if (now.alive.has(i)) part(i);
+        state.lineAt = CUTS.map((line, cut) => {
+            const [[owner, other]] = JOINS[cut];
+            if (found.has(cut)) {
+                for (const i of [owner, other]) {
+                    c.save();
+                    stand(i);
+                    rip(scribble, trembling, line);
+                    c.restore();
+                }
+                return line;
+            }
+            const [[x1, y1], [x2, y2]] = line, spot = t => [x1 + (x2 - x1) * t / TICKS, y1 + (y2 - y1) * t / TICKS];
+            c.save();
+            stand(owner);
+            for (let k = 0; k < TICKS; k++) {
+                const cut31 = cutting?.[cut].has(k), dash = [spot(k + (cut31 ? 0 : 0.2)), spot(k + (cut31 ? 1 : 0.75))];
+                scribble.lines(dash, { color: PAPER, width: 13, twice: false, by: 0.6 });
+                scribble.lines(dash, { color: cut31 ? RED : COAL, width: cut31 ? 8 : 6, twice: false, by: 1 });
+            }
+            const place = base.multiply(c.getTransform());
+            c.restore();
+            return line.map(([x, y]) => {
+                const point = place.transformPoint({ x, y });
+                return [point.x, point.y];
+            });
+        });
+    },
+};
+
+export const gatherPage = {
+    input: true,
+    alive: true,
+    length: 7,
+    // Шматок беруть і тягнуть. Поставлений на місце більше не рухається
+    swipe(state, from, to) {
+        if (!allCut(state.found) || allSet(state.found)) return false;
+        state.places ??= new Map(LOOSE.map(i => [i, PARTS[i].pile]));
+        state.order ??= [...LOOSE];
+        if (state.held === undefined) {
+            const near = i => Math.hypot(state.places.get(i)[0] - from.x, state.places.get(i)[1] - from.y);
+            state.held = state.order.filter(i => !state.found.has(SET + i) && near(i) < 88).sort((a, b) => near(a) - near(b))[0] ?? null;
+            if (state.held !== null) state.order = [...state.order.filter(i => i !== state.held), state.held];
+        }
+        if (state.held === null) return false;
+        const [x, y] = state.places.get(state.held);
+        state.places.set(state.held, [clampTo(x + to.x - from.x, 60, 660), clampTo(y + to.y - from.y, 120, 860)]);
+        return true;
+    },
+    drop(state) {
+        const i = state.held;
+        state.held = undefined;
+        if (i === undefined || i === null) return false;
+        const [x, y] = state.places.get(i), [u, v] = PARTS[i].goat;
+        if (Math.hypot(x - GOAT[0] - u * GOAT_SIZE, y - GOAT[1] - v * GOAT_SIZE) < 62) {
+            state.thought = SET_THOUGHTS[LOOSE.filter(k => state.found.has(SET + k)).length];
+            state.found.add(SET + i);
+        }
+        return true;
+    },
+    ready: ({ found }) => allSet(found),
+    tell: ({ found }) => allSet(found) ? 'справжній склався, на ньому слово' : `на місці ${LOOSE.filter(i => found.has(SET + i)).length} з ${LOOSE.length}`,
+    paint(c, random, { found, places, order, held, typed, writing, miss, right }) {
+        const pen = hand(c, random), letters = lettersOf(typed, gatherPage.length);
+        if (!allCut(found)) {
+            pen.say('він ше дихає', 352, 400, 56, RED);
+            return;
+        }
+        const whole = allSet(found), variant = flicker();
+        pen.say(whole ? 'от він, справжній' : 'складаю справжнього', 352, 92, 48, RED);
+        const place = i => [GOAT[0] + PARTS[i].goat[0] * GOAT_SIZE, GOAT[1] + PARTS[i].goat[1] * GOAT_SIZE, PARTS[i].goat[2], GOAT_SIZE];
+        // Куди ставити, ледь видно
+        for (const i of LOOSE) {
+            if (found.has(SET + i)) continue;
+            c.globalAlpha = 0.2;
+            const [x, y, turn, size] = place(i);
+            c.save();
+            c.translate(x, y);
+            c.rotate(turn);
+            c.drawImage(ghost(i), -PART / 2 * size, -PART / 2 * size, PART * size, PART * size);
+            c.restore();
+            c.globalAlpha = 1;
+        }
+        for (const i of LOOSE) if (found.has(SET + i)) putPart(c, partPaper(i, { ...CUT_OUT, variant, marked: whole, ...(whole && { eyes: 'awake', mouth: 'grin' }) }), ...place(i));       // слово видно лише на цілому
+        for (const i of order ?? LOOSE) {
+            if (found.has(SET + i)) continue;
+            putPart(c, partPaper(i, { ...CUT_OUT, variant }), ...(places?.get(i) ?? PARTS[i].pile), PARTS[i].goat[2], GOAT_SIZE, i === held);
+        }
+        if (!whole) return;
+        // Склався — і дивиться
+        for (const i of [5, 6]) {
+            const [x, y] = place(i), beat = performance.now() % 3700;
+            c.save();
+            c.translate(x, y);
+            c.scale(GOAT_SIZE, GOAT_SIZE);
+            pupil(hand(c, dice(5 + variant)), PARTS[i].eye, { red: true, shut: beat < 140 });
+            c.restore();
+        }
+        for (let i = 0; i < gatherPage.length; i++) {
+            const x = 86 + i * 88, next = writing && i === letters.length;       // сюди ляже наступна буква
+            pen.curve([[x - 30, 786], [x + 30, 784]], { color: next ? RED : PEN, width: next ? 9 : 4, by: 1.5 });
+            if (letters[i]) pen.say(letters[i], x, 772, 84, RED);
+        }
+        if (right) {
+            pen.say(`tsakh{${letters}}`, 352, 858, 60, RED);
+            pen.oval(352, 840, 226, 38, { color: RED, width: 5, by: 4 }, 2.1);
+        } else if (miss) pen.say(miss.word, 352, 858, 50, RED, -0.03);
+    },
+};
+const CUT_OUT = { mouth: 'scream', eyes: 'dead', edge: 6 };
+const clampTo = (value, low, high) => Math.min(Math.max(value, low), high);
+
+// Силует шматка: туди його й ставлять
+const ghosts = new Map();
+function ghost(i) {
+    if (ghosts.has(i)) return ghosts.get(i);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = PART;
+    const c = canvas.getContext('2d');
+    c.drawImage(partPaper(i, CUT_OUT), 0, 0);
+    c.globalCompositeOperation = 'source-in';
+    c.fillStyle = PEN;
+    c.fillRect(0, 0, PART, PART);
+    ghosts.set(i, canvas);
+    return canvas;
+}
+
 // Що було під пальцем: доказ або null. Рядок списку (high) ловить на всю ширину
 export const evidenceAt = (page, x, y) => page.evidence.find(spot => spot.high ? Math.abs(y - spot.y) < spot.high : Math.hypot(x - spot.x, y - spot.y) < spot.r) ?? null;
 
 const LOOKALIKE = { е: 'e', с: 'c', а: 'a', о: 'o', і: 'i', х: 'x', к: 'k', т: 't', м: 'm', ѕ: 's' };
 
 // Самі букви: без обгортки tsakh{…}, пробілів і розділових знаків. Українські двійники стають латинськими
-const lettersOf = (typed, length) => typed.toLowerCase().replace(/^\s*tsakh\{/, '').replace(/[а-яіѕ]/g, letter => LOOKALIKE[letter] ?? letter).replace(/[^\p{L}]/gu, '').slice(0, length);
+export const lettersOf = (typed, length) => typed.toLowerCase().replace(/^\s*tsakh\{/, '').replace(/[а-яіѕ]/g, letter => LOOKALIKE[letter] ?? letter).replace(/[^\p{L}]/gu, '').slice(0, length);
 
 export const isFull = (typed, length) => lettersOf(typed, length).length === length;
 
