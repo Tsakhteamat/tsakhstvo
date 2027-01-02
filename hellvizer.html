@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<!-- цахство — сторінка Hellvizer: альфа, скріни й завантаження -->
+<!-- цахство — сторінка Hellvizer: альфа, живе демо з підказками й завантаження -->
 <html lang="uk">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>цахство — hellvizer</title>
-    <meta name="description" content="Піксельний візуалізатор музики для Windows: альфа, скріни й завантаження.">
+    <meta name="description" content="Піксельний візуалізатор музики для Windows: альфа, живе демо й завантаження.">
     <!-- Прев'ю посилання в телеграмі, діскорді тощо. Адреси тут мають бути повні -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="tsakhstvo">
     <meta property="og:title" content="tsakhstvo — hellvizer">
-    <meta property="og:description" content="Піксельний візуалізатор музики для Windows: альфа, скріни й завантаження.">
+    <meta property="og:description" content="Піксельний візуалізатор музики для Windows: альфа, живе демо й завантаження.">
     <meta property="og:url" content="https://tsakhstvo.xyz/hellvizer">
     <meta property="og:image" content="https://tsakhstvo.xyz/images/preview.jpg">
     <meta property="og:image:width" content="1200">
@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="css/hellvizer.css">
     <script src="js/app.js" defer></script>
     <script src="js/hellvizer.js" defer></script>
+    <script src="js/hellvizer-demo.js" defer></script>
 </head>
 
 <body>
@@ -50,65 +51,33 @@
                     <svg class="title-art" viewBox="0 0 184 28" role="img" aria-label="hellvizer"><use href="images/projects/titles.svg#hellvizer"/></svg>
                 </h1>
                 <p class="viz-lead" data-text="lead">Піксельний візуалізатор музики для Windows. Живе поверх робочого столу й рухається під усе, що грає на компі.</p>
-                <a class="contact viz-download" href="https://github.com/Tsakhteamat/hellvizer/releases/download/v0.3.0-alpha.3/Hellvizer_0.3.0-alpha.3_x64-setup.exe" id="download" data-text="download">завантажити альфу</a>
-                <p class="viz-size" id="size">версія 0.3.0-alpha.3, 3,7 МБ</p>
+                <a class="contact viz-download" href="https://github.com/Tsakhteamat/hellvizer/releases/download/v0.3.0-alpha.5/Hellvizer_0.3.0-alpha.5_x64-setup.exe" id="download" data-text="download">завантажити альфу</a>
+                <p class="viz-size" id="size">версія 0.3.0-alpha.5, 3,7 МБ</p>
                 <p class="viz-warning" data-text="warning">Програма ще без цифрового підпису, тому Windows спершу її зупинить. У вікні, що з'явиться, натисни «Докладніше», потім «Виконати».</p>
             </div>
-            <img class="viz viz-canvas" src="images/projects/viz-canvas.webp" width="1020" height="1020" alt="Форма «Полотно», тема Neon, бари" data-alt="canvas">
+            <!-- Поверх скріна стає живе демо (js/hellvizer-demo.js) -->
+            <div class="viz-live">
+                <img class="viz viz-canvas" id="demo-shot" src="images/projects/viz-canvas.webp" width="1020" height="1020" alt="Форма «Полотно», тема Blood, бари" data-alt="canvas">
+                <svg class="viz-loading" id="demo-loading" viewBox="0 0 48 48" aria-hidden="true" hidden><circle cx="24" cy="24" r="20"/></svg>
+            </div>
+
+            <p class="viz-links">
+                <a href="/projects#hellvizer" data-text="story">як він з'явився</a>
+                <a href="https://github.com/Tsakhteamat/hellvizer" target="_blank" rel="noopener" data-text="code">код на GitHub</a>
+                <a href="https://github.com/Tsakhteamat/hellvizer/releases" target="_blank" rel="noopener" data-text="releases">усі версії</a>
+            </p>
         </section>
-
-        <section class="viz-part" data-part="forms">
-            <div class="viz-text">
-                <h2 data-text="formsTitle">три форми</h2>
-                <p data-text="forms">Панель, полотно або крила. Наведи мишку, і зверху виїдуть кнопки: міні-бар, вікно й весь екран. У міні-барі трек перемотується прямо по візуалу.</p>
-            </div>
-            <div class="viz-shots">
-                <img class="viz viz-panel" src="images/projects/viz-panel.webp" width="1280" height="384" alt="Форма «Панель», тема «Обої», бари" data-alt="panel" loading="lazy">
-                <img class="viz viz-wings" src="images/projects/viz-wings.webp" width="660" height="1144" alt="Форма «Крила», тема Mono, бари" data-alt="wings" loading="lazy">
-                <img class="viz viz-mini" src="images/projects/viz-mini.webp" width="1100" height="108" alt="Міні-бар, тема Acid" data-alt="mini" loading="lazy">
-            </div>
-        </section>
-
-        <section class="viz-part" data-part="visuals">
-            <div class="viz-text">
-                <h2 data-text="visualsTitle">бари, хвиля, жар</h2>
-                <p data-text="visuals">Три візуали на вибір. Бари стрибають, хвиля малює сам звук, а в жарі знизу летять іскри.</p>
-            </div>
-            <div class="viz-shots">
-                <img class="viz viz-canvas-heat" src="images/projects/viz-canvas-heat.webp" width="1020" height="1020" alt="Форма «Полотно», тема «Обої», жар" data-alt="canvas-heat" loading="lazy">
-                <img class="viz viz-wings-settings" src="images/projects/viz-wings-settings.webp" width="1296" height="1144" alt="«Крила» з відкритими налаштуваннями вигляду, хвиля" data-alt="wings-settings" loading="lazy">
-            </div>
-        </section>
-
-        <section class="viz-part" data-part="themes">
-            <div class="viz-text">
-                <h2 data-text="themesTitle">свої теми</h2>
-                <p data-text="themes">Бери готову тему або збери свою в редакторі. Скін — це один файл, його легко скинути другові.</p>
-            </div>
-            <div class="viz-shots">
-                <img class="viz viz-settings" src="images/projects/viz-settings.webp" width="1280" height="1280" alt="«Панель» з налаштуваннями: візуали, скіни й форми" data-alt="settings" loading="lazy">
-            </div>
-        </section>
-
-        <section class="viz-part viz-last">
-            <div class="viz-text">
-                <h2 data-text="musicTitle">музика звідки завгодно</h2>
-                <p data-text="music">Керує Spotify, браузером та іншими плеєрами. Є і власний плеєр для папок з музикою. Хрестик лише ховає програму в трей, тож візуал працює далі.</p>
-            </div>
-            <div class="viz-text">
-                <h2 data-text="honestTitle">це ще альфа</h2>
-                <p data-text="honest">Удари ловить маленька нейромережа. Найкраще вона чує брейкор, на інших жанрах може помилятись. Інтерфейс поки лише українською, а перевірено все на одному комп'ютері з одним монітором.
-
-Коли вийде нова версія, програма скаже сама, але поставить її тільки після твого натискання.</p>
-            </div>
-        </section>
-
-        <p class="viz-links">
-            <a href="/projects#hellvizer" data-text="story">як він з'явився</a>
-            <a href="https://github.com/Tsakhteamat/hellvizer" target="_blank" rel="noopener" data-text="code">код на GitHub</a>
-            <a href="https://github.com/Tsakhteamat/hellvizer/releases" target="_blank" rel="noopener" data-text="releases">усі версії</a>
-        </p>
     </main>
+
+    <!-- Підказки до демо: тримаються під віджетом і їдуть за ним. Тексти в data/hellvizer.json -->
+    <div class="tips" id="tips" role="group" hidden>
+        <button class="tips-arrow" id="tip-prev" type="button"><svg viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12H3M12 3 3 12l9 9"/></svg></button>
+        <div class="tips-middle">
+            <p id="tip" aria-live="polite"></p>
+            <div class="tips-bars" id="tip-bars" aria-hidden="true"></div>
+        </div>
+        <button class="tips-arrow tips-next" id="tip-next" type="button"><svg viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12H3M12 3 3 12l9 9"/></svg></button>
+    </div>
 
     <!-- Підлога: як на контактах -->
     <footer class="floor">

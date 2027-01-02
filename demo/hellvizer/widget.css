@@ -1,0 +1,332 @@
+/* The widget. Colors and the title font come from the theme as variables (theme.js), corners, frame and
+   glow are painted by shell.js. Only the visual is pixelated, the interface is not. */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); --soft: cubic-bezier(.3, .7, .2, 1); }
+body { font: 14px/1.3 Bahnschrift, 'Segoe UI Variable', 'Segoe UI', sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+input { font: inherit; color: inherit; background: none; border: 0; }
+svg { display: block; fill: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+#w { position: absolute; cursor: default; }
+#w.anim { transition: left .24s var(--ease), top .24s var(--ease), width .24s var(--ease), height .24s var(--ease), --top .34s var(--soft), --l .24s var(--ease), --r .24s var(--ease); }
+#body { position: absolute; inset: 0; overflow: hidden; background: var(--bg); display: grid; }
+#frame { position: absolute; inset: 0; pointer-events: none; }
+#frame svg { position: absolute; inset: 0; overflow: visible; }
+#grip { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; cursor: nwse-resize; color: var(--sub); touch-action: none;
+  transform: translate(calc(-1 * var(--grip-in, 0px)), calc(-1 * var(--grip-in, 0px))); }
+#grip::after { content: ''; position: absolute; right: 6px; bottom: 6px; width: 10px; height: 10px;
+  background: linear-gradient(135deg, transparent 50%, currentColor 50%); }
+#grip:hover { color: var(--text); }
+
+/* ---------- nobody touches the widget: only the track, its buttons and the visual stay ---------- */
+#body > *, #grip { transition: opacity .22s; }
+.quiet :is(#top, #progress, #tabs, #grip) { opacity: 0; transition: opacity .7s; }
+.quiet[data-format="full"], .quiet[data-format="full"] * { cursor: none; }
+/* or only the visual, over the whole widget */
+#rest { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); opacity: 0; pointer-events: none; }
+.quiet[data-rest="clean"] #body > * { opacity: 0; transition: opacity .7s; }
+.quiet[data-rest="clean"] #body > #rest { opacity: 1; }
+
+/* ---------- shared parts ---------- */
+.gap { flex: 1; }
+.word { color: var(--sub); white-space: nowrap; }
+.word:hover, .word[aria-expanded="true"] { color: var(--text); }
+.word[aria-expanded="true"] { font-weight: 700; }
+
+.round { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; color: var(--sub); flex: none;
+  transition: transform .4s var(--soft), background .12s, color .12s; }
+.round svg { width: 16px; height: 16px; }
+.round:active { transform: scale(.88); }
+#close:hover { color: #fff; background: #c42b1c; }
+.line { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The buttons of the window. They have no place of their own while nobody touches the widget: the row slides in
+   from above and --top, the room for it, grows with it. Registered, so that the room itself can move */
+@property --top { syntax: '<length>'; inherits: true; initial-value: 36px; }
+#w { --row: 36px; --top: var(--row); transition: --top .34s var(--soft), --l .24s var(--ease), --r .24s var(--ease); }
+#w.quiet { --top: 14px; }
+#top { display: flex; align-items: center; justify-content: flex-end; gap: 1px; height: var(--row); padding: 0 7px 0 0; align-self: start;
+  transition: transform .34s var(--soft), opacity .22s; }
+#w:not([data-format="mini"]).quiet #top { transform: translateY(-100%); transition: transform .34s var(--soft), opacity .3s; }
+.win:hover { color: var(--text); background: var(--veil); }
+.win[aria-pressed="true"] { color: var(--accent); }
+[data-layout="mini"] .win { display: none; }
+
+/* only there when a newer version is out, or when there is something to read about this one: at the left end of
+   the row, and in the panel, where the track is in that corner, next to the names of the pages */
+:is(#update, #news) { color: var(--accent); }
+#w:not([data-layout="panel"][data-format="widget"]) :is(#update, #news) { position: absolute; left: var(--edge); top: 0; height: var(--row); font-size: 13px; }
+:is(#update, #news):hover { color: var(--text) !important; }
+
+.ic.grow { display: none; color: var(--sub); }
+.ic.grow:hover { color: var(--text); }
+[data-format="full"] #grip { display: none; }
+
+#w { --edge: 18px; }
+/* on the whole screen everything is larger */
+[data-format="full"] #top { padding-right: 36px; gap: 5px; }
+[data-format="full"] .round { width: 34px; height: 34px; border-radius: 11px; }
+[data-format="full"] .round svg { width: 19px; height: 19px; }
+
+#cover { background: var(--dim) center/cover no-repeat; overflow: hidden; border-radius: var(--cover-r, 5px); transition: opacity .22s, border-radius .4s; }
+#cover canvas { width: 100%; height: 100%; image-rendering: pixelated; background: var(--solid); }
+#cover[data-image] canvas { display: none; }
+
+#names { min-width: 0; }
+/* the height is fixed: another font of the theme must not push the artist down */
+#title { height: 1.3em; font: 700 18px/1.3 var(--title-font); font-stretch: 88%; opacity: var(--title-alpha, 1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#artist { color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.3em; }
+
+#transport { display: flex; align-items: center; gap: 6px; }
+.ic { width: 32px; height: 32px; display: grid; place-items: center; color: var(--text); flex: none; position: relative; }
+.ic svg { width: 18px; height: 18px; transition: scale .16s; }
+.ic:active svg { scale: .86; }
+.ic:hover { color: var(--accent); }
+.ic.play { width: 44px; height: 44px; }
+.ic.play svg { width: 30px; height: 30px; }
+/* the two halves of the triangle move apart into the bars of the pause */
+.play path { d: path('M6 3.5L13.6 7.8L13.6 16.2L6 20.5ZM13.5 7.75L21 12L21 12L13.5 16.25Z'); transition: d .34s var(--soft); }
+.playing .play path { d: path('M6 4L10.5 4L10.5 20L6 20ZM13.5 4L18 4L18 20L13.5 20Z'); }
+[data-act="shuffle"], [data-act="repeat"] { color: var(--sub); }
+:is([data-act="shuffle"], [data-act="repeat"]):hover { color: var(--text); }
+:is([data-act="shuffle"], [data-act="repeat"])[aria-pressed="true"] { color: var(--accent); }
+:is([data-act="shuffle"], [data-act="repeat"])::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 14px; height: 3px; margin-left: -7px;
+  background: var(--accent); transform: scaleX(0); transition: transform .22s var(--soft); }
+[aria-pressed="true"]::after { transform: none !important; }
+[data-act="repeat"].one::before { content: '1'; position: absolute; right: -1px; top: 4px; font-size: 13px; font-weight: 700; line-height: 1; }
+/* another player that does not let others change its shuffle or repeat; the place stays, so nothing moves */
+.unavailable { visibility: hidden; }
+
+#viz { width: 100%; height: 100%; min-width: 0; min-height: 0; }
+
+#progress { position: relative; height: 16px; cursor: pointer; touch-action: none; }
+#progress::before, #progress i { content: ''; position: absolute; left: 0; top: 7px; height: 3px; width: 100%; background: var(--dim); }
+#progress i { background: var(--accent); width: 0; }
+#progress:hover::before, #progress:hover i { height: 7px; top: 5px; }
+#aim, #handle, .cur, .end { display: none; }
+
+#tabs { display: flex; align-items: center; gap: 20px; font-size: 15px; }
+#tabs .word { height: 34px; }
+/* the note and the gear stand as a pair; the note itself, not the edge of its button, is in line with the cover */
+.sign { width: 28px; display: grid; place-items: center; flex: none; }
+.sign svg { width: 20px; height: 20px; transition: rotate .4s var(--soft); }
+.sign[data-page="music"] { margin-left: -6px; }
+.sign[data-page="settings"] { margin-left: -10px; }
+.sign[data-page="settings"][aria-expanded="true"] svg { rotate: 90deg; }
+
+/* the speaker; under the mouse a short slider takes the place of the time, so nothing moves */
+#volume { display: flex; align-items: center; gap: 4px; flex: none; }
+#speaker { width: 28px; height: 32px; display: grid; place-items: center; color: var(--sub); flex: none; }
+#speaker:hover { color: var(--text); }
+#speaker svg { width: 19px; height: 19px; transition: scale .16s; }
+#speaker:active svg { scale: .86; }
+#level { display: grid; align-items: center; min-width: 80px; }
+#level > * { grid-area: 1 / 1; }
+#time { font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; pointer-events: none; transition: opacity .25s; }
+#slider { display: flex; opacity: 0; clip-path: inset(0 100% 0 0); transition: clip-path .36s var(--soft), opacity .2s; }
+#volume:is(:hover, .show, :has(:active), :has(:focus-visible)):not(.none) #slider { opacity: 1; clip-path: inset(0); }
+#volume:is(:hover, .show, :has(:active), :has(:focus-visible)):not(.none) #time { opacity: 0; }
+#volume.none :is(#speaker, #slider) { visibility: hidden; }
+#slider input { appearance: none; width: 0; min-width: 100%; height: 28px; cursor: pointer;
+  background: linear-gradient(var(--text), var(--text)) 0 50% / var(--fill, 0%) 3px no-repeat, linear-gradient(var(--dim), var(--dim)) 0 50% / 100% 3px no-repeat; }
+#slider input::-webkit-slider-thumb { appearance: none; width: 6px; height: 16px; background: var(--text); border-radius: 2px; }
+
+#w:not(.track) :is(#progress, #time) { visibility: hidden; }
+
+/* ---------- pages ---------- */
+#page { min-height: 0; overflow: hidden; }
+#w:not([data-open]) #page { visibility: hidden; transition: visibility 0s .24s; }
+#w:not([data-shown="music"], [data-layout="wings"], [data-layout="stage"]) #music, #w:not([data-shown="settings"], [data-layout="wings"], [data-layout="stage"]) #settings { display: none; }
+
+/* ---------- PANEL ----------
+   --closed-h is the height of the closed widget: an opened page does not stretch the part above it */
+[data-layout="panel"] #body { padding: 0; column-gap: 18px;
+  grid-template: ". . viz" 14px "cover names viz" 46px "cover transport viz" calc(var(--closed-h) - 118px)
+                 "progress progress progress" 16px "tabs tabs tabs" 42px "page page page" minmax(0, 1fr)
+                 / min(var(--closed-h) - 62px, 100% - 414px) minmax(212px, 262px) minmax(0, 1fr); }
+/* the row is as wide as the visual, so only the visual makes room for it */
+[data-layout="panel"] #top { grid-area: 1 / 3; z-index: 1; }
+[data-layout="panel"] #cover { grid-area: cover; margin: 4px 0 4px 18px; }
+[data-layout="panel"] #cover { height: auto; aspect-ratio: 1; align-self: start; }
+[data-layout="panel"] #names { grid-area: names; padding-top: 2px; }
+[data-layout="panel"] #transport { grid-area: transport; align-self: end; margin: 0 0 4px -7px; }
+[data-layout="panel"] #viz { grid-area: viz; margin: calc(var(--top) + 4px) 18px 4px 0; width: calc(100% - 18px); height: calc(100% - var(--top) - 8px); }
+[data-layout="panel"] #progress { grid-area: progress; }
+[data-layout="panel"] #tabs { grid-area: tabs; padding: 0 32px 4px 18px; }
+[data-layout="panel"] #page { grid-area: page; padding: 12px 18px 16px; }
+
+/* ---------- CANVAS ----------
+   The visual is the widget; a page lies over it. The name grows with the width and may take two lines:
+   their place is always kept, so the visual does not jump from track to track */
+[data-layout="canvas"] { container-type: inline-size; }
+#w[data-layout="canvas"] { --cov: 72px; --foot: 54px; --edge: 20px; }
+[data-layout="canvas"] #body {
+  grid-template: "top top top" var(--top) "cover names names" clamp(104px, 13.7cqw + 34px, 176px) "viz viz viz" minmax(0, 1fr)
+                 "progress progress progress" 16px "transport transport tabs" var(--foot) / calc(var(--edge) + var(--cov) + 16px) 88px minmax(0, 1fr); }
+[data-layout="canvas"] #top { grid-area: top; }
+[data-layout="canvas"] :is(#top, #cover, #names, #progress, #transport, #tabs) { z-index: 2; }
+[data-layout="canvas"] #body { isolation: isolate; } /* these stay under the resize corner */
+[data-layout="canvas"] #cover { grid-area: cover; width: var(--cov); height: var(--cov); margin: 6px 0 0 var(--edge); }
+[data-layout="canvas"] #names { grid-area: names; align-self: start; justify-self: start; max-width: 100%; padding: 6px 20px 0 0; cursor: pointer; }
+[data-layout="canvas"] #names:hover #title { color: var(--accent); }
+[data-layout="canvas"] #title { height: auto; max-height: none; white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: clamp(24px, 6.2cqw, 64px); font-stretch: 75%; line-height: 1.1; }
+[data-layout="canvas"] #artist { margin-top: 5px; font-size: 15px; }
+[data-layout="canvas"] #viz { grid-area: viz; }
+[data-layout="canvas"] #progress { grid-area: progress; margin: 0 calc(var(--edge) - 2px); }
+[data-layout="canvas"] #transport { grid-area: transport; height: 46px; padding-left: calc(var(--edge) - 11px); gap: 2px; }
+[data-layout="canvas"] #tabs { grid-area: tabs; height: 46px; padding-right: 34px; }
+[data-layout="canvas"] #tabs :is(.gap, #volume) { order: -1; } /* the empty part first: the row ends at the right edge */
+[data-layout="canvas"] #page { grid-area: 1 / 1 / -1 / -1; z-index: 1; padding: calc(var(--top) + 64px) var(--edge) calc(var(--foot) + 22px); background: var(--over); opacity: 0; transition: opacity .24s, visibility 0s .24s; }
+[data-layout="canvas"][data-open] #page { opacity: 1; transition: opacity .24s; }
+[data-layout="canvas"][data-open] #cover { width: 46px; height: 46px; }
+[data-layout="canvas"][data-open] #names { margin-left: calc(46px - var(--cov)); }
+[data-layout="canvas"][data-open] #title { font-size: 22px; -webkit-line-clamp: 1; }
+[data-layout="canvas"][data-open] #artist { margin-top: 0; }
+[data-layout="canvas"][data-open="settings"][data-sub="look"] #viz { visibility: hidden; }
+[data-layout="canvas"][data-open="settings"][data-sub="look"] #page { background: none; }
+
+/* ---------- WINGS ----------
+   A page slides out of each side. It is as wide as the wing from the start and is only uncovered, the
+   part between the wings stands still: its column is what is left of the growing widget */
+#w[data-layout="wings"] { --wing: 318px; --foot: 52px; }
+[data-layout="wings"] #body { --l: 0px; --r: 0px;
+  grid-template: "top top top top" var(--top) "music viz viz settings" minmax(60px, 1fr) "music cover names settings" 86px "music progress progress settings" 16px
+                 "music transport transport settings" 50px "music tabs tabs settings" var(--foot) / var(--l) calc(var(--edge) + 78px) minmax(0, 1fr) var(--r); }
+[data-layout="wings"][data-open~="music"] #body { --l: var(--wing); }
+[data-layout="wings"][data-open~="settings"] #body { --r: var(--wing); }
+[data-layout="wings"].anim #body { transition: grid-template-columns .24s var(--ease); }
+[data-layout="wings"] #top { grid-area: top; }
+[data-layout="wings"] #viz { grid-area: viz; margin: 0 var(--edge); width: calc(100% - 2 * var(--edge)); }
+[data-layout="wings"] #cover { grid-area: cover; width: 64px; height: 64px; margin: 14px 0 0 var(--edge); }
+[data-layout="wings"] #names { grid-area: names; align-self: center; padding: 6px var(--edge) 0 0; }
+[data-layout="wings"] #title { height: auto; white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 19px; font-stretch: 84%; line-height: 1.12; }
+[data-layout="wings"] #progress { grid-area: progress; margin: 0 var(--edge); }
+[data-layout="wings"] #transport { grid-area: transport; justify-content: space-between; gap: 0; padding: 0 calc(var(--edge) - 6px); }
+[data-layout="wings"] #tabs { grid-area: tabs; justify-content: space-between; gap: 0; height: 44px; padding: 4px max(30px, var(--edge)) 0 var(--edge); }
+[data-layout="wings"] #tabs .gap { display: none; }
+[data-layout="wings"] #tabs [data-page="settings"] { order: 1; }
+[data-layout="wings"] #page { display: contents; }
+[data-layout="wings"] :is(#music, #settings) { width: var(--wing); height: auto; min-height: 0; padding: 18px 18px 14px; background: var(--menu); visibility: hidden; transition: visibility 0s .24s; }
+[data-layout="wings"] #music { grid-area: music; justify-self: end; }
+[data-layout="wings"] #settings { grid-area: settings; }
+[data-layout="wings"][data-open~="music"] #music, [data-layout="wings"][data-open~="settings"] #settings { visibility: visible; transition: none; }
+
+/* ---------- STAGE ----------
+   The window and the whole screen, the same for every form of the widget. The visual is on top, under it one row:
+   the track, its buttons with the line, the rest. The pages come in from the sides, music left and settings right,
+   over the whole height; --l and --r, the room for them, are taken from everything else. data-bar says whether the
+   row still fits there (stage.js) */
+@property --l { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+#w[data-layout="stage"] { --edge: 24px; --cov: 76px; --gap: 16px; --line: 4px; --name: 21px; }
+#w[data-layout="stage"][data-open] { --cov: 60px; --gap: 14px; --name: 18px; }
+#w[data-layout="stage"][data-format="full"] { --edge: 48px; --row: 56px; --cov: 124px; --gap: 26px; --line: 6px; --name: 38px; }
+#w[data-layout="stage"][data-format="full"][data-open] { --cov: 88px; --gap: 20px; --name: 28px; }
+#w[data-layout="stage"][data-format="full"][data-open][data-bar~="stack"] { --cov: 64px; }
+#w[data-layout="stage"][data-bar~="stack"] { --cov: 48px; --gap: 12px; --name: 18px; }
+#w[data-layout="stage"][data-bar~="tight"] { --edge: 18px; }
+#w[data-layout="stage"][data-open~="music"] { --l: var(--paper); }
+#w[data-layout="stage"][data-open~="settings"] { --r: var(--paper); }
+[data-layout="stage"] #body { padding: 0 var(--r) 0 var(--l); grid-template: "top top top" var(--top) "viz viz viz" minmax(0, 1fr) "names transport tabs" 62px "names line tabs" 42px
+                 / minmax(0, 1fr) 36% minmax(0, 1fr); }
+[data-layout="stage"][data-format="full"] #body { grid-template-rows: var(--top) minmax(0, 1fr) 102px 70px; }
+[data-layout="stage"] #top { grid-area: top; margin-right: calc(-1 * var(--r)); z-index: 1; } /* the buttons of the window stay in its corner */
+[data-layout="stage"] #viz { grid-area: viz; }
+[data-layout="stage"] #rest { inset: 0; width: 100%; height: 100%; }
+[data-layout="stage"] #cover { grid-area: names; align-self: center; width: var(--cov); height: var(--cov); margin-left: var(--edge); }
+[data-layout="stage"] #names { grid-area: names; align-self: center; margin: 0 var(--gap) 0 calc(var(--edge) + var(--cov) + var(--gap)); }
+[data-layout="stage"] #title { height: auto; white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: var(--name); font-stretch: 80%; line-height: 1.12; }
+[data-layout="stage"] #artist { font-size: 15px; }
+[data-layout="stage"] #transport { grid-area: transport; align-self: end; justify-content: center; }
+/* the line with the time at its ends */
+[data-layout="stage"] #progress { grid-area: line; margin: 4px 50px 0; }
+[data-layout="stage"] #progress::before, [data-layout="stage"] #progress i { top: calc(8px - var(--line) / 2); height: var(--line); }
+[data-layout="stage"] #progress:hover::before, [data-layout="stage"] #progress:hover i { top: calc(6px - var(--line) / 2); height: calc(var(--line) + 4px); }
+[data-layout="stage"] :is(.cur, .end) { display: block; position: absolute; top: 50%; translate: 0 -50%; font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; pointer-events: none; }
+[data-layout="stage"] .cur { right: calc(100% + 10px); }
+[data-layout="stage"] .end { left: calc(100% + 10px); }
+[data-layout="stage"] #time { display: none; }
+[data-layout="stage"] #tabs { grid-area: tabs; align-self: center; justify-content: flex-end; gap: 14px; padding-right: var(--edge); }
+[data-layout="stage"] #tabs #volume { order: -1; }
+[data-layout="stage"] #tabs .gap { display: none; }
+[data-layout="stage"] #tabs .sign { margin: 0; }
+[data-layout="stage"] #level { min-width: 0; }
+[data-layout="stage"] #slider { width: 70px; opacity: 1; clip-path: none; }
+[data-layout="stage"][data-format="full"] #artist { font-size: 20px; }
+[data-layout="stage"][data-format="full"] #transport { gap: 12px; }
+[data-layout="stage"][data-format="full"] #transport .ic { width: 50px; height: 50px; }
+[data-layout="stage"][data-format="full"] #transport .ic svg { width: 26px; height: 26px; }
+[data-layout="stage"][data-format="full"] #transport .play { width: 64px; height: 64px; }
+[data-layout="stage"][data-format="full"] #transport .play svg { width: 46px; height: 46px; }
+[data-layout="stage"][data-format="full"] #progress { margin: 8px 66px 0; }
+[data-layout="stage"][data-format="full"] :is(.cur, .end) { font-size: 17px; }
+[data-layout="stage"][data-format="full"] #tabs { gap: 22px; }
+[data-layout="stage"][data-format="full"] :is(.sign, #speaker) svg { width: 25px; height: 25px; }
+[data-layout="stage"][data-format="full"] #slider { width: 130px; }
+/* the track with the note and the gear, under them the buttons, the line last */
+[data-layout="stage"][data-bar~="stack"] #body { grid-template: "top top" var(--top) "viz viz" minmax(0, 1fr) "names tabs" 66px "transport transport" 46px "line line" 36px / minmax(0, 1fr) auto; }
+[data-layout="stage"][data-format="full"][data-bar~="stack"] #body { grid-template-rows: var(--top) minmax(0, 1fr) 84px 66px 54px; }
+[data-layout="stage"][data-bar~="stack"] #progress { margin: 6px calc(var(--edge) + 46px) 0; }
+[data-layout="stage"][data-format="full"][data-bar~="stack"] #progress { margin: 10px calc(var(--edge) + 60px) 0; }
+[data-layout="stage"][data-bar~="stack"] #tabs { gap: 10px; }
+[data-layout="stage"][data-bar~="stack"] #slider { width: 60px; }
+[data-layout="stage"][data-bar~="tight"] #level { display: none; }
+[data-layout="stage"] #page { display: contents; }
+[data-layout="stage"] :is(#music, #settings) { position: absolute; top: 0; bottom: 0; width: var(--paper); height: auto; padding: 18px 18px 14px; background: var(--menu); visibility: hidden; transition: visibility 0s .24s; }
+[data-layout="stage"] #music { left: calc(var(--l) - var(--paper)); }
+[data-layout="stage"] #settings { right: calc(var(--r) - var(--paper)); padding-top: calc(var(--row) + 6px); }
+[data-layout="stage"][data-open~="music"] #music, [data-layout="stage"][data-open~="settings"] #settings { visibility: visible; transition: none; }
+[data-layout="stage"][data-format="full"] :is(#music, #settings) { padding: 26px 28px 20px; }
+[data-layout="stage"][data-format="full"] #settings { padding-top: calc(var(--row) + 10px); }
+/* next to the music, and over #top: the row would take the click */
+#w[data-layout="stage"][data-format] :is(#update, #news) { left: calc(var(--l) + var(--edge)); z-index: 1; }
+
+/* ---------- MINI BAR ----------
+   One line: the handle, the track, the visual and the buttons. The visual is also the line of the track */
+[data-layout="mini"] #body { align-items: center; padding: 0 9px 0 0; grid-template: "handle cover names viz tabs transport top" 54px / 24px 48px minmax(0, 1fr) minmax(144px, 1fr) auto auto auto; }
+/* the only place the bar is pulled by: dots of the size the pixels of the visual have */
+[data-layout="mini"] #handle { grid-area: handle; display: grid; place-items: center; width: 16px; height: 100%; color: var(--sub); cursor: grab; touch-action: none; }
+#handle::after { content: ''; width: 8px; height: 23px; background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 5px);
+  mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px); }
+/* its other end is pulled to make it wider */
+[data-layout="mini"] #grip { width: 9px; height: 100%; cursor: ew-resize; transform: none; }
+[data-layout="mini"] #grip::after { right: 3px; top: 50%; bottom: auto; width: 3px; height: 23px; margin-top: -11.5px; background: currentColor; }
+#handle:hover { color: var(--text); }
+#handle:active { color: var(--accent); cursor: grabbing; }
+[data-layout="mini"] :is(#cover, #names, #tabs, #transport, #top, #progress) { z-index: 1; }
+[data-layout="mini"] #cover { grid-area: cover; width: 38px; height: 38px; border-radius: min(3px, var(--cover-r)); }
+[data-layout="mini"] #names { grid-area: names; padding-right: 10px; }
+[data-layout="mini"] #title { font-size: 14px; font-weight: 600; font-stretch: 100%; }
+[data-layout="mini"] #artist { font-size: 12.5px; color: var(--text); opacity: .8; }
+[data-layout="mini"] #tabs { grid-area: tabs; margin: 0 10px; }
+[data-layout="mini"] #tabs > :is(.word, .gap) { display: none; }
+[data-layout="mini"] #transport { grid-area: transport; }
+[data-layout="mini"] #transport :is([data-act="shuffle"], [data-act="repeat"]) { display: none; }
+[data-layout="mini"] .ic.play { width: 36px; height: 36px; }
+[data-layout="mini"] .ic.play svg { width: 24px; height: 24px; }
+[data-layout="mini"] #top { grid-area: top; height: auto; align-self: center; padding: 0; margin-left: 10px; }
+[data-layout="mini"] .ic.grow { display: grid; }
+/* lies over the visual; app.js colors the part that has been played. Where the track cannot be moved, it does
+   not answer the mouse */
+[data-layout="mini"] #progress { grid-area: viz; height: 100%; }
+[data-layout="mini"]:not(.seekable) #progress { pointer-events: none; }
+[data-layout="mini"] #progress::before, [data-layout="mini"] #progress i { display: none; }
+[data-layout="mini"] #progress:is(:hover, .held) #aim { display: block; }
+#aim { position: absolute; top: 0; bottom: 0; left: var(--aim, 0); width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+#aim span { position: absolute; left: 6px; top: 5px; padding: 0 5px; font-size: 12px; font-weight: 600; line-height: 17px; font-variant-numeric: tabular-nums;
+  color: var(--solid); background: var(--text); border-radius: 2px; }
+#aim.left span { left: auto; right: 6px; }
+[data-layout="mini"] :is(#tabs, #transport, #top) { z-index: 2; }
+[data-layout="mini"] #viz { grid-area: viz; height: calc(100% - 8px); }
+[data-layout="mini"] #page { display: none; }
+[data-layout="mini"] #rest { inset: 6px 14px; width: calc(100% - 28px); height: calc(100% - 12px); }
+/* the slider comes out over the end of the visual */
+[data-layout="mini"] #volume { position: relative; }
+[data-layout="mini"] #time { display: none; }
+[data-layout="mini"] #level { position: absolute; right: 100%; width: 88px; padding-right: 6px; pointer-events: none; }
+[data-layout="mini"] #volume:is(:hover, .show, :has(:active), :has(:focus-visible)):not(.none) #level { pointer-events: auto; }
+[data-layout="mini"]:has(#volume:is(:hover, .show, :has(:active), :has(:focus-visible)):not(.none)) #viz { opacity: .15; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Hellvizer</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="widget.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="music.css">
+<meta name="robots" content="noindex">
+<style>
+  #top, #names, #cover { touch-action: none; }
+  .pointed { animation: pointed .6s steps(1) 4; }
+  @keyframes pointed { 50% { color: var(--bg); background-color: var(--accent); } }
+  .tiles.pointed, canvas.pointed { animation-name: pointed-dim; }
+  @keyframes pointed-dim { 50% { opacity: .35; } }
+</style>
+</head>
+<body>
+  <!-- The window is larger than the widget (src-tauri/src/layouts.rs); #w is the widget itself.
+       Its parts lie flat in one grid, so a form is only a different grid in widget.css. -->
+  <div id="w" data-layout="panel" data-format="widget">
+    <div id="body">
+      <div id="top">
+        <button class="ic grow" data-format="widget" data-i="grow" title="Розгорнути" aria-label="Розгорнути"></button>
+        <button class="round win" data-format="mini" title="Згорнути в міні-бар" aria-label="Згорнути в міні-бар" data-i="minimize"></button>
+        <button class="round win" data-format="window" data-i="window"></button>
+        <button class="round win" data-format="full"></button>
+        <button id="close" class="round" data-i="close"></button>
+      </div>
+      <div id="handle" title="Тягни, щоб пересунути"></div>
+      <div id="cover"><canvas id="vinyl" width="28" height="28"></canvas></div>
+      <div id="names">
+        <div id="title"></div>
+        <div id="artist"></div>
+      </div>
+      <div id="transport">
+        <button class="ic" data-act="shuffle" data-i="shuffle" aria-label="Перемішувати"></button>
+        <button class="ic" data-act="prev" data-i="prev" title="Попередній" aria-label="Попередній"></button>
+        <button class="ic play" data-act="toggle" data-i="play" aria-label="Грати або пауза"></button>
+        <button class="ic" data-act="next" data-i="next" title="Наступний" aria-label="Наступний"></button>
+        <button class="ic" data-act="repeat" data-i="repeat" aria-label="Повторювати"></button>
+      </div>
+      <canvas id="viz"></canvas>
+      <div id="progress"><i></i><b id="aim"><span></span></b><span class="cur"></span><span class="end"></span></div>
+      <div id="tabs">
+        <button class="word sign" data-page="music" data-i="note" title="Музика" aria-label="Музика"></button>
+        <button class="word sign" data-page="settings" data-i="gear" title="Налаштування" aria-label="Налаштування"></button>
+        <button id="update" class="word" hidden></button>
+        <button id="news" class="word" hidden>Що нового</button>
+        <span class="gap"></span>
+        <div id="volume">
+          <button id="speaker" data-i="speaker"></button>
+          <div id="level">
+            <span id="slider"><input type="range" min="0" max="1" step="0.01" aria-label="Гучність"></span>
+            <span id="time"><span id="t-cur">0:00</span> / <span id="t-end">0:00</span></span>
+          </div>
+        </div>
+      </div>
+      <div id="page">
+        <div id="music"></div>
+        <div id="settings"></div>
+      </div>
+      <!-- the visual alone, when that is all the user wants to see without the mouse -->
+      <canvas id="rest"></canvas>
+    </div>
+    <div id="frame" aria-hidden="true"></div>
+    <div id="grip" title="Тягни, щоб змінити розмір"></div>
+  </div>
+  <!-- video, бо лише йому браузери дозволяють почати самому без звуку -->
+  <video id="player" preload="auto" playsinline muted hidden></video>
+
+  <script src="analyzer.js"></script>
+  <script src="host.js"></script>
+  <script src="bridge.js"></script>
+  <script src="beat.js"></script>
+  <script src="queue.js"></script>
+  <script src="audio.js"></script>
+  <script src="draw.js"></script>
+  <script src="pixels.js"></script>
+  <script src="icons.js"></script>
+  <script src="cover.js"></script>
+  <script src="source.js"></script>
+  <script src="theme.js"></script>
+  <script src="store.js"></script>
+  <script src="library.js"></script>
+  <script src="player.js"></script>
+  <script src="stage.js"></script>
+  <script src="shell.js"></script>
+  <script src="look.js"></script>
+  <script src="controls.js"></script>
+  <script src="music.js"></script>
+  <script src="update.js"></script>
+  <script src="changelog.js"></script>
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

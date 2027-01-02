@@ -24,66 +24,6 @@
             "ru": "У программы ещё нет цифровой подписи, поэтому Windows сначала её остановит. В появившемся окне нажми маленькую ссылку под текстом, и появится кнопка запуска.",
             "sk": "Program ešte nemá digitálny podpis, takže ho Windows najprv zastaví. V okne, ktoré sa objaví, klikni na malý odkaz pod textom a zobrazí sa tlačidlo na spustenie."
         },
-        "formsTitle": {
-            "uk": "три форми",
-            "en": "three shapes",
-            "ru": "три формы",
-            "sk": "tri tvary"
-        },
-        "forms": {
-            "uk": "Панель, полотно або крила. Наведи мишку, і зверху виїдуть кнопки: міні-бар, вікно й весь екран. У міні-барі трек перемотується прямо по візуалу.",
-            "en": "Panel, canvas or wings. Hover over it and buttons slide out at the top: mini bar, window and full screen. In the mini bar you can seek right on the visual.",
-            "ru": "Панель, полотно или крылья. Наведи мышку, и сверху выедут кнопки: мини-бар, окно и весь экран. В мини-баре трек перематывается прямо по визуалу.",
-            "sk": "Panel, plátno alebo krídla. Prejdi naň myšou a hore sa vysunú tlačidlá: mini lišta, okno a celá obrazovka. V mini lište sa skladba pretáča priamo na vizuáli."
-        },
-        "visualsTitle": {
-            "uk": "бари, хвиля, жар",
-            "en": "bars, wave, embers",
-            "ru": "бары, волна, жар",
-            "sk": "stĺpce, vlna, žeravé uhlíky"
-        },
-        "visuals": {
-            "uk": "Три візуали на вибір. Бари стрибають, хвиля малює сам звук, а в жарі знизу летять іскри.",
-            "en": "Three visuals to choose from. Bars jump, the wave draws the sound itself, and embers throw sparks up from below.",
-            "ru": "Три визуала на выбор. Бары прыгают, волна рисует сам звук, а в жаре снизу летят искры.",
-            "sk": "Na výber sú tri vizuály. Stĺpce skáču, vlna kreslí samotný zvuk a z uhlíkov zospodu lietajú iskry."
-        },
-        "themesTitle": {
-            "uk": "свої теми",
-            "en": "your own themes",
-            "ru": "свои темы",
-            "sk": "vlastné témy"
-        },
-        "themes": {
-            "uk": "Бери готову тему або збери свою в редакторі. Скін — це один файл, його легко скинути другові.",
-            "en": "Pick a ready-made theme or build your own in the editor. A skin is a single file, so it's easy to send to a friend.",
-            "ru": "Бери готовую тему или собери свою в редакторе. Скин — это один файл, его легко скинуть другу.",
-            "sk": "Vyber si hotovú tému alebo si v editore poskladaj vlastnú. Skin je jeden súbor, takže ho ľahko pošleš kamošovi."
-        },
-        "musicTitle": {
-            "uk": "музика звідки завгодно",
-            "en": "music from anywhere",
-            "ru": "музыка откуда угодно",
-            "sk": "hudba odkiaľkoľvek"
-        },
-        "music": {
-            "uk": "Керує Spotify, браузером та іншими плеєрами. Є і власний плеєр для папок з музикою. Хрестик лише ховає програму в трей, тож візуал працює далі.",
-            "en": "It controls Spotify, your browser and other players. There's also a built-in player for your music folders. The close button only hides the app in the tray, so the visual keeps running.",
-            "ru": "Управляет Spotify, браузером и другими плеерами. Есть и собственный плеер для папок с музыкой. Крестик лишь прячет программу в трей, так что визуал работает дальше.",
-            "sk": "Ovláda Spotify, prehliadač aj iné prehrávače. Má aj vlastný prehrávač pre priečinky s hudbou. Krížik program len schová do lišty pri hodinách, takže vizuál beží ďalej."
-        },
-        "honestTitle": {
-            "uk": "це ще альфа",
-            "en": "it's still an alpha",
-            "ru": "это ещё альфа",
-            "sk": "je to ešte alfa"
-        },
-        "honest": {
-            "uk": "Удари ловить маленька нейромережа. Найкраще вона чує брейкор, на інших жанрах може помилятись. Інтерфейс поки лише українською, а перевірено все на одному комп'ютері з одним монітором.\n\nКоли вийде нова версія, програма скаже сама, але поставить її тільки після твого натискання.",
-            "en": "A small neural network catches the beats. It hears breakcore best and can get other genres wrong. The interface is only in Ukrainian for now, and everything has been tested on one computer with one monitor.\n\nWhen a new version comes out, the app will tell you, but it only installs it once you click.",
-            "ru": "Удары ловит маленькая нейросеть. Лучше всего она слышит брейккор, на других жанрах может ошибаться. Интерфейс пока только на украинском, а проверено всё на одном компьютере с одним монитором.\n\nКогда выйдет новая версия, программа скажет сама, но поставит её только после твоего нажатия.",
-            "sk": "Údery chytá malá neurónová sieť. Najlepšie počuje breakcore, pri iných žánroch sa môže mýliť. Rozhranie je zatiaľ len v ukrajinčine a všetko je vyskúšané na jednom počítači s jedným monitorom.\n\nKeď vyjde nová verzia, program ti dá vedieť, ale nainštaluje ju až po tvojom kliknutí."
-        },
         "story": {
             "uk": "як він з'явився",
             "en": "how it came to be",
@@ -104,47 +44,177 @@
         }
     },
     "alts": {
-        "panel": {
-            "uk": "Форма «Панель», тема «Обої», бари",
-            "en": "Panel shape, Wallpaper theme, bars",
-            "ru": "Форма «Панель», тема «Обои», бары",
-            "sk": "Tvar Panel, téma Tapeta, stĺpce"
-        },
         "canvas": {
-            "uk": "Форма «Полотно», тема Neon, бари",
-            "en": "Canvas shape, Neon theme, bars",
-            "ru": "Форма «Полотно», тема Neon, бары",
-            "sk": "Tvar Plátno, téma Neon, stĺpce"
-        },
-        "canvas-heat": {
-            "uk": "Форма «Полотно», тема «Обої», жар",
-            "en": "Canvas shape, Wallpaper theme, embers",
-            "ru": "Форма «Полотно», тема «Обои», жар",
-            "sk": "Tvar Plátno, téma Tapeta, žeravé uhlíky"
-        },
-        "wings": {
-            "uk": "Форма «Крила», тема Mono, бари",
-            "en": "Wings shape, Mono theme, bars",
-            "ru": "Форма «Крылья», тема Mono, бары",
-            "sk": "Tvar Krídla, téma Mono, stĺpce"
-        },
-        "wings-settings": {
-            "uk": "«Крила» з відкритими налаштуваннями вигляду, хвиля",
-            "en": "Wings with the appearance settings open, wave",
-            "ru": "«Крылья» с открытыми настройками вида, волна",
-            "sk": "Krídla s otvorenými nastaveniami vzhľadu, vlna"
-        },
-        "settings": {
-            "uk": "«Панель» з налаштуваннями: візуали, скіни й форми",
-            "en": "Panel with settings: visuals, skins and shapes",
-            "ru": "«Панель» с настройками: визуалы, скины и формы",
-            "sk": "Panel s nastaveniami: vizuály, skiny a tvary"
-        },
-        "mini": {
-            "uk": "Міні-бар, тема Acid",
-            "en": "Mini bar, Acid theme",
-            "ru": "Мини-бар, тема Acid",
-            "sk": "Mini lišta, téma Acid"
+            "uk": "Форма «Полотно», тема Blood, бари",
+            "en": "Canvas shape, Blood theme, bars",
+            "ru": "Форма «Полотно», тема Blood, бары",
+            "sk": "Tvar Plátno, téma Blood, stĺpce"
         }
-    }
+    },
+    "tips": [
+        {
+            "id": "move",
+            "at": [
+                "#grip"
+            ],
+            "text": {
+                "uk": "потягни його куди хочеш, а за кутик зміни розмір",
+                "en": "drag it anywhere and pull the corner to resize it",
+                "ru": "потяни его куда хочешь, а за уголок измени размер",
+                "sk": "potiahni ho kam chceš a za roh zmeň veľkosť"
+            },
+            "touch": {
+                "uk": "тягни його за назву треку, а за кутик міняй розмір",
+                "en": "drag it by the track name and pull the corner to resize it",
+                "ru": "тяни его за название трека, а за уголок меняй размер",
+                "sk": "ťahaj ho za názov skladby a za roh meň veľkosť"
+            }
+        },
+        {
+            "id": "themes",
+            "at": [
+                ".tiles.themes",
+                "[data-page=\"settings\"]"
+            ],
+            "text": {
+                "uk": "відкрий шестерню й наведи на тему, віджет одразу її приміряє",
+                "en": "open the gear and hover over a theme, the widget tries it on right away",
+                "ru": "открой шестерёнку и наведи на тему, виджет сразу её примерит",
+                "sk": "otvor ozubené koliesko a ukáž na tému, widget si ju hneď vyskúša"
+            },
+            "touch": {
+                "uk": "відкрий шестерню й вибери іншу тему",
+                "en": "open the gear and pick another theme",
+                "ru": "открой шестерёнку и выбери другую тему",
+                "sk": "otvor ozubené koliesko a vyber inú tému"
+            }
+        },
+        {
+            "id": "look",
+            "at": [
+                ".tiles.modes",
+                "[data-page=\"settings\"]"
+            ],
+            "text": {
+                "uk": "там само міняються візуал і форма: хвиля, жар, панель, крила",
+                "en": "the visual and the shape change there too: wave, embers, panel, wings",
+                "ru": "там же меняются визуал и форма: волна, жар, панель, крылья",
+                "sk": "tam sa mení aj vizuál a tvar: vlna, uhlíky, panel, krídla"
+            }
+        },
+        {
+            "id": "own",
+            "at": [
+                "[data-page=\"settings\"]"
+            ],
+            "text": {
+                "uk": "у «Розширено» збери свою тему, це один файл, його легко скинути другові",
+                "en": "build your own theme under “Розширено”, it’s one file, easy to send to a friend",
+                "ru": "в «Розширено» собери свою тему, это один файл, его легко скинуть другу",
+                "sk": "v časti „Розширено“ si poskladaj tému, je to jeden súbor, ľahko ho pošleš"
+            }
+        },
+        {
+            "id": "mini",
+            "at": [
+                "#top [data-format=\"mini\"]",
+                "#viz"
+            ],
+            "text": {
+                "uk": "згорни його в міні-бар, там трек мотається прямо по візуалу",
+                "en": "shrink it to the mini bar, there you seek right on the visual",
+                "ru": "сверни его в мини-бар, там трек мотается прямо по визуалу",
+                "sk": "zmenši ho na mini lištu, tam skladbu pretáčaš priamo na vizuáli"
+            }
+        },
+        {
+            "id": "full",
+            "at": [
+                "#top [data-format=\"full\"]"
+            ],
+            "text": {
+                "uk": "розгорни його у вікно або на весь екран",
+                "en": "open it in a window or on the full screen",
+                "ru": "разверни его в окно или на весь экран",
+                "sk": "otvor ho v okne alebo na celej obrazovke"
+            }
+        },
+        {
+            "id": "rest",
+            "at": [],
+            "text": {
+                "uk": "не чіпай його кілька секунд, і зайві кнопки сховаються",
+                "en": "leave it alone for a few seconds and the extra buttons hide",
+                "ru": "не трогай его пару секунд, и лишние кнопки спрячутся",
+                "sk": "pár sekúnd sa ho nedotýkaj a zbytočné tlačidlá sa schovajú"
+            }
+        },
+        {
+            "id": "keys",
+            "at": [],
+            "mouse": true,
+            "text": {
+                "uk": "клацни по ньому, і працюватимуть клавіші: 1, 2, 3 міняють візуал, T тему",
+                "en": "click it and the keys work: 1, 2, 3 change the visual, T the theme",
+                "ru": "кликни по нему, и заработают клавиши: 1, 2, 3 меняют визуал, T тему",
+                "sk": "klikni naň a fungujú klávesy: 1, 2, 3 menia vizuál, T tému"
+            }
+        },
+        {
+            "id": "music",
+            "at": [
+                "[data-page=\"music\"]"
+            ],
+            "text": {
+                "uk": "програма керує Spotify, браузером та іншими плеєрами, а ще грає твої папки",
+                "en": "the app controls Spotify, your browser and other players, and plays your folders",
+                "ru": "управляет Spotify, браузером и другими плеерами, играет и твои папки",
+                "sk": "program ovláda Spotify, prehliadač aj iné prehrávače a hrá aj tvoje priečinky"
+            }
+        },
+        {
+            "id": "beats",
+            "at": [
+                "#viz"
+            ],
+            "text": {
+                "uk": "удари ловить нейромережа: брейкор чує найкраще, на іншому може помилятись",
+                "en": "a neural network catches the beats: best at breakcore, it can get the rest wrong",
+                "ru": "удары ловит нейросеть: брейккор слышит лучше всего, на другом может ошибаться",
+                "sk": "údery chytá neurónová sieť: najlepšie počuje breakcore, inde sa môže mýliť"
+            }
+        },
+        {
+            "id": "tray",
+            "at": [
+                "#close"
+            ],
+            "text": {
+                "uk": "у програмі хрестик лише ховає його в трей, візуал працює далі",
+                "en": "in the app the cross only hides it in the tray, the visual keeps running",
+                "ru": "в программе крестик лишь прячет его в трей, визуал работает дальше",
+                "sk": "v programe ho krížik len schová do lišty, vizuál beží ďalej"
+            }
+        },
+        {
+            "id": "alpha",
+            "at": [],
+            "text": {
+                "uk": "це ще альфа: інтерфейс лише українською, перевірено на одному компі",
+                "en": "it’s still an alpha: the interface is only in Ukrainian, tested on one computer",
+                "ru": "это ещё альфа: интерфейс только на украинском, проверено на одном компе",
+                "sk": "je to ešte alfa: rozhranie je len v ukrajinčine, skúšané na jednom počítači"
+            }
+        },
+        {
+            "id": "update",
+            "at": [],
+            "text": {
+                "uk": "про нову версію програма скаже сама, а поставить, коли натиснеш",
+                "en": "the app tells you about a new version and installs it when you click",
+                "ru": "о новой версии программа скажет сама, а поставит, когда нажмёшь",
+                "sk": "o novej verzii ti program povie sám a nainštaluje ju, keď klikneš"
+            }
+        }
+    ]
 }

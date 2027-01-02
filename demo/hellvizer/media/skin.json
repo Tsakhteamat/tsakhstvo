@@ -1,0 +1,55 @@
+{
+  "apiVersion": 2,
+  "id": "pixel",
+  "name": "Pixel",
+  "author": "Tsakhteamat",
+  "version": "1.0.0",
+  "license": "MIT",
+  "themes": [
+    {
+      "id": "wallpaper",
+      "name": "Blood",
+      "colors": {
+        "bg": "#0F0506", "accent": "#E8202E", "accent2": "#A30F1E", "text": "#FFFFFF",
+        "sub": "#C0706C", "chip": "#FFB0A8", "peak": "#FFB0A8", "dim": "#7A1420",
+        "ramp": ["#7D0B18", "#B3121F", "#E8202E", "#FF8F86", "#FFFFFF"]
+      }
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "colors": {
+        "bg": "#100709", "accent": "#BB33DB", "accent2": "#4F24DF", "text": "#FFFFFF",
+        "sub": "#A86394", "chip": "#F2A6FF", "peak": "#F2A6FF", "dim": "#701090",
+        "ramp": ["#3029E0", "#4F24DF", "#BB33DB", "#F2A6FF", "#FFFFFF"]
+      }
+    },
+    {
+      "id": "neon",
+      "name": "Neon",
+      "colors": {
+        "bg": "#0C0614", "accent": "#FF2FB8", "accent2": "#2FF3FF", "text": "#FFFFFF",
+        "sub": "#FF8BE0", "chip": "#FF8BE0", "peak": "#B6FF2F", "dim": "#3A1450",
+        "ramp": ["#2FF3FF", "#7A3CFF", "#FF2FB8", "#FF8BE0", "#FFFFFF"]
+      }
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "colors": {
+        "bg": "#0B0B0B", "accent": "#E8E8E8", "accent2": "#5A5A5A", "text": "#F2F2F2",
+        "sub": "#8A8A8A", "chip": "#CFCFCF", "peak": "#FFFFFF", "dim": "#333333",
+        "ramp": ["#3D3D3D", "#6B6B6B", "#A0A0A0", "#D6D6D6", "#FFFFFF"]
+      }
+    },
+    {
+      "id": "acid",
+      "name": "Acid",
+      "colors": {
+        "bg": "#050505", "accent": "#C6FF00", "accent2": "#4C7A00", "text": "#F4FFB0",
+        "sub": "#8FCC00", "chip": "#C6FF00", "peak": "#FFFFFF", "dim": "#1F3D00",
+        "ramp": ["#2F5200", "#4C7A00", "#8FCC00", "#C6FF00", "#F4FFB0"]
+      }
+    }
+  ]
+}
