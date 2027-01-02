@@ -159,10 +159,10 @@
                 "width": 1280,
                 "height": 384,
                 "alt": {
-                    "uk": "Форма «Панель», тема «Обої», бари",
-                    "en": "Panel shape, Wallpaper theme, bars",
-                    "ru": "Форма «Панель», тема «Обои», бары",
-                    "sk": "Tvar Panel, téma Tapeta, stĺpce"
+                    "uk": "Форма «Панель», тема Blood, бари",
+                    "en": "Panel shape, Blood theme, bars",
+                    "ru": "Форма «Панель», тема Blood, бары",
+                    "sk": "Tvar Panel, téma Blood, stĺpce"
                 }
             },
             {
@@ -170,10 +170,10 @@
                 "width": 1020,
                 "height": 1020,
                 "alt": {
-                    "uk": "Форма «Полотно», тема Neon, бари",
-                    "en": "Canvas shape, Neon theme, bars",
-                    "ru": "Форма «Полотно», тема Neon, бары",
-                    "sk": "Tvar Plátno, téma Neon, stĺpce"
+                    "uk": "Форма «Полотно», тема Blood, бари",
+                    "en": "Canvas shape, Blood theme, bars",
+                    "ru": "Форма «Полотно», тема Blood, бары",
+                    "sk": "Tvar Plátno, téma Blood, stĺpce"
                 }
             },
             {
@@ -192,10 +192,10 @@
                 "width": 1020,
                 "height": 1020,
                 "alt": {
-                    "uk": "Форма «Полотно», тема «Обої», жар",
-                    "en": "Canvas shape, Wallpaper theme, embers",
-                    "ru": "Форма «Полотно», тема «Обои», жар",
-                    "sk": "Tvar Plátno, téma Tapeta, žeravé uhlíky"
+                    "uk": "Форма «Полотно», тема Blood, жар",
+                    "en": "Canvas shape, Blood theme, embers",
+                    "ru": "Форма «Полотно», тема Blood, жар",
+                    "sk": "Tvar Plátno, téma Blood, žeravé uhlíky"
                 }
             },
             {

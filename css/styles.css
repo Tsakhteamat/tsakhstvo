@@ -247,8 +247,8 @@ body {
 .hang-link {
     display: block;
     padding: .625rem .75rem .5rem;
-    background: #0B0618;
-    color: var(--light);
+    background: #0F0506;       /* кольори Blood, основної теми програми */
+    color: #FF8F86;
     text-decoration: none;
     clip-path: polygon(0 2%, 99% 0, 100% 97%, 1.5% 100%);
     transform: rotate(var(--swing, 0deg));
@@ -262,7 +262,7 @@ body {
 }
 
 .hang-name {
-    --v1: #4F46FF; --v2: #6A3DF0; --v3: #BB33DB; --v4: #F2A6FF; --v5: #FFFFFF;
+    --v1: #B3121F; --v2: #D01826; --v3: #E8202E; --v4: #FF8F86; --v5: #FFFFFF;
     display: block;
     width: 100%;
     margin: .5rem 0 .25rem;
@@ -276,7 +276,7 @@ body {
     text-align: center;
 }
 
-.hang-link:hover { background: #1C0F35; }
+.hang-link:hover { background: #2A0B10; }
 
 .hang-link:focus-visible {
     outline: 2px solid var(--glow);

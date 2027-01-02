@@ -47,7 +47,7 @@ animationTicks.push(movePhantoms);
 const hang = document.getElementById('hang');
 const hangBars = document.getElementById('hang-bars');
 const hangContext = hangBars.getContext('2d');
-const HANG_COLORS = ['#4F46FF', '#6A3DF0', '#BB33DB', '#F2A6FF', '#FFFFFF'];   // від середини до країв
+const HANG_COLORS = ['#7D0B18', '#B3121F', '#E8202E', '#FF8F86', '#FFFFFF'];   // від середини до країв
 const BAR = 4;                              // крок бара в пікселях полотна, з них один — просвіт
 const BAND = 5;                             // висота однієї смуги кольору
 const barCount = hangBars.width / BAR;

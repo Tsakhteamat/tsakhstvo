@@ -98,7 +98,7 @@ li:nth-child(4) .window { --shape: polygon(0 4%, 99% 0, 100% 100%, 1.5% 97%); }
 [data-world="td3ma"] .title-art,
 [data-world="hellvizer"] .title-art { shape-rendering: crispEdges; }
 
-[data-world="hellvizer"] { --v1: #4F46FF; --v2: #6A3DF0; --v3: #BB33DB; --v4: #F2A6FF; --v5: #FFFFFF; }   /* кольори віджета, низ трохи світліший */
+[data-world="hellvizer"] { --v1: #B3121F; --v2: #D01826; --v3: #E8202E; --v4: #FF8F86; --v5: #FFFFFF; }   /* кольори віджета, низ трохи світліший */
 [data-world="rageview"] { --eye: #F2A23A; }
 .window .title-art { color: var(--ink); }
 [data-world="rageview"] .title-art { color: var(--bright); }
@@ -158,7 +158,7 @@ li:nth-child(even) .window-head { transform: rotate(8deg); }
 /* ---------- Кольори світів: з самих робіт, однакові в обох темах сайту ---------- */
 
 [data-world="td3ma"] { --ground: #050505; --ink: #83E9A1; --bright: #D9FFE0; }
-[data-world="hellvizer"] { --ground: #0B0618; --ink: #C6A8FF; --bright: #F8F3FF; }
+[data-world="hellvizer"] { --ground: #0F0506; --ink: #FF8F86; --bright: #FFF3F1; }
 [data-world="tsakh"] { --ground: #030104; --ink: #EBD3E8; --bright: #FFFFFF; }
 [data-world="rageview"] { --ground: #0A0C10; --ink: #F2A23A; --bright: #ECEFF4; }
 
